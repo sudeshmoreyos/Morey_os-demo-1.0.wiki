@@ -1,5 +1,4 @@
-Welcome to the Morey_os-demo-1.0 wiki!
-# Morey_os Introduction
+Welcome to the Morey_os-demo-1.0 wiki! Let me answer some very simple and obvious questions!
 
 **What is Morey_os?**
 
