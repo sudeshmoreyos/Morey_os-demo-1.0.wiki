@@ -1,1 +1,0 @@
-Here we will see step by step installation process for Morey_os for AVR Mega Series microcontrollers!
