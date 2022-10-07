@@ -1,26 +1,28 @@
 In order to run our code, we need to follow three basic steps:
 
-1.	Write our code following morey_os coding style
+1.	Write our code following **morey_os** coding style
 2.	Compile the code
 3.	Program the controllers/boards
 
 Step-1 will be covered in very detail in the next tutorial. In this tutorial we will cover the installation process required for step-2 and step-3. This tutorial covers installation process for AVR Mega series Micro-controllers. Since Arduino Uno is based on atmega328p, same installation will work for Arduino Uno also. So our installation involves installing following utilities:
 
-1.	Git Bash for windows
-2.	GNU Make utility
-3.	AVR GCC Toolchain
-4.	AVRDUDE utility to program AVR controllers
+1.	Install Git Bash for windows
+2.	Install GNU Make utility
+3.	Download AVR GCC Toolchain
+4.	Download AVRDUDE utility to program AVR controllers
+5.	Updating the environment variables
+6.	Cloning the Morey_os embedded operating system files to your computer system
 
 Let us do it all step by step:
 
-1.	Git Bash: Download latest git bash for windows from [Git Bash](https://git-scm.com/downloads). Follow the standard steps and complete the installation. Run it by searching in the windows search option. You should see such window when you run git bash:
+1.	Download latest git bash for windows from here [Git Bash](https://git-scm.com/downloads). Follow the standard steps and complete the installation. Run it by searching in the windows search option. You should see such window when you run git bash:
 <img width="457" alt="git_bash" src="https://user-images.githubusercontent.com/108395648/194612807-99e2a0e2-3295-4603-b848-0e69e2fd8d9c.png">
 
 2.	Now next step is to install GNU make utility. You can download the latest version for windows from here [GNU Make](https://sourceforge.net/projects/gnuwin32/). Select the default installation location as shown below:
 
 <img width="373" alt="gnu_make" src="https://user-images.githubusercontent.com/108395648/194613348-2f2119ef-f50a-4b81-882e-56c3fac85cf0.png">
 
-Follow the standard installation steps. When you are done, you can check if the installation is successful or not by checking it from Git bash by running command “make -v”, which should return the version of installed GNU MAKE as shown below:
+Follow the standard installation steps. When you are done, you can check if the installation is successful or not by running command “make -v”. This command should return the version of installed GNU MAKE as shown below:
 
 <img width="453" alt="gnu_make-2" src="https://user-images.githubusercontent.com/108395648/194613544-c5a84233-e579-476d-afea-9a84ee6cd611.png">
 
@@ -30,41 +32,47 @@ Follow the standard installation steps. When you are done, you can check if the 
 
 Copy this “avr8-gnu-toolchain” folder to the location “C:\Program Files”.
 
-4.	We will download AVR-DUDE in this step. You can find the latest AVR-DUDE version for windows here : [AVRDUDE](http://download.savannah.gnu.org/releases/avrdude/) . Typically the download file name should be **avrdude-X.x-mingw32.zip** where **X.x** should be the latest version. Download the latest version and extract it. To avoid longer folder name, we can rename extracted folder as “avr-dude”. The content of avr-dude folder should look like this :
+4.	We will download AVR-DUDE in this step. You can find the latest AVR-DUDE version for windows here : [AVRDUDE](http://download.savannah.gnu.org/releases/avrdude/) . Typically the download file name should be **avrdude-X.x-mingw32.zip** where **X.x** should be the latest version. Download the latest version and extract it. To avoid longer folder name, we can rename extracted folder as “avrdude”. The content of avrdude folder should look like this :
 
 <img width="727" alt="avrdude" src="https://user-images.githubusercontent.com/108395648/194635191-904a02ed-1f8f-45c0-8055-2796a2caf0a5.png">
 
 Copy this “avrdude” folder to the location “C:\Program Files”.
 
 5.	Now we need to update the environment variables in windows so that we can run AVR-toolchain utilities and avr-dude from GIT Bash. Follow the steps :
+
 a.	On the Windows taskbar, right-click the Windows icon and select System.
 
 <img width="225" alt="environment-1" src="https://user-images.githubusercontent.com/108395648/194635485-4dd4d030-cd58-4ace-a2cf-245ca2cc4f17.png">
 
+
 b.	In the Settings window, under Related Settings, click Advanced system settings.
 
 ![environment-2](https://user-images.githubusercontent.com/108395648/194635617-32c1debe-650f-4f2d-afe1-c081986b1d17.png)
-<img width="210" alt="environment-3" src="https://user-images.githubusercontent.com/108395648/194635707-ac53b718-d7c3-4cbe-938c-b1ab46715834.png">
+
 
 c.	On the Advanced tab, click Environment Variables.
 
 <img width="303" alt="environment-4" src="https://user-images.githubusercontent.com/108395648/194635878-93fe9632-7764-47a4-8809-976610be24e7.png">
 
+
 d.	Go to “Path” under User variables and click “edit”
 
 <img width="561" alt="environment-5" src="https://user-images.githubusercontent.com/108395648/194635997-d54b63b1-2b84-4e1d-83ab-6b84d13b29a6.png">
+
 
 e.	Click new and add user variable for avr toolchain as shown below:
 
 <img width="375" alt="environment-6" src="https://user-images.githubusercontent.com/108395648/194636123-90bbe397-ebc1-48d0-ac54-cda904d09a21.png">
 
-f.	Similarly again click new and user variable for avr-dude as shown below:
+
+f.	Similarly again click new and add user variable for avrdude as shown below:
 
 <img width="372" alt="environment-7" src="https://user-images.githubusercontent.com/108395648/194636242-0670275c-6bad-47e4-9afc-81b2b3d72116.png">
 
 Press Ok and save the settings.
 
-6.	To check if we have done the installation of AVR toolchain and AVR Dude correctly you may check in git bash by typing:
+
+6.	To check if you have done the installation of AVR toolchain and AVR Dude correctly you may check in git bash by typing:
 
 a.	Avr toolchain: avr-gcc --version
 
@@ -76,15 +84,15 @@ b.	Avrdude : avrdude
 <img width="474" alt="avrdude-test" src="https://user-images.githubusercontent.com/108395648/194636615-24c436c5-1ce4-4d4c-918a-60843a03b702.png">
 
 7.	Finally you need to clone the Morey_os files on your system. This can be done by 
+
 a.	downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) 
+
 b.	running commands in git bash
-i.	Select C drive as current directory: 
-cd /c
-ii.	Clone morey_os
-git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0
+
+* i.	Select C drive as current directory: **cd /c**
+
+* ii.	Clone morey_os : **git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0**
 
 <img width="445" alt="morey_os" src="https://user-images.githubusercontent.com/108395648/194637001-8c9d3982-b897-4650-9e74-226a5b0bca2d.png">
 
-Great so now you done with installation process. Now its time to try out your first example in morey_os. So lets proceed to tutorial-2.
-
-
+Great so now you are done with installation process. Now its time to try out your first example in morey_os. So lets proceed to tutorial-2.
