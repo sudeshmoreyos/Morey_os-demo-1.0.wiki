@@ -8,6 +8,9 @@ In this tutorial we will learn how to write a program from scratch using Morey_o
 
 In order to create, write, edit and save above mentioned files, we will need a file editor software. We recommend to use Notepad++ text editor software because of its many useful features. Latest version of Notepad++ may be downloaded from here : [Notepad++](https://notepad-plus-plus.org/downloads/). However any other text editor software like notepad, wordpad, etc can also be used.
 
+
+***
+
 Let us understand the process to write all these files :
 
 ### 1. How to write a **Makefile** :
@@ -52,6 +55,10 @@ include $(MOREY_OS_PATH)/Makefile.include
 
 So in this case, instead of **BOARD** Macro, **ARCH** and **CONTROLLER** is defined. **ARCH** Macro holds the name of controller family while **CONTROLLER** Macro holds the name of target controller. In above example, **ARCH** is AVR MEGA family, while controller is **MEGA8 (Atmega8)**
 
+
+***
+
+
 ### 2. How to write config.h file
 
 Another compulsory file in a Morey_os program is config.h file. This file must be named as 'config' with file extension '.h'. Files with '.h' extensions are also known as header files in C programming. Purpose of config.h file is similar to **Makefile**. **Makefile** declares Macros which are visible both inside and outside Morey_os sources. While config.h declares Macros which are visible only inside Morey_os sources. A typical config.h looks like as shown below : 
@@ -77,6 +84,10 @@ It is important to note here that, though both **Makefile** and config.h files d
 while in config.h we declare Macro using #define as follows : 
 
 **#define COMPILER AVR_GCC**
+
+
+***
+
 
 ### 3. How to write user_code.c file
 
