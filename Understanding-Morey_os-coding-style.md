@@ -1,4 +1,4 @@
-In this tutorial we will learn how to write a program from scratch using Morey_os Embedded Operating System. To write a program we need to create three files :
+In this tutorial we will learn how to write a program from scratch using Morey_os Embedded Operating System. To write a program we need to compulsorily create three files :
 1. Makefile
 2. config.h
 3. user_code.c
@@ -54,3 +54,142 @@ So in this case, instead of **BOARD** Macro, **ARCH** and **CONTROLLER** is defi
 
 ### 2. How to write config.h file
 
+Another compulsory file in a Morey_os program is config.h file. This file must be named as 'config' with file extension '.h'. Files with '.h' extensions are also known as header files in C programming. Purpose of config.h file is similar to Makefile. Makefile declares Macros which are visible both inside and outside Morey_os sources. While config.h declares Macros which are visible only inside Morey_os sources. A typical config.h looks like as shown below : 
+
+#ifndef CONFIG_H
+
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+
+#endif
+
+<img width="575" alt="config" src="https://user-images.githubusercontent.com/108395648/197828170-778baa2c-70e9-492e-a78f-9f5ae2beb08e.png">
+
+Line-1 : #ifndef CONFIG_H , Line-2 : #define CONFIG_H and last line : #endif , are compulsory. Expert C programmers would easily understand the use of these three lines. However, beginner level coders may skip its explanation. 
+
+Line-3 : #define COMPILER AVR_GCC , in this line **COMPILER** Macro is declared as **AVR_GCC**. This Macro must be defined in config.h file. A controller/board may support multiple compilers. 
+
+It is important to note here that, though both Makefile and config.h files declares Macros, but procedure is very different. In makefile we declare marco using **equal =** operator as follows : 
+
+**PROJECT = led-blink**
+
+while in config.h we declare Macro using #define as follows : 
+
+**#define COMPILER AVR_GCC**
+
+### 3. How to write user_code.c file
+
+1. Finally user need to write his .c file to implement program in Morey_os. Files with '.c' extensions are known as source files in C programming. User is free to keep any name of .c file provided it do not include spaces or any special characters other than underscore '_' and dash '-'. Numbers are also allowed except for first character of the file name. So valid file names are 'led-blink.c', 'hello.c','hello123.c' etc. Invalid file names are 'hello world.c' , 'led@blink.c', '1led.c', etc.
+
+2. To understand the typical content of '.c' file, let us explore an example code 'led-blink.c' that can be found in examples folder (examples\board-examples\arduino-uno\led-blink) of Morey_os. The content of 'led-blink.c' is as follows : 
+
+// Declare here all header files used in the code.h , OS related files are included by default
+
+#include "morey_os.h"
+
+#include "Digital.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+
+void setup(void)
+{    
+Digital.pinmode(pin13,OUTPUT);
+
+Digital.pinmode(pinA0,OUTPUT);
+
+}
+
+// Delcare all processes here
+
+TASK_CREATE(LED1,"LED-1");
+
+TASK_CREATE(LED2,"LED-2");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+
+TASK_AUTOSTART(&LED1,&LED2);
+
+TASK_RUN(LED1)
+{
+  
+// Declare all variables here, please read documentation to understand which variables should be declared as static variables            
+
+  // Process starts here  
+  
+BEGIN();    
+
+  while(1)
+  {
+	
+Digital.write(pin13,HIGH);
+
+DELAY_SEC_PRECISE(0.1);
+
+Digital.write(pin13,LOW);
+
+DELAY_SEC_PRECISE(0.1);           
+
+}
+  
+  // process ends here
+
+  END();
+
+}
+
+TASK_RUN(LED2)
+{
+  
+// Declare all variables here, please read documentation to understand which variables should be declared as static variables            
+
+  // Process starts here  
+
+  BEGIN();    
+
+  while(1)
+  {
+
+Digital.write(pinA0,HIGH);
+
+DELAY_SEC_PRECISE(1);
+
+Digital.write(pinA0,LOW);
+
+DELAY_SEC_PRECISE(1);           
+
+}
+  
+  // process ends here
+
+  END();
+
+} 
+
+<img width="959" alt="code-1" src="https://user-images.githubusercontent.com/108395648/197833750-df748b63-f5d4-4da0-ba24-452ac50dd287.png">
+
+<img width="960" alt="code-2" src="https://user-images.githubusercontent.com/108395648/197834321-c63d672d-cdbf-47fb-9202-307f7718193f.png">
+
+<img width="960" alt="code-3" src="https://user-images.githubusercontent.com/108395648/197834349-de2a5038-f9fd-4f12-a11d-8d4bd1a2e453.png">
+
+3. User source code is broadly divided into following sections
+
+A. Header Files
+
+B. setup function
+
+C. Task creation
+
+D. Auto-starting Tasks
+
+E. Task-1 run
+
+F. Task-2 run
+
+A. Header files : user code must include 'morey_os.h' header file. Also we need digital input output functionality to blink LEDs hence we will also add 'Digital.h' header file. Similarly all other essential headers files must be added at the top of the code.
+
+B. setup function : It is similar to setup function of Arduino programming , which runs once when board or controller is powered up. setup function usually includes peripheral initialization functions, like function Digital.pinmode(pin13,OUTPUT); which set pin13 of Arduino Uno in output mode. It is important to note that setup function runs before initialization of OS functionality. Also setup function should not include interrupt dependent functions because global interrupt is enabled after setup function run.
+
+C. Task creation : Tasks implement parallel processing using Morey_os kernel functionality. Tasks are similar to loop function in arduino programming. Arduino allows only one loop in a code, while Morey_os allows multiple Tasks independently running in parallel. Maximum of 32 tasks are allowed in one project. Tasks can be created using Macro **TASK_CREATE(task1,"task1 name")**. TASK_CREATE Macro has two inputs, first one is the task name while second one is task string name which is used during code debugging. task string must be written in **double quotes " "**. User can create up to 32 independent tasks.
+
+D. 
