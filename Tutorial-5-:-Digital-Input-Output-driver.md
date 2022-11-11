@@ -24,7 +24,7 @@ Universal Morey_os pin numbers are denoted as : P0 , P1 , P2 , P3, etc. For Ardu
 
 b) Architecture specific pin numbers which are portable across all controllers supported by a selected controller architecture or controller family. Like for AVR_MEGA series, pins are named as A0-A7, B0-B7, C0-C7 and so on. For Arduino Uno D0 is same as pin0, D1 is same as pin1, up to D7 is same as pin7. Then B0 is same as pin8, up to B5 is same as Pin13. And finally C0 is same as pinA0 or pin14, up to C5 is same as pinA5 or pin19. 
 
-c) Lastly Board specific pin numbers like pin0, pin1, pin2, etc.
+c) Lastly Board specific pin numbers like pin0, pin1, pin2, etc
 
 Please note a Board supports all three methods of pin numbering while controller supports only a) and b) pin numbering methods.
 
@@ -36,4 +36,77 @@ This function is used to set value of an output pin. It takes two inputs : pin n
 
 This function is used to read the input status of an input pin. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function can read the current output state of the selected pin.
 
+Let us now check an example code named **digital-input-output.c** which implements both digital input and output. The code is as follows : 
 
+**#include "morey_os.h"**
+
+**#include "Digital.h"**
+
+**void setup(void)**
+
+**{    **
+
+	**Digital.pinmode(pin13,OUTPUT);**
+
+	**Digital.pinmode(pin12,OUTPUT);**
+
+	**Digital.pinmode(pin2,INPUT);**
+
+**}**
+
+
+**TASK_CREATE(led_blink,"led blink");**
+
+**TASK_CREATE(input_test,"input test");**
+
+**TASK_AUTOSTART(&led_blink, &input_test);**
+
+**TASK_RUN(led_blink)**
+
+**{**
+
+  **BEGIN();    **
+
+  **while(1)**
+
+  **{**
+
+	**Digital.write(pin13,HIGH);**
+
+        **DELAY_SEC(0.5);**
+
+	**Digital.write(pin13,LOW);**
+
+        **DELAY_SEC(0.5);           **
+
+  **}**
+  
+
+  **END();**
+
+**}**
+
+**TASK_RUN(input_test)**
+
+**{**
+
+    **BEGIN();    **
+
+  **while(1)**
+
+  **{**
+	**if(Digital.read(pin2)==1)**
+
+		**Digital.write(pin12,HIGH);**
+
+	**else**
+
+		**Digital.write(pin12,LOW);**
+	
+    **DELAY_SEC(0.1);            **
+
+  **}**
+  
+  **END();**
+
+**}**
