@@ -32,7 +32,7 @@ Please note a Board supports all three methods of pin numbering while controller
 
 This function is used to set value of an output pin. It takes two inputs : pin number and its value. pin numbering we have already discussed before. A digital output pin can be given three possible values a) LOW or 0 b) HIGH or 1 c) TOGGLE or 2. LOW sets output low, HIGH sets output high, while TOGGLE toggles the output. Please note **LOW** , **HIGH** and **TOGGLE** are all in capital letters. This function has no output. **This function should not be used for pins which are set as INPUT or INPUT_PULLUP by Digital.pinmode function.**
 
-### Digital.read(pin);
+### 3. Digital.read(pin);
 
 This function is used to read the input status of an input pin. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function can read the current output state of the selected pin.
 
