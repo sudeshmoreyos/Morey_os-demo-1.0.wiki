@@ -36,77 +36,181 @@ This function is used to set value of an output pin. It takes two inputs : pin n
 
 This function is used to read the input status of an input pin. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function can read the current output state of the selected pin.
 
-Let us now check an example code named **digital-input-output.c** which implements both digital input and output. The code is as follows : 
-
-**#include "morey_os.h"**
-
-**#include "Digital.h"**
-
-**void setup(void)**
-
-**{    **
-
-	**Digital.pinmode(pin13,OUTPUT);**
-
-	**Digital.pinmode(pin12,OUTPUT);**
-
-	**Digital.pinmode(pin2,INPUT);**
-
-**}**
+Let us now check an example code named [digital-input-output.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output) which implements both digital input and output. The code is as follows : 
 
 
-**TASK_CREATE(led_blink,"led blink");**
+***
 
-**TASK_CREATE(input_test,"input test");**
+{
 
-**TASK_AUTOSTART(&led_blink, &input_test);**
+#include "morey_os.h"
 
-**TASK_RUN(led_blink)**
+#include "Digital.h"
 
-**{**
+void setup(void)
 
-  **BEGIN();    **
+{    
 
-  **while(1)**
+	Digital.pinmode(pin13,OUTPUT);
 
-  **{**
+	Digital.pinmode(pin12,OUTPUT);
 
-	**Digital.write(pin13,HIGH);**
+	Digital.pinmode(pin2,INPUT);
 
-        **DELAY_SEC(0.5);**
+}
 
-	**Digital.write(pin13,LOW);**
+TASK_CREATE(led_blink,"led blink");
 
-        **DELAY_SEC(0.5);           **
+TASK_CREATE(input_test,"input test");
 
-  **}**
+TASK_AUTOSTART(&led_blink, &input_test);
+
+TASK_RUN(led_blink)
+
+{         
+
+  // Process starts here  
+
+  BEGIN();    
+
+  while(1)
+
+  {
+
+	Digital.write(pin13,HIGH);
+
+        DELAY_SEC(0.5);
+
+	Digital.write(pin13,LOW);
+
+        DELAY_SEC(0.5);           
+
+  }
   
+  // process ends here
 
-  **END();**
+  END();
 
-**}**
+}
 
-**TASK_RUN(input_test)**
+TASK_RUN(input_test)
 
-**{**
+{         
 
-    **BEGIN();    **
+  // Process starts here  
 
-  **while(1)**
+  BEGIN();    
 
-  **{**
-	**if(Digital.read(pin2)==1)**
+  while(1)
 
-		**Digital.write(pin12,HIGH);**
+  {
 
-	**else**
+	if(Digital.read(pin2)==1)
 
-		**Digital.write(pin12,LOW);**
+		Digital.write(pin12,HIGH);
+
+	else
+
+		Digital.write(pin12,LOW);
+
+	DELAY_SEC(0.1);            
+
+  }
+  
+  // process ends here
+  
+END();
+
+}
+
+***
+
+Code Explanation : 
+
+**digital-input-output.h**
+
+1. **morey_os.h** header file is compulsory to include in all codes. Since we are using digital driver functionality, we have added **Digital.h** header too.
+
+#include "morey_os.h"
+
+#include "Digital.h"
+
+2. In setup function we have declared pin13 and pin12 of Arduino Uno as output while pin2 is set as input.
+
+void setup(void)
+
+{    
+
+	Digital.pinmode(pin13,OUTPUT);
+
+	Digital.pinmode(pin12,OUTPUT);
+
+	Digital.pinmode(pin2,INPUT);
+
+}
+
+
+3. We have created two tasks named **led_blink** and **input_test**. Please note **TASK_CREATE** Macro has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
+
+TASK_CREATE(led_blink,"led blink");
+
+TASK_CREATE(input_test,"input test");
+
+4. Next we autostart both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discuss in subsequent tutorials. For now we will autostart all tasks at controller/board boot time.
+
+TASK_AUTOSTART(&led_blink, &input_test);
+
+5. Next we declare **TASK_RUN** for both the tasks. **led_blink** task blinks LED connected at pin13 after every 0.5 seconds. To give delay in morey_os we can use **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that to blink LED continuously we have used **while(1)** in our code which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro. To give delay between LED blinks we have used **DELAY_SEC(0.5);** hence this condition is satisfied.
+
+TASK_RUN(led_blink)
+
+{
+
+  BEGIN();    
+
+  while(1)
+
+  {
+
+	Digital.write(pin13,HIGH);
+
+    DELAY_SEC(0.5);
+
+	Digital.write(pin13,LOW);
+
+    DELAY_SEC(0.5);           
+
+  }
+  
+  END();
+
+}
+
+6. **input_check** task continuously reads input from pin2 and accordingly gives high low output to pin12. Again here we are using an infinite loop using **while(1)**. In a typical code we will not use any delay in this infinite loop. But since it is a requirement for morey_os to add at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop, we have added **DELAY_SEC(0.1);** Ideally this delay should be as low as possible for fast response. **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros supports minimum of 1 milli-second or 0.001 second delay. However, it is recommended not to give delay less than 50 milli-second or 0.05 Seconds.
+
+TASK_RUN(input_test)
+{ 
+  BEGIN();    
+
+  while(1)
+
+  {
+
+	if(Digital.read(pin2)==1)
+
+		Digital.write(pin12,HIGH);
+
+	else
+
+		Digital.write(pin12,LOW);
+
 	
-    **DELAY_SEC(0.1);            **
+    DELAY_SEC(0.1);            
 
-  **}**
+  }
   
-  **END();**
+  // process ends here
+  END();
+}
 
-**}**
+
