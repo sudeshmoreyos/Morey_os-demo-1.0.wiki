@@ -30,11 +30,11 @@ Please note a Board supports all three methods of pin numbering while controller
 
 # 2. Digital.write(pin,value);
 
-This function is used to set value of an output pin. It takes two inputs : pin number and its value. pin numbering we have already discussed before. A digital output pin can be given three possible values a) LOW or 0 b) HIGH or 1 c) TOGGLE or 2. LOW sets output low, HIGH sets output high, while TOGGLE toggles the output. Please note **LOW** , **HIGH** and **TOGGLE** are all in capital letters. This function has no output. **This function should not be used for pins which are set as INPUT or INPUT_PULLUP by Digital.pinmode function.**
+This function is used to set value of an output pin. Before using this function, selected pin must be set as OUTPUT using **Digital.pinmode** function. It takes two inputs : pin number and its value. pin numbering we have already discussed before. A digital output pin can be given three possible values a) LOW or 0 b) HIGH or 1 c) TOGGLE or 2. LOW sets output low, HIGH sets output high, while TOGGLE toggles the output. Please note **LOW** , **HIGH** and **TOGGLE** are all in capital letters. This function has no output. **This function should not be used for pins which are set as INPUT or INPUT_PULLUP by Digital.pinmode function.**
 
 # 3. Digital.read(pin);
 
-This function is used to read the input status of an input pin. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function can read the current output state of the selected pin.
+This function is used to read the input status of an input pin. Before using this function, selected pin must be set as **INPUT** or **INPUT_PULLUP** using **Digital.pinmode** function. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function reads the current output state of the selected pin.
 
 Let us now check an example code named [digital-input-output.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output) which implements both digital input and output. The code is as follows : 
 
@@ -127,8 +127,6 @@ END();
 
 Code Explanation : 
 
-**digital-input-output.h**
-
 1. **morey_os.h** header file is compulsory to include in all codes. Since we are using digital driver functionality, we have added **Digital.h** header too.
 
 #include "morey_os.h"
@@ -189,8 +187,10 @@ TASK_RUN(led_blink)
 6. **input_check** task continuously reads input from pin2 and accordingly gives high low output to pin12. Again here we are using an infinite loop using **while(1)**. In a typical code we will not use any delay in this infinite loop. But since it is a requirement for morey_os to add at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop, we have added **DELAY_SEC(0.1);** Ideally this delay should be as low as possible for fast response. **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros supports minimum of 1 milli-second or 0.001 second delay. However, it is recommended not to give delay less than 50 milli-second or 0.05 Seconds.
 
 TASK_RUN(input_test)
+
 { 
-  BEGIN();    
+  
+BEGIN();    
 
   while(1)
 
@@ -209,8 +209,31 @@ TASK_RUN(input_test)
 
   }
   
-  // process ends here
   END();
+
 }
 
+7. What happens if we forget to use at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop? Detailed discussions of cooperative thread implementation is done is subsequent tutorials. Let me share basic information here. In Morey_os tasks must return their control to Morey_os kernel. Being cooperative thread implementation, OS cannot take back control on its own. Control to OS is returned back to OS by **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. If we forgot to add it, respective task will stuck in infinite loop without returning control to OS. In that case after 2 seconds, watchdog timer is triggered and OS will restart itself. So if in any code implementation, if you notice that code is automatically restarting again and again, you might have missed adding DELAY_SEC() macros inside an infinite loop.
+
+8. Content of Makefile is as follows :
+
+PROJECT = digital-input-output
+
+MOREY_OS_PATH = ../../../..
+
+BOARD = ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include
+
+PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
+
+9. This code is simple and requires no special configurations. Hence **config.h** file content will remain same as below : 
+
+#ifndef CONFIG_H
+
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+
+#endif
 
