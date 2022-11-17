@@ -1,4 +1,4 @@
-In this tutorial we are taking an overview of Arduino Uno Board before exploring different drivers supported by Morey_os. Arduino Uno is a very popular open source embedded system board across the world. Basically Arduino Uno is a mere extension board for atmega328P. It has bootloader already loaded on the controller which makes it possible to program the controller via Serial/Uart port. The board has a USB2Serial converter chip to easily connect with a PC via USB port.
+In this tutorial we are taking an overview of Arduino Uno Board before exploring different drivers supported by Morey_os. Arduino Uno is a very popular open source embedded system board across the world. Basically Arduino Uno is mere an extension board for atmega328P. It has bootloader already loaded on the controller which makes it possible to program the controller via Serial/Uart port. The board has a USB2Serial converter chip to easily connect with a PC via USB port.
 
 In order to write a code for Arduino Uno board in Morey_os, we only need to consider followings points
 
