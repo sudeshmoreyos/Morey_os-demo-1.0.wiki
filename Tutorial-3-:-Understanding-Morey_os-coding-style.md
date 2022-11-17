@@ -93,7 +93,7 @@ while in config.h we declare Macro using #define as follows :
 
 1. Finally user need to write his .c file to implement program in Morey_os. Files with '.c' extensions are known as source files in C programming. User is free to keep any name of .c file provided it do not include spaces or any special characters other than underscore '_' and dash '-'. Numbers are also allowed except for first character of the file name. So valid file names are 'led-blink.c', 'hello.c','hello123.c' etc. Invalid file names are 'hello world.c' , 'led@blink.c', '1led.c', etc. After saving user code with .c extension, the name of user code must be assigned to PROJECT Macro in Makefile, as discussed before. Otherwise Morey_os will not know that it has to compile which user code.
 
-2. To understand the typical content of '.c' file, let us explore an example code 'led-blink.c' that can be found in examples folder (examples\board-examples\arduino-uno\led-blink) of Morey_os. The content of 'led-blink.c' is as follows : 
+2. To understand the typical content of '.c' file, let us explore an example code 'led-blink.c' that can be found in examples folder ([examples\board-examples\arduino-uno\led-blink](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/led-blink)) of Morey_os. The content of 'led-blink.c' is as follows : 
 
 // Declare here all header files used in the code.h , OS related files are included by default
 
@@ -197,9 +197,11 @@ E. Task run
 
 A. **Header files** : user code must include **morey_os.h** header file. Also we need digital input output functionality to blink LEDs hence we will also add **Digital.h** header file. Similarly all other essential headers files must be added at the top of the code.
 
-B. **setup function** : It is similar to setup function of Arduino programming , which runs once when board or controller is powered up. setup function usually includes peripheral initialization functions, like function **Digital.pinmode(pin13,OUTPUT);** which set pin13 of Arduino Uno in output mode. It is important to note that setup function runs before initialization of OS functionality. Also setup function should not include interrupt dependent functions because global interrupt is enabled after setup function run.
+B. **setup function** : It is similar to setup function of Arduino programming , which runs once when board or controller is powered up. setup function usually includes peripheral initialization functions, like function **Digital.pinmode(pin13,OUTPUT);** which set pin13 of Arduino Uno in output mode. It is important to note that setup function runs before initialization of OS functionality. Also setup function should not include interrupt dependent functions because global interrupt is enabled only after setup function run.
 
-C. **Task creation** : Tasks implement parallel processing using Morey_os kernel functionality. Tasks are similar to loop function in arduino programming. Arduino allows only one loop in a code, while Morey_os allows multiple Tasks independently running in parallel. Maximum of 32 tasks are allowed in one project. Tasks can be created using Macro **TASK_CREATE(task1,"task1 name")**. TASK_CREATE Macro has two inputs, first one is the task name while second one is task string name which is used during code debugging. The first input i.e. task name cannot include spaces or special characters other than underscore '_' or dash '-', However there is no such restriction for second input i.e. task string name. task string must be written in **double quotes " "**. User can create up to 32 independent tasks. In the example 'led-blink.c' code two tasks LED1 and LED2 are created as : 
+C. **Task creation** : Tasks implement parallel processing using Morey_os kernel functionality. Tasks are similar to loop function in arduino programming. Arduino allows only one loop in a code, while Morey_os allows multiple Tasks independently running in parallel. Maximum of 32 tasks are allowed in one project. Tasks can be created using Macro **TASK_CREATE(task1,"task1 name")**. 
+
+TASK_CREATE Macro has two inputs, first one is the task name while second one is task string name which is used during code debugging. The first input i.e. task name cannot include spaces or special characters other than underscore '_' or dash '-', However there is no such restriction for second input i.e. task string name. task string must be written in **double quotes " "**. User can create up to 32 independent tasks. In the example 'led-blink.c' code two tasks LED1 and LED2 are created as : 
 
 **TASK_CREATE(LED1,"LED-1");**
 
@@ -246,5 +248,5 @@ If any task needs to run infinitely a while loop may be used in between BEGIN();
 
 In the task example above, we can see that **Digital.write(pin13,HIGH);** sets pin13 high while **Digital.write(pin13,LOW);** sets pin13 low. **DELAY_SEC_PRECISE(0.1);** implements delay of 0.1 seconds or 100 milli seoconds.
 
-This completes our basic introduction to Morey_os programming style. Detailed discussions will be followed in subsequent tutorials.
+This completes our basic introduction to Morey_os programming style. Next let us know different drivers supported by morey_os. We will start with Digital driver in [Tutorial-4](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os).
 
