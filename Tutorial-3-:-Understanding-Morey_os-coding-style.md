@@ -84,7 +84,7 @@ while in config.h we declare Macro using #define as follows :
 
 1. Finally user need to write his .c file to implement program in Morey_os. Files with '.c' extensions are known as source files in C programming. User is free to keep any name of .c file provided it do not include spaces or any special characters other than underscore '_' and dash '-'. Numbers are also allowed except for first character of the file name. So valid file names are 'led-blink.c', 'hello.c','hello123.c' etc. Invalid file names are 'hello world.c' , 'led@blink.c', '1led.c', etc. After saving user code with .c extension, the name of user code must be assigned to PROJECT Macro in Makefile, as discussed before. Otherwise Morey_os will not know that it has to compile which user code.
 
-2. To understand the typical content of '.c' file, let us explore an example code 'led-blink.c' that can be found in examples folder ([examples\board-examples\arduino-uno\led-blink](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/led-blink)) of Morey_os. The content of 'led-blink.c' is as follows : 
+2. To understand the typical content of '.c' file, let us explore an example code [led-blink.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/led-blink) that can be found in examples folder ([examples\board-examples\arduino-uno\led-blink](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/led-blink)) of Morey_os. The content of 'led-blink.c' is as follows : 
 
 
 ***
