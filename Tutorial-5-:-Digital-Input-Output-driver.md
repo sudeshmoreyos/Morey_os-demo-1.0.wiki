@@ -125,6 +125,14 @@ END();
 
 ***
 
+<img width="958" alt="code-1" src="https://user-images.githubusercontent.com/108395648/202443156-8c388c2b-c1a7-4cc8-ae45-1c25acf31c04.png">
+
+
+<img width="960" alt="code-2" src="https://user-images.githubusercontent.com/108395648/202443645-548f3563-1a2b-4314-ada9-85fc7c6abef7.png">
+
+<img width="959" alt="code-3" src="https://user-images.githubusercontent.com/108395648/202443854-43efb91e-34bc-4a52-b874-49602c4259b5.png">
+
+
 Code Explanation : 
 
 1. **morey_os.h** header file is compulsory to include in all codes. Since we are using digital driver functionality, we have added **Digital.h** header too.
