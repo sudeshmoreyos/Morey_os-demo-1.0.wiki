@@ -36,12 +36,12 @@ This function is used to set value of an output pin. Before using this function,
 
 This function is used to read the input status of an input pin. Before using this function, selected pin must be set as **INPUT** or **INPUT_PULLUP** using **Digital.pinmode** function. It takes one input as pin number and gives 1 or 0 as output. This function can also be used for pins which are set in OUTPUT direction. This function reads the current output state of the selected pin.
 
-Let us now check an example code named [digital-input-output.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output) which implements both digital input and output. The code is as follows : 
+# 4. Example Code
+
+Let us now check an example code named [digital-input-output.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output) that can be found in example folder ([examples/board-examples/arduino-uno/digital-input-output](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output)). It implements both digital input and output. The code is as follows : 
 
 
 ***
-
-{
 
 #include "morey_os.h"
 
@@ -236,7 +236,7 @@ BEGIN();
 ***
 
 
-7. What happens if we forget to use at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop? Detailed discussions of cooperative thread implementation is done is subsequent tutorials. Let me share basic information here. In Morey_os tasks must return their control to Morey_os kernel. Being cooperative thread implementation, OS cannot take back control on its own. Control to OS is returned back to OS by **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. If we forgot to add it, respective task will stuck in infinite loop without returning control to OS. In that case after 2 seconds, watchdog timer is triggered and OS will restart itself. So if in any code implementation, if you notice that code is automatically restarting again and again, you might have missed adding DELAY_SEC() macros inside an infinite loop.
+7. What happens if we forget to use at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop? Detailed discussions of cooperative thread implementation is done is subsequent tutorials. Let me share basic information here. In Morey_os, tasks must return their control to Morey_os kernel. Being cooperative thread implementation, OS cannot take back control on its own. Control to OS is returned back to OS by **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. If we forgot to add it, respective task will stuck in infinite loop without returning control to OS. In that case after 2 seconds, watchdog timer is triggered and OS will restart itself. So in any code implementation, if you notice that code is automatically restarting again and again, then you might have missed adding DELAY_SEC() macros inside an infinite loop.
 
 8. Content of Makefile is as follows :
 
