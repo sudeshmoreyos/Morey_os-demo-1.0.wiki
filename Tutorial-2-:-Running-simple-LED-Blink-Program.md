@@ -6,6 +6,8 @@ In this tutorial we will learn how to run an example code named **led-blink** on
 
 2. You should have an Arduino Uno Board.
 
+3. Arduino software installed on your PC to install essential drivers for Arduino Uno Board.
+
 ## The steps to run our first program is as follows : 
 
 1. Connect Arduino Uno to your PC.
@@ -36,5 +38,7 @@ You should write the same **COM port** where your Arduino uno is connected to yo
 <img width="547" alt="git bash-3" src="https://user-images.githubusercontent.com/108395648/197753988-a278d308-214c-49f9-a364-3edee6ff45e8.png">
 
 6. Now Led-13 of your Arduino Uno should be blinking. You can also connect an LED to pin A0 of Arduino. Both LEDs will blink together. Congratulations you have implemented your first Morey_os code!
+
+Let us now understand our led-blink code in detail by reading [Tutorial-3](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)
 
 
