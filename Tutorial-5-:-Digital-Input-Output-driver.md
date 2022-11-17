@@ -135,6 +135,10 @@ Code Explanation :
 
 2. In setup function we have declared pin13 and pin12 of Arduino Uno as output while pin2 is set as input.
 
+
+***
+
+
 void setup(void)
 
 {    
@@ -148,6 +152,9 @@ void setup(void)
 }
 
 
+***
+
+
 3. We have created two tasks named **led_blink** and **input_test**. Please note **TASK_CREATE** Macro has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
 TASK_CREATE(led_blink,"led blink");
@@ -159,6 +166,10 @@ TASK_CREATE(input_test,"input test");
 TASK_AUTOSTART(&led_blink, &input_test);
 
 5. Next we declare **TASK_RUN** for both the tasks. **led_blink** task blinks LED connected at pin13 after every 0.5 seconds. To give delay in morey_os we can use **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that to blink LED continuously we have used **while(1)** in our code which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro. To give delay between LED blinks we have used **DELAY_SEC(0.5);** hence this condition is satisfied.
+
+
+***
+
 
 TASK_RUN(led_blink)
 
@@ -184,7 +195,15 @@ TASK_RUN(led_blink)
 
 }
 
+
+***
+
+
 6. **input_check** task continuously reads input from pin2 and accordingly gives high low output to pin12. Again here we are using an infinite loop using **while(1)**. In a typical code we will not use any delay in this infinite loop. But since it is a requirement for morey_os to add at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop, we have added **DELAY_SEC(0.1);** Ideally this delay should be as low as possible for fast response. **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros supports minimum of 1 milli-second or 0.001 second delay. However, it is recommended not to give delay less than 50 milli-second or 0.05 Seconds.
+
+
+***
+
 
 TASK_RUN(input_test)
 
@@ -213,9 +232,16 @@ BEGIN();
 
 }
 
+
+***
+
+
 7. What happens if we forget to use at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop? Detailed discussions of cooperative thread implementation is done is subsequent tutorials. Let me share basic information here. In Morey_os tasks must return their control to Morey_os kernel. Being cooperative thread implementation, OS cannot take back control on its own. Control to OS is returned back to OS by **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. If we forgot to add it, respective task will stuck in infinite loop without returning control to OS. In that case after 2 seconds, watchdog timer is triggered and OS will restart itself. So if in any code implementation, if you notice that code is automatically restarting again and again, you might have missed adding DELAY_SEC() macros inside an infinite loop.
 
 8. Content of Makefile is as follows :
+
+***
+
 
 PROJECT = digital-input-output
 
@@ -225,9 +251,16 @@ BOARD = ARDUINO_UNO
 
 include $(MOREY_OS_PATH)/Makefile.include
 
+***
+
+
 PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
 9. This code is simple and requires no special configurations. Hence **config.h** file content will remain same as below : 
+
+
+***
+
 
 #ifndef CONFIG_H
 
@@ -237,3 +270,5 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 #endif
 
+
+***
