@@ -46,17 +46,74 @@ So SevenSegment functions will simply skip that pin and you can save digital pin
 
 ## 2. SevenSegment_begin
 
-After SevenSegment_t struct initialization, first function that must be used is 
+Declaration : 
 
 **void SevenSegment_begin (struct seven_segment_struct * seven_segment_obj, mos_uint8_t segment_type);**
 
-This function has two inputs. First is SevenSegment_t struct pointer and second is segment type which can be either **ANODE** for common anode or **CATHODE** for common cathode segment. This function assigns seven segment type to its struct variable and also initializes all digital pins used as output. Function is usually declared in setup function as : 
+After SevenSegment_t struct initialization, first function that must be used is SevenSegment_begin. This function has two inputs. First is SevenSegment_t struct pointer and second is segment type which can be either **ANODE** for common anode or **CATHODE** for common cathode segment. This function assigns seven segment type to its struct variable and also initializes all digital pins used as output. Function is usually declared in setup function as : 
 
 void setup {
 
 **SevenSegment_begin(&seg1,CATHODE);**
 
 }
+
+## 3. SevenSegment_print
+
+Declaration : 
+
+**void SevenSegment_print (struct seven_segment_struct * seven_segment_obj, mos_uint8_t digit);**
+
+This function is used to print digits on seven segment display. It has two inputs, first is SevenSegment_t struct pointer and other one is digits to be displayed. Digits that can be displayed using this function is as follows : 
+
+DIGIT0 or 0 or 0x00
+
+DIGIT1 or 1 or 0x01
+
+DIGIT2 or 2 or 0x02
+
+DIGIT3 or 3 or 0x03
+
+DIGIT4 or 4 or 0x04
+
+DIGIT5 or 5 or 0x05
+
+DIGIT6 or 6 or 0x06
+
+DIGIT7 or 7 or 0x07
+
+DIGIT8 or 8 or 0x08
+
+DIGIT9 or 9 or 0x09
+
+DIGITA or 10 or 0x0A
+
+DIGITB or 11 or 0x0B
+
+DIGITC or 12 or 0x0C
+
+DIGITD or 13 or 0x0D
+
+DIGITE or 14 or 0x0E
+
+DIGITF or 15 or 0x0F
+
+DIGIT_DOT or 16 or 0x10
+
+DIGIT_DASH or 17 or 0x11
+
+DIGIT_BLANK or 18 or 0x12
+
+## 4. SevenSegment_printDot
+
+Declaration : 
+
+**void SevenSegment_printDot (struct seven_segment_struct * seven_segment_obj, mos_uint8_t digit);**
+
+This function is same as SevenSegment_print with only difference that along with digit or hex character, Dot is also displayed. This function will be useful to display decimal values on the display.
+
+
+
 
 
 
