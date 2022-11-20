@@ -1,1 +1,63 @@
-In this tutorial we will learn how to implement SevenSegment library of Morey_os. In previous tutorial i.e. [Tutorial-5](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver) we learned about Digital Driver. The difference between a driver and a library is that, driver is a hardware functionality and mostly generic in nature. While library is usually written to control some specific external interface that may or may not use driver functionality. For example, in this tutorial we will learn how to display digits/characters on seven segment display. We can do that just by using Digital driver. But SevenSegment library makes our task much easier. SevenSegement library also uses Digital driver functionality to implement its functions.
+In this tutorial we will learn how to implement **SevenSegment** library of **Morey_os**. In previous tutorial i.e. [Tutorial-5](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver) we learned about **Digital Driver**. Let me explain the basic difference between a **driver** and a **library**. **Driver** is a hardware functionality and mostly generic in nature. While **library** is usually written to control some specific external interface that may or may not use driver functionality. 
+
+For example, in this tutorial we will learn how to display digits/characters on seven segment display. Digital driver is used to use input output functionality of a controller. We can display different digits on a seven segment display by simply switching on and off different segments. If we wish to display digit 2 on seven segment display, we just need to know which segments to glow and which not. So Digital driver functionality is sufficient for us to control a seven segment display. However, if we use SevenSegment library, it provides functions to directly display digit 2. We don't need to worry about which segment to switch on or off, SevenSegment library functions manage all that. Effectively for seven segment application, our task becomes much easier compared to using only Digital driver functions.
+
+# 1. Introduction to Seven Segment Display
+
+Before we discuss more about Seven segment library, let us take a brief introduction of seven segment display. Wikipedia defines seven segment as "A seven-segment display is a form of electronic display device for displaying decimal numerals that is an alternative to the more complex dot matrix displays" [link](https://en.wikipedia.org/wiki/Seven-segment_display). A typical seven segment display looks something like below :
+
+<img width="279" alt="Seven Segment-1" src="https://user-images.githubusercontent.com/108395648/202904681-a0d7e270-db4c-4e9a-af1f-7ad14f7f846b.png">
+
+A Seven segment display has Seven Segments shown above as a, b, c, d, e, f, g plus one dot h. By combining the on off of these different segments, we can display different digits or some limited set of characters as well. These segments are available in different sizes and colors. Typically it has ten pins, eight for segments a to h and two as common pins. Electrically, there are two types of seven segment displays, Common Cathode and Common Anode. Both these types differ in the electrical arrangement of Segment LEDs as shown below : 
+
+![Seven Segment-2](https://user-images.githubusercontent.com/108395648/202904998-cdc1d3f5-b10e-4c2f-a275-b73f83fe04bd.png)
+
+As you can see that, in the Common Cathode display, the negative terminals of all segments are connected to common pins and vice versa for common Anode. So if we wish to glow segment A, in common cathode we need to connect Seg A pin to positive supply while common pin to ground with a resistance in series at any of the common pins. And vice versa for Common Anode seven segment display. Typical electrical connections of a common cathode Seven segment display with a Arduino Board is shown below : 
+
+<img width="466" alt="arduino connection" src="https://user-images.githubusercontent.com/108395648/202906047-22b49492-57f9-4393-a106-cbc184f6d961.png">
+ 
+Segments A to H are connected to pin0 to pin7 and common pin is connected to gnd with resistance in series. Resistance value is typically 100 ohm. While in case of common Anode connections should be like : 
+
+<img width="547" alt="arduino connection-2" src="https://user-images.githubusercontent.com/108395648/202906396-ff6e6854-342e-4dfb-87a8-503c4575afa1.png">
+
+Only difference here is that, common pin of common anode segment is connected with 5V supply.
+
+# 2. Seven Segment Library
+
+To include seven segment header file in your code, you need to add following lines in your code : 
+
+**#include "lib/SevenSegment.h"**
+ 
+You can also find sources for SevenSegment library here [SevenSegment Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
+
+ This Lib supports following initialization and functions : 
+
+## 1. Seven Segment struct initialization
+
+First step is to initialize the seven segment structure, which holds the essential data required by SevenSegment lib functions. Initialization is done as follows : 
+
+**SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7};**
+
+In above declaration we are creating a struct of type SevenSegment_t. Also we are assigning digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. This structure should be defined above setup function. Sometimes it is possible that we don't want to connect all eight digital pins to seven segment display. For example, in some application if we don't need to display dot segment, there is no point to connect any digital pin to segment pin H. In that case we can define struct as : 
+
+**SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,NOT_USED_PIN};**
+
+So SevenSegment functions will simply skip that pin and you can save digital pins of your controller or board. Please note that NOT_USED_PIN can be used for any or all segments of the display.
+
+## 2. SevenSegment_begin
+
+After SevenSegment_t struct initialization, first function that must be used is 
+
+**void SevenSegment_begin (struct seven_segment_struct * seven_segment_obj, mos_uint8_t segment_type);**
+
+This function has two inputs. First is SevenSegment_t struct pointer and second is segment type which can be either **ANODE** for common anode or **CATHODE** for common cathode segment. This function assigns seven segment type to its struct variable and also initializes all digital pins used as output. Function is usually declared in setup function as : 
+
+void setup {
+
+**SevenSegment_begin(&seg1,CATHODE);**
+
+}
+
+
+
+
