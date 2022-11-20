@@ -170,15 +170,15 @@ void setup(void)
 
 // Delcare all processes here
 
-PROCESS(SEVEN1,"SEVEN-1");
+TASK_CREATE(SEVEN1,"SEVEN-1");
 
-PROCESS(SEVEN2,"SEVEN-2");
+TASK_CREATE(SEVEN2,"SEVEN-2");
 
 // Delcare autostart  processes here. Atleast one process must be autostarted;
 
-AUTOSTART_PROCESSES(&SEVEN1, &SEVEN2);
+TASK_AUTOSTART(&SEVEN1, &SEVEN2);
 
-PROCESS_THREAD(SEVEN1)
+TASK_RUN(SEVEN1)
 
 {
 
@@ -196,7 +196,7 @@ PROCESS_THREAD(SEVEN1)
 
   {
 
-	for(i=0; i<16; i++)
+	for(i=0; i<19; i++)
 
 	{
 
@@ -206,7 +206,7 @@ PROCESS_THREAD(SEVEN1)
 
 	} 
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -216,7 +216,7 @@ PROCESS_THREAD(SEVEN1)
 
 	}
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -226,7 +226,7 @@ PROCESS_THREAD(SEVEN1)
 
 	}
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -276,7 +276,7 @@ PROCESS_THREAD(SEVEN1)
 
 }
 
-PROCESS_THREAD(SEVEN2)
+TASK_RUN(SEVEN2)
 
 {
 
@@ -294,7 +294,7 @@ PROCESS_THREAD(SEVEN2)
  
  {
 
-	for(i=0; i<16; i++)
+	for(i=0; i<19; i++)
 
 	{
 
@@ -304,7 +304,7 @@ PROCESS_THREAD(SEVEN2)
 
 	} 
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -314,7 +314,7 @@ PROCESS_THREAD(SEVEN2)
 
 	}
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -324,7 +324,7 @@ PROCESS_THREAD(SEVEN2)
 
 	}
 
-    for(i=0; i<16; i++)
+    for(i=0; i<19; i++)
 
 	{
 
@@ -376,3 +376,302 @@ PROCESS_THREAD(SEVEN2)
 
 
 ***
+<img width="959" alt="code-1" src="https://user-images.githubusercontent.com/108395648/202921340-791937fa-8f59-4569-b40a-0f4ac423fa3b.png">
+
+<img width="958" alt="code-2" src="https://user-images.githubusercontent.com/108395648/202921343-8abfc320-3cf9-48c5-9113-bea6fd0c0184.png">
+
+<img width="959" alt="code-3" src="https://user-images.githubusercontent.com/108395648/202921351-ca7bac48-4f9f-4139-bf12-c3271cf0ee4f.png">
+
+<img width="957" alt="code-4" src="https://user-images.githubusercontent.com/108395648/202921501-6dc2e434-2810-4762-955b-8389ac61fed9.png">
+
+<img width="940" alt="code-5" src="https://user-images.githubusercontent.com/108395648/202921509-643f1558-656a-4752-8b52-a34079d23303.png">
+
+
+Code Explanation : 
+
+1. morey_os.h header file is compulsory to include in all codes. Since we are using SevenSegment lib functionality, we have added lib/sevensegment.h header too.
+
+#include "morey_os.h"
+
+#include "lib/SevenSegment.h"
+
+2. Two structs of type SevenSegment_t are initialized by name seg1 and seg2. Respective digital pins of board are assigned to seg1 and seg2. seg1 is connected to pin0 to pin7 while seg2 is connected to pinA0 to pinA5 and pin8 & pin9.
+
+SevenSegment_t seg1={pin0,pin1,pin2,pin3,pin4,pin5,pin6,pin7},seg2={pinA0,pinA1,pinA2,pinA3,pinA4,pinA5,pin8,pin9};
+
+3. seg1 is initialized as common Anode while seg2 is initialized as common Cathode. 
+
+void setup(void)
+
+{    
+
+	SevenSegment_begin(&seg1, ANODE);
+
+	SevenSegment_begin(&seg2, CATHODE);
+
+}
+
+4. We have created two tasks named SEVEN1 and SEVEN2. Please note TASK_CREATE Macro has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
+
+TASK_CREATE(led_blink,"led blink");
+
+TASK_CREATE(input_test,"input test");
+
+5. Next we autostart both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will autostart all tasks at controller/board boot time.
+
+TASK_AUTOSTART(&SEVEN1, &SEVEN2);
+
+6. Next we declare TASK_RUN for both the tasks. SEVEN1 task implements all five functions namely SevenSegment_print, SevenSegment_printDot, SevenSegment_printReverse, SevenSegment_printDotReverse and SevenSegment_customPrint for seg1. In TASK_RUN(SEVEN1) a static integer variable 'i' is declared. Please note all variables in Morey_os must be declared as static. Reason for this is declared in subsequent tutorials. Also 'for loops' are implemented till 'i = 18' or 'i < 19', to display dot (16), dash (17) and blank (18) symbols. SevenSegment_print function displays 0-9, A-F, dot, dash and blank after every 0.5 second delay. SevenSegment_printDot function displays 0-9, A-F, dot, dash and blank along with a dot after every 0.5 second delay. SevenSegment_printReverse function displays 0-9, A-F, dot, dash and blank in upside down manner after every 0.5 second delay. SevenSegment_printDotReverse function displays 0-9, A-F, dot, dash and blank in upside down manner along with a dot after every 0.5 second delay. Finally SevenSegment_customPrint function one by one displays each segment of both seven segment displays.
+
+To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(0.5); hence this condition is satisfied.
+
+
+***
+
+TASK_RUN(SEVEN1)
+
+{
+
+  // Declare all variables here, please read documentation to understand 
+
+  // which variables should be declared as static variables            
+
+   static int i=0;
+
+  // Process starts here  
+
+  BEGIN();
+
+  while(1)
+
+  {
+
+	for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_print(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	} 
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printDot(&seg1, i);	
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printReverse(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printDotReverse(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+	SevenSegment_customPrint(&seg1,1,0,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,1,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,1,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,1,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,1,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,1,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,0,1,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,0,0,1);
+
+	DELAY_SEC_PRECISE(0.5);
+
+  }
+
+  // process ends here
+
+  END();
+
+}
+
+***
+
+
+7. SEVEN2 task implements exact operations for seg2.
+
+***
+
+TASK_RUN(SEVEN2)
+
+{
+
+  // Declare all variables here, please read documentation to understand 
+
+  // which variables should be declared as static variables            
+ 
+  static int i=0;
+ 
+ // Process starts here  
+ 
+ BEGIN();    
+
+  while(1)
+ 
+ {
+
+	for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_print(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	} 
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printDot(&seg2, i);	
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printReverse(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<19; i++)
+
+	{
+
+		SevenSegment_printDotReverse(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}	
+
+	SevenSegment_customPrint(&seg2,1,0,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,1,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,1,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,1,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,1,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,1,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,0,1,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,0,0,1);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+  }
+
+  // process ends here
+
+  END();
+
+}
+
+
+***
+
+
+8. Content of Makefile is as follows :
+
+
+***
+
+PROJECT = seven-segment-counter
+
+MOREY_OS_PATH = ../../../..
+
+BOARD = ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include
+
+***
+
+<img width="300" alt="makefile" src="https://user-images.githubusercontent.com/108395648/202923366-f76f3276-b9f1-4bf3-9c51-6f8b9ac9b7f0.png">
+
+
+PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
+
+9. This code is simple and requires no special configurations. Hence config.h file content will remain same as below :
+
+
+***
+
+#ifndef CONFIG_H
+
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+
+#endif
+
+
+***
+
+<img width="212" alt="config" src="https://user-images.githubusercontent.com/108395648/202923397-5adcbea7-8c67-49d3-9e62-ced0d1572840.png">
+
+
+
