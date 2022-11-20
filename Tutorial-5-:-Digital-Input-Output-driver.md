@@ -261,6 +261,8 @@ include $(MOREY_OS_PATH)/Makefile.include
 
 ***
 
+<img width="300" alt="Makefile" src="https://user-images.githubusercontent.com/108395648/202923902-aa2112ac-80df-423a-b0b6-8b9aecf6df82.png">
+
 
 PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
@@ -280,3 +282,7 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 
 ***
+
+<img width="212" alt="config" src="https://user-images.githubusercontent.com/108395648/202923915-903da290-6012-432f-a22c-9d46f5408608.png">
+
+Next we will learn about SevenSegment library in [Tutorial-6](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library).
