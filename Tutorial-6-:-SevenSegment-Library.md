@@ -113,8 +113,266 @@ Declaration :
 This function is same as SevenSegment_print with only difference that along with digit or hex character, Dot is also displayed. This function will be useful to display decimal values on the display.
 
 
+## 5. SevenSegment_printReverse
+
+Declaration : 
+
+**void SevenSegment_printReverse (struct seven_segment_struct * seven_segment_obj, mos_uint8_t digit);**
+
+This function is same as SevenSegment_print with only difference that digits or hex characters are displayed upside down. This function will be useful to display upside down or reversed digits. An example application could be Digital clock implementation using four seven segment displays. In order to implement ':' between Hour digits and Minute digits we need to reverse at least one Seven Segment display. This function will be helpful to display digits on such reversed display.
+
+## 6. SevenSegment_printDotReverse
+
+Declaration : 
+
+**void SevenSegment_printDotReverse (struct seven_segment_struct * seven_segment_obj, mos_uint8_t digit);**
+
+This function is same as SevenSegment_printReverse with only difference that along with reversed/upside down digits or hex characters dot is displayed. This function will also be useful to display digits in Digital clock like examples as discussed previously.
+
+## 7. SevenSegment_customPrint
+
+Declaration : 
+
+void SevenSegment_customPrint (struct seven_segment_struct * seven_segment_obj, \
+
+mos_uint8_t custom_data_pin_a, mos_uint8_t custom_data_pin_b, mos_uint8_t custom_data_pin_c, mos_uint8_t custom_data_pin_d, \
+
+mos_uint8_t custom_data_pin_e, mos_uint8_t custom_data_pin_f, mos_uint8_t custom_data_pin_g, mos_uint8_t custom_data_pin_h);
+
+The last function of this library is SevenSegment_customPrint. If user wish to display symbols other than digits or hex characters or special symbols like dot, minus or blank, he/she can use this function to display customs symbols. This function has 9 inputs. First input is SevenSegment_t struct pointer, and rest inputs are 1 ( on ) or 0 ( off ) state of segments A to H. Please note values other than 0 or 1 are invalid and will be treated as 1. 
+
+# 2. SevenSegment lib Example Code
+
+Let us now check an example code named [seven-segment-counter.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/seven-segment) that can be found in example folder ([examples/board-examples/arduino-uno/seven-segment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/seven-segment)). It implements two seven segment counters. First seven segment is common cathode while other one is common anode. The code is as follows :
 
 
+***
+
+// Declare here all header files used in the code.h , OS related files are included by default
+
+#include "morey_os.h"
+
+#include "lib/sevensegment.h"
+
+SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7},seg2={C0,C1,C2,C3,C4,C5,B0,B1};
+
+// Declare all initialization functions of controller peripherals in the setup function below
+
+void setup(void)
+
+{    
+
+	SevenSegment_begin(&seg1, ANODE);
+
+	SevenSegment_begin(&seg2, CATHODE);
+
+}
+
+// Delcare all processes here
+
+PROCESS(SEVEN1,"SEVEN-1");
+
+PROCESS(SEVEN2,"SEVEN-2");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+
+AUTOSTART_PROCESSES(&SEVEN1, &SEVEN2);
+
+PROCESS_THREAD(SEVEN1)
+
+{
+
+  // Declare all variables here, please read documentation to understand 
+
+  // which variables should be declared as static variables            
+
+   static int i=0;
+
+  // Process starts here  
+
+  BEGIN();
+
+  while(1)
+
+  {
+
+	for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_print(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	} 
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printDot(&seg1, i);	
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printReverse(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printDotReverse(&seg1, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+	SevenSegment_customPrint(&seg1,1,0,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,1,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,1,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,1,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,1,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,1,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,0,1,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg1,0,0,0,0,0,0,0,1);
+
+	DELAY_SEC_PRECISE(0.5);
+
+  }
+
+  // process ends here
+
+  END();
+
+}
+
+PROCESS_THREAD(SEVEN2)
+
+{
+
+  // Declare all variables here, please read documentation to understand 
+
+  // which variables should be declared as static variables            
+ 
+  static int i=0;
+ 
+ // Process starts here  
+ 
+ BEGIN();    
+
+  while(1)
+ 
+ {
+
+	for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_print(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	} 
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printDot(&seg2, i);	
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printReverse(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}
+
+    for(i=0; i<16; i++)
+
+	{
+
+		SevenSegment_printDotReverse(&seg2, i);
+
+		DELAY_SEC_PRECISE(0.5);
+
+	}	
+
+	SevenSegment_customPrint(&seg2,1,0,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,1,0,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,1,0,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,1,0,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,1,0,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,1,0,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,0,1,0);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+	SevenSegment_customPrint(&seg2,0,0,0,0,0,0,0,1);
+
+	DELAY_SEC_PRECISE(0.5);
+	
+  }
+
+  // process ends here
+
+  END();
+
+}
 
 
-
+***
