@@ -42,4 +42,24 @@ pin-16 : Backlight-
 
 Vcc and Gnd pins are used to power up the LCD. Contrast pin is used to control intensity of displayed text on LCD. RS, RW, EN are control pins. Data0 to Data7 are data pins to communicate with LCD. Backlight+ and Backlight- are used to optionally glow backlight of the LCD.
 
+# 2. Liquid Crystal Wiring connections
+
+In order to display text on LCD, we need to first connect it with controller/Board. As discussed before LCD has three control pins and eight data pins.  In standard wiring connections, we need to connect all control pins plus data pins. That uses total 11 pins of controller/board. Using these many pins wastes lots of controllers pins. Hence a different option is used, in which only 6 pins are required, namely 
+
+# 3. LiquidCrystal Library
+
+To include LiquidCrystal header file in your code, you need to add following lines in your code :
+
+#include "lib/LiquidCrystal.h"
+
+You can also find sources for LiquidCrystal library here [LiquidCrystal Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
+
+This Lib supports following initialization and functions :
+
+## 1. Liquid Crystal Struct initialization
+
+First step is to initialize the Liquid Crystal structure, which holds the essential data required by SevenSegment lib functions. Initialization is done as follows :
+
+SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7};
+
 
