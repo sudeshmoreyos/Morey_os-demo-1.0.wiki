@@ -44,7 +44,11 @@ Vcc and Gnd pins are used to power up the LCD. Contrast pin is used to control i
 
 # 2. Liquid Crystal Wiring connections
 
-In order to display text on LCD, we need to first connect it with controller/Board. As discussed before LCD has three control pins and eight data pins.  In standard wiring connections, we need to connect all control pins plus data pins. That uses total 11 pins of controller/board. Using these many pins wastes lots of controllers pins. Hence a different option is used, in which only 6 pins are required, namely 
+In order to display text on LCD, we need to first connect it with controller/Board. As discussed before LCD has three control pins and eight data pins.  In standard wiring connections, we need to connect all control pins plus data pins. That uses total 11 pins of controller/board. Using these many pins wastes lots of controllers pins. Hence a different option is used, in which only 6 pins are required, namely RS, EN, Data4, Data5, Data6, and Data7. However, it must be noted that RW pin must be grounded by default. LiquidCrystal library currently supports only 6 pin mode. So wiring connection with Arduino Uno may typically look like as follows : 
+
+<img width="819" alt="arduino connection" src="https://user-images.githubusercontent.com/108395648/203758884-f1f7411b-0ef9-4178-b0a9-63fa46eadd03.png">
+
+As shown above pin13 to pin8 of Arduino Uno are connected to RS, EN, Data4, Data5, Data6  and Data7 respectively. RW pin of LCD is grounded while Vcc and Gnd are connected to power supply. Data0 to Data3 are left unconnected. Backlight pins may optionally be connected to 5V supply.
 
 # 3. LiquidCrystal Library
 
@@ -58,8 +62,24 @@ This Lib supports following initialization and functions :
 
 ## 1. Liquid Crystal Struct initialization
 
-First step is to initialize the Liquid Crystal structure, which holds the essential data required by SevenSegment lib functions. Initialization is done as follows :
+First step is to initialize the Liquid Crystal structure, which holds the essential data required by LiquidCrystal lib functions. Initialization is done as follows :
 
-SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7};
+LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};
+
+In above declaration we are creating a struct of type LiquidCrystal_t. Also we are assigning digital pins to struct which should be connected to LCD in segment order RS, EN, Data4, Data5, Data6  and Data7 respectively. This structure should be defined above setup function.
+
+## 2. LiquidCrsytal_begin
+
+Declaration:
+
+**void lcd_begin(LiquidCrystal_t * lcd_struct, mos_uint8_t cols, mos_uint8_t rows);**
+
+After LiquidCrystal_t struct initialization, first function that must be used is LiquidCrystal_begin. This function has three inputs. First input is LiquidCrystal_t struct pointer. Second is number of columns supported by LCD and third is number of rows supported by LCD. For example a 16x2 LCD has 16 columns and 2 rows. Function is usually declared in setup function as :
+
+void setup {
+
+**LiquidCrystal_begin(&lcd,16,2);**
+
+}
 
 
