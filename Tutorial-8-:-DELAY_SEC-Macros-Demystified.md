@@ -20,6 +20,9 @@ Morey_os is based on cooperative threads. Threads here means task in Morey_os wh
 
 Let us understand how this task switching is implemented in Morey_os. Let assume we have two independent tasks implementing simple LED blinking. 
 
+***
+
+
 Task-1 : 
 
 TASK_RUN(led1)
@@ -73,6 +76,10 @@ END();
 
 }
 
+
+***
+
+
 Assuming LEDs are connected to both pin12 and pin13 of Arduino Uno, task-1 blinks LED at pin13 after very 1 second delay, while task-2 blinks LED at pin12 after every 0.1 second delay. Since both LEDs blinks simultaneously, we get an illusion that both tasks are running in parallel. In practice, Morey_os implements multi-tasking in following steps : 
 
 1. Controller/Board power-ups
@@ -122,6 +129,10 @@ So if by mistake we forget to add a delay inside an infinite loop, that task wil
 
 It is also very important to note that while adding DELAY_SEC or DELAY_SEC_PRECISE macro inside an infinite loop, it must run at least once every loop run. Lets take an example code below : 
 
+
+***
+
+
 TASK_RUN(test)
 {
 
@@ -149,7 +160,14 @@ END();
 
 }
 
+
+***
+
+
 Now as you can see in above code, we did add DELAY_SEC macro but inside an if statement. if statement works on condition here which is x == 1. if this condition is not satisfied code will not enter if block, effectively DELAY_SEC macro wont run in every loop run. As a result at times code will stuck in infinite loop and controller will restart after watchdog expires. A simple solution to it is as follows : 
+
+
+***
 
 TASK_RUN(test)
 {
@@ -179,6 +197,10 @@ DELAY_SEC(0.05);
 END();
 
 }
+
+
+***
+
 
 So as shown above we added DELAY_SEC(0.05) which gives delay of 50 milli seconds in each loop. And this DELAY_SEC macro will always run in every loop run. So our code will never stuck in infinite loop. DELAY_SEC Macros support minimum delay of 1 milli second. However exact delay is not guaranteed every time. Hence is advised not to give delay less than 50 milli seconds.
 
