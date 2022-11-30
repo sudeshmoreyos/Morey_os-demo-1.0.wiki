@@ -52,7 +52,7 @@ END();
 Task-2 : 
 
 
-TASK_RUN(led1)
+TASK_RUN(led2)
 
 {
 
@@ -120,14 +120,16 @@ All the above mentioned steps may be visualized graphically in the diagram below
 <img width="796" alt="task-switching" src="https://user-images.githubusercontent.com/108395648/204542863-0355fdc4-12d0-4c8e-9608-273c246e863c.png">
 
 
-So as explained above DELAY_SEC macro does two critical things to do: 
+# 3. Importance of DELAY_SEC Macros
+
+So as explained above DELAY_SEC macro has two critical things to do: 
 
 1. Schedules delay for desired time in seconds with 0.001 sec or 1 millisecond resolution.
 2. Return control to OS so that it can service other tasks as well.
 
-So if by mistake we forget to add a delay inside an infinite loop, that task will stuck in that infinite loop and will never return control to OS. Effectively code will hung. To avoid this hung state Morey_os takes help of Watchdog timer. Based on controller, watchdog timer is set for 1 or 2 seconds. Which means if code is hung for more than 1 or 2 seconds, watchdog will reset the controller and it will restart. So if in case your Morey_os code restarts again and again, that means you have forgot to add DELAY_SEC or DELAY_SEC_PRECISE macro inside an infinite loop.
+So if by mistake we forget to add a delay inside an infinite loop, that task will stuck in that infinite loop and will never return control to OS. Effectively code will hung. To avoid this hung state Morey_os takes help of Watchdog timer. Based on controller, watchdog timer is set for 1 or 2 seconds. Which means if code is hung for more than 1 or 2 seconds, watchdog will reset the controller and it will restart. So if in case your Morey_os code restarts again and again, that means you have forgot to add DELAY_SEC or DELAY_SEC_PRECISE macro inside an infinite loop. Please not DELAY_SEC macros can only be used inside TASK_RUN and nowhere else. Also DELAY_SEC Macros cannot be used inside any sub-functions.
 
-It is also very important to note that while adding DELAY_SEC or DELAY_SEC_PRECISE macro inside an infinite loop, it must run at least once every loop run. Lets take an example code below : 
+It is very important to note that while adding DELAY_SEC or DELAY_SEC_PRECISE macro inside an infinite loop, it must run at least once every loop run. Lets take an example code below : 
 
 
 ***
@@ -164,7 +166,7 @@ END();
 ***
 
 
-Now as you can see in above code, we did add DELAY_SEC macro but inside an if statement. if statement works on condition here which is x == 1. if this condition is not satisfied code will not enter if block, effectively DELAY_SEC macro wont run in every loop run. As a result at times code will stuck in infinite loop and controller will restart after watchdog expires. A simple solution to it is as follows : 
+Now as you can see in above code, we did add DELAY_SEC macro but inside an if statement. if statement works on condition here which is x == 1. if this condition is not satisfied code will not enter if block, effectively DELAY_SEC macro wont run in every loop run. As a result at times code will stuck inside infinite loop and controller will restart after watchdog expires. A simple solution to it is as follows : 
 
 
 ***
@@ -202,11 +204,46 @@ END();
 ***
 
 
-So as shown above we added DELAY_SEC(0.05) which gives delay of 50 milli seconds in each loop. And this DELAY_SEC macro will always run in every loop run. So our code will never stuck in infinite loop. DELAY_SEC Macros support minimum delay of 1 milli second. However exact delay is not guaranteed every time. Hence is advised not to give delay less than 50 milli seconds.
+So as shown above we added DELAY_SEC(0.05) which gives delay of 50 milli seconds in each loop. And this DELAY_SEC macro will always run in every loop run. So our code will never stuck in infinite loop. DELAY_SEC Macros support minimum delay of 1 milli second. However exact delay is not guaranteed every time. Hence it is advised not to give delay less than 50 milli seconds using DELAY_SEC or DELAY_SEC_PRECISE Macros.
 
-# 3. DELAY_SEC vs DELAY_SEC_PRECISE
+# 4. DELAY_SEC vs DELAY_SEC_PRECISE
 
+In this section we will explore the difference between DELAY_SEC and DELAY_SEC_PRECISE Macros. Let us take the example of task-1 discussed in point-2 above. In this example we are blinking led connected to pin13 after every one second. We have used DELAY_SEC macro in this code. If we replace these with DELAY_SEC_PRECISE macros, let us understand the difference as explained in the diagram below : 
 
+<img width="741" alt="delay_sec_precise" src="https://user-images.githubusercontent.com/108395648/204822143-152b5622-fc29-4526-a592-2fce3d1dfeaf.png">
 
+As shown above, there are code blocks. Left side code block uses DELAY_SEC Macro while right side block used DELAY_SEC_PRECISE. Let us assume that Digital.write function takes 1 milli second to set the output to HIGH or LOW ( It is assumption, in practice it is much lesser). So in between the codes I have shown the time stamp after execution of each line of the code.
 
+Let us first understand the time-stamps for Task-1 using DELAY_SEC Macro : 
 
+1. Task begins at Time = 0.000 sec
+2. It completes till BEGIN(); Macro at TIME = 0.000 sec
+3. Sets pin13 HIGH at TIME = 0.001 sec
+4. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 1.001
+5. Sets pin13 LOW, TIME = 1.002
+6. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 2.002
+7. while loop ends, so it goes to the top again. 
+8. Sets pin13 HIGH again, TIME = 2.003 sec
+9. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 3.003
+10. Sets pin13 LOW, TIME = 3.004
+11. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 4.004
+12. And the process repeats.
+
+As you see that, delay due to Digital.write function is added to delay due to DELAY_SEC macro. In most cases this delay will be very small, but in long run it may become significant.
+
+Let us first understand the time-stamps for Task-1 using DELAY_SEC_PRECISE Macro :
+
+Task begins at Time = 0.000 sec
+2. It completes till BEGIN(); Macro at TIME = 0.000 sec
+3. Sets pin13 HIGH at TIME = 0.001 sec
+4. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 1.000
+5. Sets pin13 LOW, TIME = 1.001
+6. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 2.000
+7. while loop ends, so it goes to the top again. 
+8. Sets pin13 HIGH again, TIME = 2.001 sec
+9. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 3.000
+10. Sets pin13 LOW, TIME = 3.001
+11. Waits for 1 second. So at the end of DELAY_SEC execution time stamp is TIME = 4.000
+12. And the process repeats.
+
+As you see that, delay due to Digital.write function is not added to delay due to DELAY_SEC macro. DELAY_SEC_PRECISE consider all other delays and adjust itself to given exact delay from last DELAY_SEC_MACRO call. So this is advantage of DELAY_SEC_PRECISE over DELAY_SEC.
