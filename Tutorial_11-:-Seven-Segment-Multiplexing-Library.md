@@ -1,0 +1,1 @@
+This library is used to implement Seven-Segment multiplexing.
