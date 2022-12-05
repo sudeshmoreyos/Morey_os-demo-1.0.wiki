@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) 7 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified)
+
 In this tutorial, we will explore LiquidCrystal.h library. Let us first take a brief introduction of an Alphanumeric LCD. 
 
 # 1. Introduction to Alphanumeric LCD
@@ -433,5 +435,10 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 #endif
 
 <img width="219" alt="config" src="https://user-images.githubusercontent.com/108395648/203948324-2ed01fb7-2c1c-4d4a-b055-8060ed140019.png">
+
+
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) 7 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified)
+
+
 
 
