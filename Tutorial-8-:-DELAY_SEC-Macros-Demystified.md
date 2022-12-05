@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-7-:-LiquidCrystal-library) 8 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library)
+
 In this tutorial we wil explore little bit more about **DELAY_SEC()** and **DELAY_SEC_PRECISE()** Macros. 
 
 # 1. Morey_os Pre-Built Macros
@@ -247,3 +249,6 @@ Task begins at Time = 0.000 sec
 12. And the process repeats.
 
 As you see that, delay due to Digital.write function is not added to delay due to DELAY_SEC macro. DELAY_SEC_PRECISE consider all other delays and adjust itself to given exact delay from last DELAY_SEC_MACRO call. So this is advantage of DELAY_SEC_PRECISE over DELAY_SEC.
+
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-7-:-LiquidCrystal-library) 8 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library)
+
