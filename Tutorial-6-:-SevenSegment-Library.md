@@ -152,7 +152,7 @@ Let us now check an example code named [seven-segment-counter.c](https://github.
 
 #include "lib/sevensegment.h"
 
-SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7},seg2={C0,C1,C2,C3,C4,C5,B0,B1};
+SevenSegment_t seg1={pin0,pin1,pin2,pin3,pin4,pin5,pin6,pin7},seg2={pinA0,pinA1,pinA2,pinA3,pinA4,pinA5,pin8,pin9};
 
 // Declare all initialization functions of controller peripherals in the setup function below
 
@@ -421,7 +421,7 @@ TASK_AUTOSTART(&SEVEN1, &SEVEN2);
 
 6. Next we declare TASK_RUN for both the tasks. SEVEN1 task implements all five functions namely SevenSegment_print, SevenSegment_printDot, SevenSegment_printReverse, SevenSegment_printDotReverse and SevenSegment_customPrint for seg1. In TASK_RUN(SEVEN1) a static integer variable 'i' is declared. Please note all variables in Morey_os must be declared as static. Reason for this is declared in subsequent tutorials. Also 'for loops' are implemented till 'i = 18' or 'i < 19', to display dot (16), dash (17) and blank (18) symbols. SevenSegment_print function displays 0-9, A-F, dot, dash and blank after every 0.5 second delay. SevenSegment_printDot function displays 0-9, A-F, dot, dash and blank along with a dot after every 0.5 second delay. SevenSegment_printReverse function displays 0-9, A-F, dot, dash and blank in upside down manner after every 0.5 second delay. SevenSegment_printDotReverse function displays 0-9, A-F, dot, dash and blank in upside down manner along with a dot after every 0.5 second delay. Finally SevenSegment_customPrint function one by one displays each segment of both seven segment displays.
 
-To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(0.5); hence this condition is satisfied.
+To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is done in [Tutorial 8 : DELAY_SEC Macros Demystified](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified). Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(0.5); hence this condition is satisfied.
 
 
 ***
