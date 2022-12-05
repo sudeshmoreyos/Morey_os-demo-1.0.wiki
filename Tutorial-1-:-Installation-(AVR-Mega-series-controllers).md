@@ -125,3 +125,5 @@ b.	running commands in git bash
 <img width="445" alt="morey_os" src="https://user-images.githubusercontent.com/108395648/194637001-8c9d3982-b897-4650-9e74-226a5b0bca2d.png">
 
 Great! You are done with morey_os installation process. Now its time to try out your first example in morey_os. So lets proceed to [Tutorial-2](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program).
+
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) **1** [Next >>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program)     
