@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program) 3 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os)
+
 In this tutorial we will learn how to write a program from scratch using Morey_os Embedded Operating System. To write a program we need to compulsorily create three files :
 1. Makefile
 2. config.h
@@ -256,4 +258,7 @@ If any task needs to run infinitely a while loop may be used in between BEGIN();
 In the task example above, we can see that **Digital.write(pin13,HIGH);** sets pin13 high while **Digital.write(pin13,LOW);** sets pin13 low. **DELAY_SEC_PRECISE(0.1);** implements delay of 0.1 seconds or 100 milli seoconds.
 
 This completes our basic introduction to Morey_os programming style. Next let us know different drivers supported by morey_os. We will start with Digital driver in [Tutorial-4](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os).
+
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program) 3 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os)
+
 
