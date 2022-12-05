@@ -43,4 +43,5 @@ You should write the same **COM port** where your Arduino uno is connected to yo
 
 Let us now understand our led-blink code in detail by reading [Tutorial-3](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)
 
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-1-:-Installation-(AVR-Mega-series-controllers)) 2 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)
 
