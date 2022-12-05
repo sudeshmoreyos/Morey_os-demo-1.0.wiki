@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver) 6 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-7-:-LiquidCrystal-library)
+
 In this tutorial we will learn how to implement **SevenSegment** library of **Morey_os**. In previous tutorial i.e. [Tutorial-5](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver) we learned about **Digital Driver**. Let me explain the basic difference between a **driver** and a **library**. **Driver** is a hardware functionality and mostly generic in nature. While **library** is usually written to control some specific external interface that may or may not use driver functionality. 
 
 For example, in this tutorial we will learn how to display digits/characters on seven segment display. Digital driver is used to use input output functionality of a controller. We can display different digits on a seven segment display by simply switching on and off different segments. If we wish to display digit 2 on seven segment display, we just need to know which segments to glow and which not. So Digital driver functionality is sufficient for us to control a seven segment display. However, if we use SevenSegment library, it provides functions to directly display digit 2. We don't need to worry about which segment to switch on or off, SevenSegment library functions manage all that. Effectively for seven segment application, our task becomes much easier compared to using only Digital driver functions.
@@ -36,11 +38,11 @@ You can also find sources for SevenSegment library here [SevenSegment Lib](https
 
 First step is to initialize the seven segment structure, which holds the essential data required by SevenSegment lib functions. Initialization is done as follows : 
 
-**SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,D7};**
+**SevenSegment_t seg1={pin0,pin1,pin2,pin3,pin4,pin5,pin6,pin7};**
 
 In above declaration we are creating a struct of type SevenSegment_t. Also we are assigning digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. This structure should be defined above setup function. Sometimes it is possible that we don't want to connect all eight digital pins to seven segment display. For example, in some application if we don't need to display dot segment, there is no point to connect any digital pin to segment pin H. In that case we can define struct as : 
 
-**SevenSegment_t seg1={D0,D1,D2,D3,D4,D5,D6,NOT_USED_PIN};**
+**SevenSegment_t seg1={pin0,pin1,pin2,pin3,pin4,pin5,pin6,NOT_USED_PIN};**
 
 So SevenSegment functions will simply skip that pin and you can save digital pins of your controller or board. Please note that NOT_USED_PIN can be used for any or all segments of the display.
 
@@ -133,11 +135,7 @@ This function is same as SevenSegment_printReverse with only difference that alo
 
 Declaration : 
 
-void SevenSegment_customPrint (struct seven_segment_struct * seven_segment_obj, \
-
-mos_uint8_t custom_data_pin_a, mos_uint8_t custom_data_pin_b, mos_uint8_t custom_data_pin_c, mos_uint8_t custom_data_pin_d, \
-
-mos_uint8_t custom_data_pin_e, mos_uint8_t custom_data_pin_f, mos_uint8_t custom_data_pin_g, mos_uint8_t custom_data_pin_h);
+void SevenSegment_customPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t custom_data_pin_a, mos_uint8_t custom_data_pin_b, mos_uint8_t custom_data_pin_c, mos_uint8_t custom_data_pin_d, mos_uint8_t custom_data_pin_e, mos_uint8_t custom_data_pin_f, mos_uint8_t custom_data_pin_g, mos_uint8_t custom_data_pin_h);
 
 The last function of this library is SevenSegment_customPrint. If user wish to display symbols other than digits or hex characters or special symbols like dot, minus or blank, he/she can use this function to display customs symbols. This function has 9 inputs. First input is SevenSegment_t struct pointer, and rest inputs are 1 ( on ) or 0 ( off ) state of segments A to H. Please note values other than 0 or 1 are invalid and will be treated as 1. 
 
@@ -673,5 +671,5 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 <img width="212" alt="config" src="https://user-images.githubusercontent.com/108395648/202923397-5adcbea7-8c67-49d3-9e62-ced0d1572840.png">
 
-
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver) 6 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-7-:-LiquidCrystal-library)
 
