@@ -1,3 +1,5 @@
+[<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-1-:-Installation-(AVR-Mega-series-controllers)) 2 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)          
+
 In this tutorial we will learn how to run an example code named **led-blink** on an Arduino Board. We are yet learn how to write a code in Morey_os operating system. This tutorial only aims to compile an example program and run on an Arduino Uno hardware. 
 
 ## Pre-Requisites:
