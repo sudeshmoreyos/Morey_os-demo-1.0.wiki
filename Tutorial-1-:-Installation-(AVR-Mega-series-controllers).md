@@ -1,3 +1,5 @@
+[Next >>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program)
+
 In order to run our code, we need to follow three basic steps:
 
 1.	Write our code following **morey_os** coding style
