@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
+
 In Morey_os **Digital.h** is the first driver that we are going to learn about. In order to use this driver we need to include header file : 
 
 **#include "Digital.h"**
@@ -286,3 +288,6 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 <img width="212" alt="config" src="https://user-images.githubusercontent.com/108395648/202923915-903da290-6012-432f-a22c-9d46f5408608.png">
 
 Next we will learn about SevenSegment library in [Tutorial-6](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library).
+
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
+
