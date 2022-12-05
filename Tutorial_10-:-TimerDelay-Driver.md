@@ -1,3 +1,5 @@
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library) 10 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library)
+
 At times, application may require some repetitive actions to be implemented at very short precise intervals. DELAY_SEC Macros do not guarantee specified delay everytime, while blocking delays cannot be used because it will block other tasks. 
 
 For example, in Seven Segment multiplexing implementation with four seven segments, if you glow all four seven segments individually, it will require 32 pins of controller. But if we use multiplexing, we require only 8 + 4 pins. More about Seven Segment multiplexing is discussed in Tutorial-11. The trick here is that, instead of glowing four seven segments individually, we glow each Seven-Segment one by one. But Switching is done so fast that we get illusion that all four seven segments are glowing simultaneously. Another example is 4x4 keypad implementation. If we read each button individually we will need 16 pins, but by multiplexing method it can be implemented in 8 pins only. More about keypad is discussed in Tutorial-12. Seven Segment multiplexing and keypad like functionality can be implemented using TimerDelay driver.
@@ -36,5 +38,5 @@ This function is used to deactivate specified timer delay. It has only one input
 
 So for example atmega328p has three timers : TIMER0, TIMER1, TIMER2. TIMER1 is used by OS scheduler. So effectively we can create up to two TimerDelay callback functions using TIMER0 and TIMER2. We will see an example implementation of TimerDelay in Seven Segment Multiplexing example.
 
-
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library) 10 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library)
 
