@@ -1,4 +1,4 @@
-Welcome to the Morey_os-demo-1.0 wiki! Please all tutorials to explore more about Morey_os here : 
+Welcome to the Morey_os-demo-1.0 wiki! To explore more about morey_os kindly refer the tutorial links below: 
 
 1. [Tutorial 1 : Installation (AVR Mega series controllers)](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-1-:-Installation-(AVR-Mega-series-controllers))
 
