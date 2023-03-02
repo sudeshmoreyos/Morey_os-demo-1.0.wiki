@@ -145,5 +145,28 @@ This function is combination of SevenSegmentMulti_printReverse and SevenSegmentM
 
 Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
+## 7. SevenSegmentMulti_callback
+
+Declaration :
+
+`void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);`
+
+This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed number after call is as follows :
+
+1. First call : 1xxx, where x indicates segment is off
+2. Second call : x2xx
+3. Third call : xx3x
+4. Fourth call : xxx4
+5. Fifth call : 1xxx
+6. And process continues.
+
+This functions must be periodically called. To do so we should use TimerDelay driver. Please note to periodically call SevenSegmentMulti_callback function, we should not use an independently running task for following reasons : 
+
+1. In Morey_os multi tasking is implemented using co-operative threads. Further Morey_os is not a real time operating system. Hence Macros like DELAY_SEC or DELAY_SEC_PRECISE, do not guarantee to give exact delay as specified at every run. While TimerDelay driver uses TIMER functionality of selected controller, hence specified delay is guaranteed.
+
+2. Usually SevenSegmentMulti_callback function must be called after a very short duration like 1 milli-second or so. In a morey_os task, it is advised to not give the delay less than 0.05 seconds i.e. 50 milli-seconds using DELAY_SEC macros.
+
+
+
 
 
