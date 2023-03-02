@@ -1,4 +1,6 @@
-This library is used to implement Seven-Segment multiplexing. The pre-requisite for this library is [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library.
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11
+
+This library is used to implement Seven-Segment multiplexing. This library currently supports display of only numbers with or without dot. It also supports display of numbers/digits which are reversed upside down. The pre-requisite for this library is [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library and [Timer Delay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver).
 
 # 1. Introduction to Seven Segment Multiplexing
 
@@ -46,11 +48,102 @@ First step is to initialize three variables 1) Seven segment structure 2) Seven 
 
 `mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
 
-In above declaration, first we have created a struct of type SevenSegment_t. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. This structure should be defined above setup function. Then we created a struct of type SevenSegmentMulti_t. This struct will hold all data needed by SevenSegmentMulti functions. And lastly we created an array seg_pins, which holds the digital pins connected to common pins of Seven Segments. 
+In above declaration, first we have created a struct of type SevenSegment_t. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. Then we created a struct of type SevenSegmentMulti_t. This struct will hold all data needed by SevenSegmentMulti functions. And lastly we created an array seg_pins, which holds the digital pins connected to common pins of Seven Segments. All these variables should be defined above setup function.
 
 ## 2. SevenSegmentMulti_begin
 
+Declaration :
 
+`void SevenSegmentMulti_begin (SevenSegmentMulti_t * seven_segment_multi_obj, SevenSegment_t * seven_segment_obj, mos_uint8_t segment_count, mos_uint8_t * segment_common_pins);`
+
+This function has four inputs, first is SevenSegmentMulti_t struct pointer, second is SevenSegment_t struct pointer, third is total segment count and last is array which contains pins to connect to the common pins of seven segments. Function is usually declared in setup function as 
+
+`void setup(void)`
+
+`{`
+
+`   SevenSegment_begin(&seg1, ANODE);`
+
+`   SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);`
+	
+`   TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
+
+`}`
+
+As shown above, it is important to note that before calling SevenSegmentMulti_begin function, SevenSegmet_begin function must be called to initialize seven_segment_obj. Also we will need TimerDelay driver to run multiplexing code, so we need to include TimerDelay.begin function in setup as well.
+
+SevenSegment_begin function simply initializes seg1 struct variable. Then this variable is passed as input to SevenSegmentMulti_begin function. 
+
+As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running SevenSegmentMulti_callback function using TimerDelay driver. In the above example, we are using TimerDelay.begin function to periodically run timer_callback function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. TimerDelay driver is using TIMER_DELAY0 i.e. TIMER0 of atmega328P IC used in Arduino Uno. For more details about TimerDelay driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including timer_callback should look like this : 
+
+`void timer_callback(void)`
+
+`{`
+	
+`    SevenSegmentMulti_callback(&multi_seg1);`
+
+`}`
+
+`void setup(void)`
+
+`{    `
+
+`    SevenSegment_begin(&seg1, ANODE);`
+
+`    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);`
+	
+`    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
+
+`}`
+
+SevenSegmentMulti_callback function is discussed in the later part of this tutorial.
+
+## 3. SevenSegmentMulti_print
+
+Declaration :
+
+`void SevenSegmentMulti_print (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number);`
+
+This function is used to print a number on a Seven segment array. It has two inputs, first is SevenSegmentMulti struct pointer and other is the number to be displayed. An example function call is : 
+
+`SevenSegmentMulti_print(&multi_seg1,2345);`
+
+
+## 4. SevenSegmentMulti_printDot
+
+Declaration :
+
+`void SevenSegmentMulti_printDot(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position);`
+
+This function is same as SevenSegmentMulti_print with only difference that we can display one or more digits with dot. It has three inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the last one is positions of digits to be displayed with dot. An example function call is : 
+
+`SevenSegmentMulti_printDot(&multi_seg1,2345,{0,0,1,0});`
+
+234.5 number will be displayed, which means third digit i.e. 4 will be displayed along with a dot.
+
+## 5. SevenSegmentMulti_printReverse
+
+Declaration :
+
+`void SevenSegmentMulti_printReverse (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * reverse_position);`
+
+This function is same as SevenSegmentMulti_print with only difference that we can display one or more digits in reversed manner. It has three inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the last one is positions of digits to be displayed in reversed manner. An example function call is : 
+
+`SevenSegmentMulti_printReverse(&multi_seg1,2345,{0,0,1,1});`
+
+Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
+
+## 6. SevenSegmentMulti_printDotReverse
+
+Declaration :
+
+`void SevenSegmentMulti_printDotReverse(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position, mos_uint8_t * reverse_position);`
+
+This function is combination of SevenSegmentMulti_printReverse and SevenSegmentMulti_printDot. It has four inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the third one is the positions of digits to be displayed with dot and last one is the positions of digits to be displayed reverse. An example function call is : 
+
+`SevenSegmentMulti_printDotReverse(&multi_seg1,2345,{0,1,1,0}, {0,0,1,1});`
+
+Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
 
 
