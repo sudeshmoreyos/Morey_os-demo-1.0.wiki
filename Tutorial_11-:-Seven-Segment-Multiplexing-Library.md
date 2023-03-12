@@ -73,9 +73,24 @@ This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, 
 
 As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegmet_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
 
-**SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. 
+**SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. **SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
 
-As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the above example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
+## 3. SevenSegmentMulti_callback
+
+Declaration :
+
+`void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);`
+
+This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed numbers after every call of SevenSegmentMulti_callback functions are as follows :
+
+1. First call : 1xxx, where x indicates segment is off
+2. Second call : x2xx
+3. Third call : xx3x
+4. Fourth call : xxx4
+5. Fifth call : 1xxx
+6. And process continues.
+
+This function must be periodically called. To do so we should use **TimerDelay** driver. As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the above example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
 
 `void timer_callback(void)`
 
@@ -97,24 +112,7 @@ As discussed in the introduction section, in seven segment multiplexing we switc
 
 `}`
 
-**SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
-
-## 3. SevenSegmentMulti_callback
-
-Declaration :
-
-`void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);`
-
-This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed numbers after every call of SevenSegmentMulti_callback functions are as follows :
-
-1. First call : 1xxx, where x indicates segment is off
-2. Second call : x2xx
-3. Third call : xx3x
-4. Fourth call : xxx4
-5. Fifth call : 1xxx
-6. And process continues.
-
-This function must be periodically called. To do so we should use **TimerDelay** driver. Please note to periodically call **SevenSegmentMulti_callback** function, we should not use an independently running task for following reasons : 
+Please note to periodically call **SevenSegmentMulti_callback** function, we should not use an independently running task for following reasons : 
 
 1. In **Morey_os** multi tasking is implemented using **co-operative threads**. Further, **Morey_os** is not a real time operating system. Hence Macros like **DELAY_SEC** or **DELAY_SEC_PRECISE**, do not guarantee to give exact specified delay at every run. While **TimerDelay** driver uses **TIMER** functionality of selected controller, hence specified delay is guaranteed.
 
