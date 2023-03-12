@@ -1,6 +1,6 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11
 
-This library is used to implement Seven-Segment multiplexing. This library currently supports display of only numbers with or without dot. It also supports display of numbers/digits which are reversed upside down. The pre-requisite for this library is [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library and [Timer Delay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver).
+This library is used to implement Seven-Segment multiplexing. This library currently supports display of only numbers with or without dot, numbers/digits which are reversed upside down and custom symbols. The pre-requisites for this library are [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library and [Timer Delay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver).
 
 # 1. Introduction to Seven Segment Multiplexing
 
@@ -10,7 +10,7 @@ By multiplexing seven-segment displays the number of pins required to drive the 
 
 ![image](https://user-images.githubusercontent.com/108395648/222496697-c6680530-e587-4447-be8e-06101ac35a27.png)
 
-As shown above a pins of all seven segments are connected together. Similary b, c, d, e, f , g and h  pins are connected together. While the common pins of each seven segments are kept independent. Eight pins i.e. a, b, c, d, e, f, g and h pins are connected to eight digital outputs while rest four common pins are connected to other four independent digital pins. So instead of 32 pins we required only 8 + 4 = 12 digital pins. Effectively we saved 20 pins.
+As shown above **a** pins of all seven segments are connected together. Similary **b**, **c**, **d**, **e**, **f** , **g** and **h**  pins are connected together. While the common pins of each seven segments are kept independent. Eight pins i.e. **a**, **b**, **c**, **d**, **e**, **f** , **g** and **h** pins are connected to eight digital outputs while rest four common pins are connected to other four independent digital pins. So instead of 32 pins we required only 8 + 4 = 12 digital pins. Effectively we saved 20 pins.
 
 The basic principal of operation is that we glow one seven segment at a time. So if we have to display 1234 on the seven segments, 
 
@@ -21,7 +21,7 @@ The basic principal of operation is that we glow one seven segment at a time. So
 5. then again we display 1xxx
 6. And process continues.
 
-But this on/off switching of each segment is so fast that our eyes gets the illusion that all four seven segment on simultaneously. However to implement the coding of seven segment multiplexing is bit complex. Further multi-tasking becomes even difficult when we write code for multiplexing. SevenSegmentMulti library effectively solves this problem. Typical connections with Arduino Uno is as follows : 
+But this on/off switching of each segment is so fast that our eyes gets the illusion that all four seven segments are on simultaneously. However to implement the coding of seven segment multiplexing is bit complex. Further multi-tasking becomes even difficult when we write code for multiplexing. SevenSegmentMulti library effectively solves this problem. Typical connections with Arduino Uno is as follows : 
 
 ![image](https://user-images.githubusercontent.com/108395648/222496403-ce504768-8f8d-4de8-be15-7fcb57bc4154.png)
 
@@ -31,10 +31,11 @@ SevenSegmentMulti Library uses [SevenSegment Library](https://github.com/sudeshm
 
 To include seven segment multiplexing header file in your code, you need to add following lines in your code :
 
-#include "lib/SevenSegmentMulti.h"
-#include "TimerDelay.h"
+`#include "lib/SevenSegmentMulti.h"`
 
-Since SevenSegmentMulti needs TimerDelay lib, hence its header must also be included. However, SevenSegment lib is included by default. You can also find sources for SevenSegmentMulti library here [SevenSegmentMulti Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
+`#include "TimerDelay.h"`
+
+Since **SevenSegmentMulti** needs **TimerDelay** lib, hence its header must also be included. However, **SevenSegment** lib is included by default. You can also find sources for **SevenSegmentMulti** library here [SevenSegmentMulti Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
 
 This Lib supports following initialization and functions :
 
@@ -48,15 +49,15 @@ First step is to initialize three variables 1) Seven segment structure 2) Seven 
 
 `mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
 
-In above declaration, first we have created a struct of type SevenSegment_t. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. Then we created a struct of type SevenSegmentMulti_t. This struct will hold all data needed by SevenSegmentMulti functions. And lastly we created an array seg_pins, which holds the digital pins connected to common pins of Seven Segments. All these variables should be defined above setup function.
+In above declaration, first we have created a struct of type **SevenSegment_t**. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. Then we created a struct of type **SevenSegmentMulti_t**. This struct will hold all data needed by **SevenSegmentMulti** functions. And lastly we created an array **seg_pins**, which holds the digital pins connected to common pins of Seven Segments. All these variables should be defined above setup function.
 
 ## 2. SevenSegmentMulti_begin
 
 Declaration :
 
-`void SevenSegmentMulti_begin (SevenSegmentMulti_t * seven_segment_multi_obj, SevenSegment_t * seven_segment_obj, mos_uint8_t segment_count, mos_uint8_t * segment_common_pins);`
+`void SevenSegmentMulti_begin (SevenSegmentMulti_t * seven_segment_multi_obj, SevenSegment_t * seven_segment_obj, mos_uint8_t * segment_common_pins, mos_uint8_t segment_count);`
 
-This function has four inputs, first is SevenSegmentMulti_t struct pointer, second is SevenSegment_t struct pointer, third is total segment count and last is array which contains pins to connect to the common pins of seven segments. Function is usually declared in setup function as 
+This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, second is **SevenSegment_t struct pointer**, third is **array** which contains pins to connect to the common pins of seven segments and last is **total segment count**. Function is usually declared in setup function as 
 
 `void setup(void)`
 
@@ -64,17 +65,17 @@ This function has four inputs, first is SevenSegmentMulti_t struct pointer, seco
 
 `   SevenSegment_begin(&seg1, ANODE);`
 
-`   SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);`
+`   SevenSegmentMulti_begin(&multi_seg1,&seg1,seg_pins1,4);`
 	
 `   TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
 
 `}`
 
-As shown above, it is important to note that before calling SevenSegmentMulti_begin function, SevenSegmet_begin function must be called to initialize seven_segment_obj. Also we will need TimerDelay driver to run multiplexing code, so we need to include TimerDelay.begin function in setup as well.
+As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegmet_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
 
-SevenSegment_begin function simply initializes seg1 struct variable. Then this variable is passed as input to SevenSegmentMulti_begin function. 
+**SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. 
 
-As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running SevenSegmentMulti_callback function using TimerDelay driver. In the above example, we are using TimerDelay.begin function to periodically run timer_callback function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. TimerDelay driver is using TIMER_DELAY0 i.e. TIMER0 of atmega328P IC used in Arduino Uno. For more details about TimerDelay driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including timer_callback should look like this : 
+As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the above example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
 
 `void timer_callback(void)`
 
@@ -96,7 +97,7 @@ As discussed in the introduction section, in seven segment multiplexing we switc
 
 `}`
 
-SevenSegmentMulti_callback function is discussed in the later part of this tutorial.
+**SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
 
 ## 3. SevenSegmentMulti_print
 
