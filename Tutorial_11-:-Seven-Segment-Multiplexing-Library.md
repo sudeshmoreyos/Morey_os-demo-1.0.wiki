@@ -99,60 +99,13 @@ As discussed in the introduction section, in seven segment multiplexing we switc
 
 **SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
 
-## 3. SevenSegmentMulti_print
-
-Declaration :
-
-`void SevenSegmentMulti_print (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number);`
-
-This function is used to print a number on a Seven segment array. It has two inputs, first is SevenSegmentMulti struct pointer and other is the number to be displayed. An example function call is : 
-
-`SevenSegmentMulti_print(&multi_seg1,2345);`
-
-
-## 4. SevenSegmentMulti_printDot
-
-Declaration :
-
-`void SevenSegmentMulti_printDot(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position);`
-
-This function is same as SevenSegmentMulti_print with only difference that we can display one or more digits with dot. It has three inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the last one is positions of digits to be displayed with dot. An example function call is : 
-
-`SevenSegmentMulti_printDot(&multi_seg1,2345,{0,0,1,0});`
-
-234.5 number will be displayed, which means third digit i.e. 4 will be displayed along with a dot.
-
-## 5. SevenSegmentMulti_printReverse
-
-Declaration :
-
-`void SevenSegmentMulti_printReverse (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * reverse_position);`
-
-This function is same as SevenSegmentMulti_print with only difference that we can display one or more digits in reversed manner. It has three inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the last one is positions of digits to be displayed in reversed manner. An example function call is : 
-
-`SevenSegmentMulti_printReverse(&multi_seg1,2345,{0,0,1,1});`
-
-Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
-
-## 6. SevenSegmentMulti_printDotReverse
-
-Declaration :
-
-`void SevenSegmentMulti_printDotReverse(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position, mos_uint8_t * reverse_position);`
-
-This function is combination of SevenSegmentMulti_printReverse and SevenSegmentMulti_printDot. It has four inputs, first is SevenSegmentMulti struct pointer, second one is the number to be displayed and the third one is the positions of digits to be displayed with dot and last one is the positions of digits to be displayed reverse. An example function call is : 
-
-`SevenSegmentMulti_printDotReverse(&multi_seg1,2345,{0,1,1,0}, {0,0,1,1});`
-
-Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
-
-## 7. SevenSegmentMulti_callback
+## 3. SevenSegmentMulti_callback
 
 Declaration :
 
 `void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);`
 
-This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed number after call is as follows :
+This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed numbers after every call of SevenSegmentMulti_callback functions are as follows :
 
 1. First call : 1xxx, where x indicates segment is off
 2. Second call : x2xx
@@ -161,13 +114,58 @@ This function switches the display of digit after every call. For example, numbe
 5. Fifth call : 1xxx
 6. And process continues.
 
-This functions must be periodically called. To do so we should use TimerDelay driver. Please note to periodically call SevenSegmentMulti_callback function, we should not use an independently running task for following reasons : 
+This function must be periodically called. To do so we should use **TimerDelay** driver. Please note to periodically call **SevenSegmentMulti_callback** function, we should not use an independently running task for following reasons : 
 
-1. In Morey_os multi tasking is implemented using co-operative threads. Further Morey_os is not a real time operating system. Hence Macros like DELAY_SEC or DELAY_SEC_PRECISE, do not guarantee to give exact delay as specified at every run. While TimerDelay driver uses TIMER functionality of selected controller, hence specified delay is guaranteed.
+1. In **Morey_os** multi tasking is implemented using **co-operative threads**. Further, **Morey_os** is not a real time operating system. Hence Macros like **DELAY_SEC** or **DELAY_SEC_PRECISE**, do not guarantee to give exact specified delay at every run. While **TimerDelay** driver uses **TIMER** functionality of selected controller, hence specified delay is guaranteed.
 
-2. Usually SevenSegmentMulti_callback function must be called after a very short duration like 1 milli-second or so. In a morey_os task, it is advised to not give the delay less than 0.05 seconds i.e. 50 milli-seconds using DELAY_SEC macros.
+2. Usually **SevenSegmentMulti_callback** function must be called after a very short duration like 1 milli-second or so. In a **morey_os** task, it is advised not to give the delay less than 0.05 seconds i.e. 50 milli-seconds using **DELAY_SEC** macros.
+
+## 4. SevenSegmentMulti_print
+
+Declaration :
+
+`void SevenSegmentMulti_print (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number);`
+
+This function is used to print a number on a Seven segment array. It has two inputs, first is **SevenSegmentMulti struct pointer** and other is the **number** to be displayed. An example function call is : 
+
+`SevenSegmentMulti_print(&multi_seg1,2345);`
 
 
+## 5. SevenSegmentMulti_printDot
+
+Declaration :
+
+`void SevenSegmentMulti_printDot(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position);`
+
+This function is same as **SevenSegmentMulti_print** with only difference that we can display one or more digits with dot. It has three inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the last one is **positions of digits with dots**. An example function call is : 
+
+`SevenSegmentMulti_printDot(&multi_seg1,2345,{0,0,1,0});`
+
+234.5 number will be displayed, which means third digit i.e. 4 will be displayed along with a dot.
+
+## 6. SevenSegmentMulti_printReverse
+
+Declaration :
+
+`void SevenSegmentMulti_printReverse (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * reverse_position);`
+
+This function is same as **SevenSegmentMulti_print** with only difference that we can display one or more digits in reversed manner. It has three inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the last one is **positions of digits to be displayed in reversed manner**. An example function call is : 
+
+`SevenSegmentMulti_printReverse(&multi_seg1,2345,{0,0,1,1});`
+
+Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
+
+## 7. SevenSegmentMulti_printDotReverse
+
+Declaration :
+
+`void SevenSegmentMulti_printDotReverse(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position, mos_uint8_t * reverse_position);`
+
+This function is combination of **SevenSegmentMulti_printReverse** and **SevenSegmentMulti_printDot**. It has four inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the third one is the **positions of digits with dot** and last one is the **positions of digits to be displayed reverse**. An example function call is : 
+
+`SevenSegmentMulti_printDotReverse(&multi_seg1,2345,{0,1,1,0}, {0,0,1,1});`
+
+Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
 
 
