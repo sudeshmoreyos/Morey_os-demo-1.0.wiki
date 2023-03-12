@@ -71,7 +71,7 @@ This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, 
 
 `}`
 
-As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegmet_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
+As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegment_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
 
 **SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. **SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
 
@@ -90,7 +90,7 @@ This function switches the display of digit after every call. For example, numbe
 5. Fifth call : 1xxx
 6. And process continues.
 
-This function must be periodically called. To do so we should use **TimerDelay** driver. As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the above example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
+This function must be periodically called. To do so we should use **TimerDelay** driver. As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the below example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
 
 `void timer_callback(void)`
 
