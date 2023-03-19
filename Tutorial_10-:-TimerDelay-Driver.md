@@ -36,7 +36,7 @@ An example function call is :
 
 **TimerDelay.begin(TIMER_DELAY0,1.5,&callback_function);**
 
-Above function uses TIMER0, callback interval is 1.5 milli-second and callback_function is the function to be called after every 1.5 milli-second.
+Above function uses TIMER0, callback interval is 1.5 milli-second and callback_function is the function to be called after every 1.5 milli-second. Callback_function will be periodically called till Timer Delay ends using TimerDelay.end function.
 
 ## 2.2 TimerDelay.end
 
