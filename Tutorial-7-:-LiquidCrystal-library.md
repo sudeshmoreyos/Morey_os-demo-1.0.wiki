@@ -56,197 +56,194 @@ As shown above pin13 to pin8 of Arduino Uno are connected to RS, EN, Data4, Data
 
 To include LiquidCrystal header file in your code, you need to add following lines in your code :
 
-**#include "lib/LiquidCrystal.h"**
+`#include "lib/LiquidCrystal.h"`
 
 You can also find sources for LiquidCrystal library here [LiquidCrystal Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
 
 This Lib supports following initialization and functions :
 
-## 1. Liquid Crystal Struct initialization
+## 3.1 Liquid Crystal Struct initialization
 
 First step is to initialize the Liquid Crystal structure, which holds the essential data required by LiquidCrystal lib functions. Initialization is done as follows :
 
-**LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};**
+`LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};`
 
 In above declaration we are creating a struct of type LiquidCrystal_t. Also we are assigning digital pins to struct which should be connected to LCD in  order RS, EN, Data4, Data5, Data6  and Data7 respectively. This structure should be defined above setup function.
 
-## 2. LiquidCrystal_begin
+## 3.2 LiquidCrystal_begin
 
 Declaration:
 
-**void lcd_begin(LiquidCrystal_t * lcd_struct, mos_uint8_t cols, mos_uint8_t rows);**
+`void lcd_begin(LiquidCrystal_t * lcd_struct, mos_uint8_t cols, mos_uint8_t rows);`
 
 After LiquidCrystal_t struct initialization, first function that must be used is LiquidCrystal_begin. This function has three inputs. First input is LiquidCrystal_t struct pointer. Second is number of columns supported by LCD and third is number of rows supported by LCD. For example a 16x2 LCD has 16 columns and 2 rows. Function is usually declared in setup function as :
 
-void setup {
+`void setup `
+`{`
 
-**LiquidCrystal_begin(&lcd,16,2);**
+`   LiquidCrystal_begin(&lcd,16,2);`
 
-}
+`}`
 
-## 3. LiquidCrystal_clear
+## 3.3 LiquidCrystal_clear
 
 Declaration : 
 
-**void lcd_clear(LiquidCrystal_t * lcd_struct);**
+**void lcd_clear(LiquidCrystal_t * lcd_struct);
 
 This function is used to clear the LCD. It has only one input and that is pointer to LiquidCrsytal_t struct. After clearing the text, cursor position is automatically set to origin or (0,0) position.
 
-## 4. LiquidCrystal_write
+## 3.4 LiquidCrystal_write
 
 Declaration : 
 
-**void lcd_write(LiquidCrystal_t * lcd_struct, char data);**
+`void lcd_write(LiquidCrystal_t * lcd_struct, char data);`
 
 This function is used to display a single character on the LCD. It has two inputs, first one is LiquidCrsytal_t struct pointer and other is character to be displayed. Character is printed at current cursor position and then cursor is automatically incremented to next position.
 
-## 5. LiquidCrystal_print
+## 3.5 LiquidCrystal_print
 
 Declaration : 
 
-**void lcd_print(LiquidCrystal_t * lcd_struct, char * data_string);**
+`void lcd_print(LiquidCrystal_t * lcd_struct, char * data_string);`
 
 This function is used to print a string on LCD. This function has two inputs. First one is LiquidCrystal_t struct pointer and second one is text string. If printed text overflows a line/row, it is automatically printed on the next line. If text overflows the last line/row it is automatically printed on the first line/row.
 
-## 6. LiquidCrystal_setcursor
+## 3.6 LiquidCrystal_setcursor
 
 Declaration :
 
-**void lcd_setCursor(LiquidCrystal_t * lcd_struct, mos_uint8_t x, mos_uint8_t y);**
+`void lcd_setCursor(LiquidCrystal_t * lcd_struct, mos_uint8_t x, mos_uint8_t y);`
 
 This function is used to set the cursor to any position. This function is typically used before LiquidCrystal_write or LiquidCrystal_print function. It has three inputs. First one is LiquidCrsytal_t struct pointer, second is column/x position and third input is row/y position. Cursor position may vary from (0,0) position to (rows-1,cols-1) position, where rows and cols are number of rows and cols supported by LCD. For example for 16x2 LCD cols = 16 and rows = 2. Different possible cursor positions for a 16x2 LCD is shown below : 
 
 <img width="300" alt="lcd positions" src="https://user-images.githubusercontent.com/108395648/203925937-e7c95fbc-9763-4b0a-97e9-0925e8a116e6.png">
 
-# 3. LiquidCrystal lib Example
+# 4. LiquidCrystal lib Example
 
 Let us now check an example code named [lcd-demo.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/lcd-demo) that can be found in example folder ([examples/board-examples/arduino-uno/lcd-demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/lcd-demo)). The code is as follows :
 
-***
+`#include "morey_os.h"`
 
-#include "morey_os.h"
+`#include "lib/LiquidCrystal.h"`
 
-#include "lib/LiquidCrystal.h"
+`#include "Digital.h"`
 
-#include "Digital.h"
+`LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};`
 
-LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};
+`void setup(void)`
 
-void setup(void)
+`{    `
 
-{    
+`	lcd_begin(&lcd,16,2);`
 
-	lcd_begin(&lcd,16,2);
+`       Digital.pinmode(pina0,OUTPUT);`
 
-	Digital.pinmode(pina0,OUTPUT);
+`}`
 
-}
+`TASK_CREATE(lcd_test,"lcd_test");`
 
-TASK_CREATE(lcd_test,"lcd_test");
+`TASK_CREATE(led,"led");`
 
-TASK_CREATE(led,"led");
+`TASK_AUTOSTART(&lcd_test,&led);`
 
-TASK_AUTOSTART(&lcd_test,&led);
+`TASK_RUN(lcd_test)`
 
-TASK_RUN(lcd_test)
-
-{
+`{`
     
-  static int i = 0;
+`  static int i = 0;`
 
-  BEGIN();
+`  BEGIN();`
 
-  while(1)
+`  while(1)`
 
-  {
+`  {`
 
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`               lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,0);
+`               lcd_setCursor(&lcd,i,0);`
 
-		lcd_print(&lcd,"Morey_os");
+`               lcd_print(&lcd,"Morey_os");`
 
-		DELAY_SEC_PRECISE(1); 
+`               DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`                lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,1);
+`                lcd_setCursor(&lcd,i,1);`
 
-		lcd_print(&lcd,"Morey_os");
+`                lcd_print(&lcd,"Morey_os");`
 
-		DELAY_SEC_PRECISE(1); 
+`                DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 
-for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`                lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,0);
+`                lcd_setCursor(&lcd,i,0);`
 
-		lcd_write(&lcd,'A');
+`                lcd_write(&lcd,'A');`
 
-		DELAY_SEC_PRECISE(1); 
+`                DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`                lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,1);
+`                lcd_setCursor(&lcd,i,1);`
 
-		lcd_write(&lcd,'A');
+`                lcd_write(&lcd,'A');`
 
-		DELAY_SEC_PRECISE(1); 
+`                DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	
-  }
+`  }`
   
-  END();
+`  END();`
 
-}
+`}`
 
-TASK_RUN(led)
+`TASK_RUN(led)`
 
-{
+`{`
   
-  BEGIN();
+`  BEGIN();`
 
-  while(1)
+`  while(1)`
 
-  {
+`  {`
 
-	Digital.write(pinA0,HIGH);
+`        Digital.write(pinA0,HIGH);`
 
-	DELAY_SEC(0.1);	
+`        DELAY_SEC(0.1);	`
 
-	Digital.write(pinA0,LOW);
+`        Digital.write(pinA0,LOW);`
 
-	DELAY_SEC(0.1);
+`        DELAY_SEC(0.1);`
 
-  }
+`  }`
   
-  END();
+`  END();`
 
-}
-
-***
+`}`
 
 <img width="946" alt="code-1" src="https://user-images.githubusercontent.com/108395648/203930635-01e11ddc-92e1-42a2-8f84-0e4a00c82767.png">
 
