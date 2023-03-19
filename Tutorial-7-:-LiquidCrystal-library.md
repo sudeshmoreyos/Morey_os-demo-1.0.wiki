@@ -79,6 +79,7 @@ Declaration:
 After LiquidCrystal_t struct initialization, first function that must be used is LiquidCrystal_begin. This function has three inputs. First input is LiquidCrystal_t struct pointer. Second is number of columns supported by LCD and third is number of rows supported by LCD. For example a 16x2 LCD has 16 columns and 2 rows. Function is usually declared in setup function as :
 
 `void setup `
+
 `{`
 
 `   LiquidCrystal_begin(&lcd,16,2);`
@@ -89,7 +90,7 @@ After LiquidCrystal_t struct initialization, first function that must be used is
 
 Declaration : 
 
-**void lcd_clear(LiquidCrystal_t * lcd_struct);
+`void lcd_clear(LiquidCrystal_t * lcd_struct);`
 
 This function is used to clear the LCD. It has only one input and that is pointer to LiquidCrsytal_t struct. After clearing the text, cursor position is automatically set to origin or (0,0) position.
 
@@ -255,167 +256,156 @@ Code Explanation :
 
 1. morey_os.h header file is compulsory to include in all codes. Since we are using LiquidCrystal lib functionality, we have added lib/LiquidCrystal.h header too.
 
-#include "morey_os.h"
+`#include "morey_os.h"`
 
-#include "lib/SevenSegment.h"
+`#include "lib/SevenSegment.h"`
 
 One struct of type LiquidCrystal_t is initialized by name lcd and respective digital pins of board are assigned to it. 
 
-LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};
+`LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};`
 
 2. lcd is initialized with 16 cols and 2 rows in setup function.
 
-void setup(void)
+`void setup(void)`
 
-{    
+`{    `
 
-	lcd_begin(&lcd,16,2);
+`   lcd_begin(&lcd,16,2);`
 
-	Digital.pinmode(pina0,OUTPUT);
+`   Digital.pinmode(pina0,OUTPUT);`
 
-}
+`}`
 
-3. We have created two tasks named lcd_test and led. Please note TASK_CREATE Macro has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
+3. We have created two tasks named lcd_test and led. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
-TASK_CREATE(lcd_test,"lcd_test");
+`TASK_CREATE(lcd_test,"lcd_test");`
 
-TASK_CREATE(led,"led");
+`TASK_CREATE(led,"led");`
 
 4. Next we auto-start both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
 
-TASK_AUTOSTART(&lcd_test,&led);
+`TASK_AUTOSTART(&lcd_test,&led);`
 
-5. Next we declare TASK_RUN for both the tasks. lcd_test task implements all five functions namely LiquidCrystal_begin, LiquidCrystal_clear, LiquidCrystal_write,  LiquidCrystal_print and LiquidCrystal_setcursor for lcd. 
+5. Next we declare **TASK_RUN** for both the tasks. **lcd_test** task implements all five functions namely **LiquidCrystal_begin, LiquidCrystal_clear, LiquidCrystal_write,  LiquidCrystal_print** and **LiquidCrystal_setcursor** for lcd. 
 
-In TASK_RUN(lcd_test) a static integer variable 'i' is declared. Please note all variables in Morey_os must be declared as static. Reason for this is declared in subsequent tutorials. 
+In **TASK_RUN(lcd_test)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
 
-After BEGIN(); Macro code implements a while(1) loop. Inside this loop, we have four different for loops. Each for loop implements moving message display. First for loop implements moving message starting from position (0,0) to position (15,0). You will notice that overflown text is going to next line. In each loop run, first LiquidCrsytal_clear function clears the LCD, then cursor position is selected using LiquidCrystal_setCursor, text is printed using LiquidCrystal_print function and finally we give delay of 1 second using DELAY_SEC_PRECISE(1) macro. 
+After **BEGIN();** Macro code implements a while(1) loop. Inside this loop, we have four different for loops. Each for loop implements moving message display. First for loop implements moving message starting from position (0,0) to position (15,0). You will notice that overflown text is going to next line. In each loop run, first **LiquidCrsytal_clear** function clears the LCD, then cursor position is selected using **LiquidCrystal_setCursor**, text is printed using **LiquidCrystal_print** function and finally we give delay of 1 second using **DELAY_SEC_PRECISE(1)** macro. 
 
 Similarly in second for loop moving message is displayed in second row, in third for loop moving message of single character 'A' is displayed in first row and finally in last for loop moving message of single character 'A' is displayed in second row.
 
 To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
 
+`TASK_RUN(lcd_test)`
 
-***
+`{`
+`    static int i = 0;`
 
-TASK_RUN(lcd_test)
+`    BEGIN();`
 
-{
-  static int i = 0;
+`    while(1)`
 
-  BEGIN();
+`    {`
 
-  while(1)
+`        for(i=0;i<16;i++)`
 
-  {
+`        {`
 
-	for(i=0;i<16;i++)
+`            lcd_clear(&lcd);`
 
-	{
+`            lcd_setCursor(&lcd,i,0);`
 
-		lcd_clear(&lcd);
+`            lcd_print(&lcd,"Morey_os");`
 
-		lcd_setCursor(&lcd,i,0);
+`            DELAY_SEC_PRECISE(1); `
 
-		lcd_print(&lcd,"Morey_os");
-
-		DELAY_SEC_PRECISE(1); 
-
-	}
+`        }`
 	
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`            lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,1);
+`            lcd_setCursor(&lcd,i,1);`
 
-		lcd_print(&lcd,"Morey_os");
+`            lcd_print(&lcd,"Morey_os");`
 
-		DELAY_SEC_PRECISE(1); 
+`            DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	  
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`            lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,0);
+`            lcd_setCursor(&lcd,i,0);`
 
-		lcd_write(&lcd,'A');
+`            lcd_write(&lcd,'A');`
 
-		DELAY_SEC_PRECISE(1); 
+`            DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	
-	for(i=0;i<16;i++)
+`        for(i=0;i<16;i++)`
 
-	{
+`        {`
 
-		lcd_clear(&lcd);
+`            lcd_clear(&lcd);`
 
-		lcd_setCursor(&lcd,i,1);
+`            lcd_setCursor(&lcd,i,1);`
 
-		lcd_write(&lcd,'A');
+`            lcd_write(&lcd,'A');`
 
-		DELAY_SEC_PRECISE(1); 
+`            DELAY_SEC_PRECISE(1); `
 
-	}
+`        }`
 	
-  }
+`    }`
   
-  // process ends here
+`    // process ends here`
 
-  END();
+`    END();`
 
-}
-
-***
+`}`
 
 6. led Task simply switches pinA0 on and off after every 0.1 second.
 
+`TASK_RUN(led)`
 
-***
+`{`
 
-TASK_RUN(led)
+`    BEGIN();`
 
-{
+`    while(1)`
 
-  BEGIN();
+`    {`
 
-  while(1)
+`        Digital.write(pinA0,HIGH);`
 
-  {
+`        DELAY_SEC(0.1);	`
 
-	Digital.write(pinA0,HIGH);
+`        Digital.write(pinA0,LOW);`
 
-	DELAY_SEC(0.1);	
+`        DELAY_SEC(0.1);`
 
-	Digital.write(pinA0,LOW);
-
-	DELAY_SEC(0.1);
-
-  }
+`    }`
   
-  END();
+`    END();`
 
-}
-
-
-***
+`}`
 
 7. Content of Makefile is as follows :
 
-PROJECT = lcd-demo
+`PROJECT = lcd-demo`
 
-MOREY_OS_PATH = ../../../..
+`MOREY_OS_PATH = ../../../..`
 
-BOARD = ARDUINO_UNO
+`BOARD = ARDUINO_UNO`
 
-include $(MOREY_OS_PATH)/Makefile.include
+`include $(MOREY_OS_PATH)/Makefile.include`
 
 <img width="296" alt="Makefile" src="https://user-images.githubusercontent.com/108395648/203947568-100fad35-09a1-4477-8e8f-d33e7b29fa1d.png">
 
@@ -423,19 +413,15 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 8. This code is simple and requires no special configurations. Hence config.h file content will remain same as below :
 
-#ifndef CONFIG_H
+`#ifndef CONFIG_H`
 
-#define CONFIG_H
+`#define CONFIG_H`
 
-#define COMPILER AVR_GCC
+`#define COMPILER AVR_GCC`
 
-#endif
+`#endif`
 
 <img width="219" alt="config" src="https://user-images.githubusercontent.com/108395648/203948324-2ed01fb7-2c1c-4d4a-b055-8060ed140019.png">
 
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) 7 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified)
-
-
-
-
