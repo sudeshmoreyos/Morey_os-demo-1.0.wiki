@@ -44,9 +44,7 @@ Declaration :
 
 `TimerDelay.end (mos_uint8_t timer_no);`
 
-This function is used to deactivate specified timer delay. It has only one input which is Timer no. 
-
-So for example atmega328p has three timers : TIMER0, TIMER1, TIMER2. TIMER1 is used by OS scheduler. So effectively we can create up to two TimerDelay callback functions using TIMER0 and TIMER2. We will see an example implementation of TimerDelay in Seven Segment Multiplexing example.
+This function is used to deactivate specified timer delay. It has only one input which is Timer no.
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library) 10 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library)
 
