@@ -29,7 +29,7 @@ Download latest git bash for windows from here [Git Bash](https://git-scm.com/do
 
 ## 2. GNU make Installation for windows: 
 
-Next step is to install GNU make utility. You can download **make-3.81.exe** version for windows from here [GNU Make](https://sourceforge.net/projects/gnuwin32/files/make/3.81/make-3.81.exe/download). **PLEASE NOTE DO NOT DOWNLOAD SED-4.2.1-SETUP.EXE**. Select the default installation location as shown below:
+Next step is to install GNU make utility. You can download **make-3.81.exe** version for windows from here [GNU Make](https://sourceforge.net/projects/gnuwin32/files/make/3.81/). **PLEASE NOTE DO NOT DOWNLOAD SED-4.2.1-SETUP.EXE**. Select the default installation location as shown below:
 
 <img width="373" alt="gnu_make" src="https://user-images.githubusercontent.com/108395648/194613348-2f2119ef-f50a-4b81-882e-56c3fac85cf0.png">
 
