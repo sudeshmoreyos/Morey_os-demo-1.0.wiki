@@ -170,14 +170,14 @@ This function is combination of **SevenSegmentMulti_printReverse** and **SevenSe
 
 Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
-## 8. SevenSegment_MulticustomPrint
+## 8. SevenSegmentMulti_customPrint
 
 Declaration : 
 
-`void SevenSegment_MulticustomPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);`
+`void SevenSegmentMulti_customPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);`
 
 This function is used to display custom data on Seven Segment array. It has two inputs, first is **SevenSegmentMulti struct pointer**, second one is the two dimensional array. This two dimensional array should be of size 8 x segment count. An example function call is : 
 
-`void SevenSegment_MulticustomPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});`
+`void SevenSegmentMulti_customPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});`
 
 which will display 1-0- on the display.
