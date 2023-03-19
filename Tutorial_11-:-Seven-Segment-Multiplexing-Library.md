@@ -1,6 +1,6 @@
-[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11
+[Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_12-:-Serial-Driver)
 
-This library is used to implement Seven-Segment multiplexing. This library currently supports display of only numbers with or without dot, numbers/digits which are reversed upside down and custom symbols. The pre-requisites for this library are [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library and [Timer Delay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver).
+This library is used to implement Seven-Segment multiplexing. This library currently supports display of numbers with or without dot, numbers/digits which are reversed upside down and custom symbols. The pre-requisites for this library are [SevenSegment](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) Library and [Timer Delay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver).
 
 # 1. Introduction to Seven Segment Multiplexing
 
@@ -27,7 +27,7 @@ But this on/off switching of each segment is so fast that our eyes gets the illu
 
 # 2. SevenSegmentMulti Library
 
-SevenSegmentMulti Library uses [SevenSegment Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) library and [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). Kindly refer these before proceeding further in this tutorial.
+**SevenSegmentMulti** Library uses [SevenSegment Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) and [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). Kindly refer these before proceeding further in this tutorial.
 
 To include seven segment multiplexing header file in your code, you need to add following lines in your code :
 
@@ -41,7 +41,12 @@ This Lib supports following initialization and functions :
 
 ## 1. Seven Segment Multiplexing Initialization
 
-First step is to initialize three variables 1) Seven segment structure 2) Seven segment multi structure and 3) Array containing common pins. These variables holds the essential data required by SevenSegmentMulti lib functions. Initialization is done as follows :
+First step is to initialize three variables 
+1) **Seven segment structure**
+2) **Seven segment multi structure** and 
+3) **Array containing common pins**. 
+
+These variables holds the essential data required by **SevenSegmentMulti** lib functions. Initialization is done as follows :
 
 `SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
 
@@ -73,7 +78,7 @@ This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, 
 
 As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegment_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
 
-**SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. **SevenSegmentMulti_callback** function is discussed in the later part of this tutorial.
+**SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. **SevenSegmentMulti_callback** function is discussed in the next section.
 
 ## 3. SevenSegmentMulti_callback
 
@@ -165,5 +170,14 @@ This function is combination of **SevenSegmentMulti_printReverse** and **SevenSe
 
 Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
+## 8. SevenSegment_MulticustomPrint
 
+Declaration : 
 
+`void SevenSegment_MulticustomPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);`
+
+This function is used to display custom data on Seven Segment array. It has two inputs, first is **SevenSegmentMulti struct pointer**, second one is the two dimensional array. This two dimensional array should be of size 8 x segment count. An example function call is : 
+
+`void SevenSegment_MulticustomPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});`
+
+which will display 1-0- on the display.
