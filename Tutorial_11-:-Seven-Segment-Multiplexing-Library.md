@@ -39,7 +39,7 @@ Since **SevenSegmentMulti** needs **TimerDelay** lib, hence its header must also
 
 This Lib supports following initialization and functions :
 
-## 1. Seven Segment Multiplexing Initialization
+## 2.1 Seven Segment Multiplexing Initialization
 
 First step is to initialize three variables 
 1) **Seven segment structure**
@@ -56,7 +56,7 @@ These variables holds the essential data required by **SevenSegmentMulti** lib f
 
 In above declaration, first we have created a struct of type **SevenSegment_t**. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. Then we created a struct of type **SevenSegmentMulti_t**. This struct will hold all data needed by **SevenSegmentMulti** functions. And lastly we created an array **seg_pins**, which holds the digital pins connected to common pins of Seven Segments. All these variables should be defined above setup function.
 
-## 2. SevenSegmentMulti_begin
+## 2.2 SevenSegmentMulti_begin
 
 Declaration :
 
@@ -80,7 +80,7 @@ As shown above, it is important to note that before calling **SevenSegmentMulti_
 
 **SevenSegment_begin** function simply initializes **seg1** struct variable. Then this variable is passed as input to **SevenSegmentMulti_begin** function. **SevenSegmentMulti_callback** function is discussed in the next section.
 
-## 3. SevenSegmentMulti_callback
+## 2.3 SevenSegmentMulti_callback
 
 Declaration :
 
@@ -123,7 +123,7 @@ Please note to periodically call **SevenSegmentMulti_callback** function, we sho
 
 2. Usually **SevenSegmentMulti_callback** function must be called after a very short duration like 1 milli-second or so. In a **morey_os** task, it is advised not to give the delay less than 0.05 seconds i.e. 50 milli-seconds using **DELAY_SEC** macros.
 
-## 4. SevenSegmentMulti_print
+## 2.4 SevenSegmentMulti_print
 
 Declaration :
 
@@ -134,7 +134,7 @@ This function is used to print a number on a Seven segment array. It has two inp
 `SevenSegmentMulti_print(&multi_seg1,2345);`
 
 
-## 5. SevenSegmentMulti_printDot
+## 2.5 SevenSegmentMulti_printDot
 
 Declaration :
 
@@ -146,7 +146,7 @@ This function is same as **SevenSegmentMulti_print** with only difference that w
 
 234.5 number will be displayed, which means third digit i.e. 4 will be displayed along with a dot.
 
-## 6. SevenSegmentMulti_printReverse
+## 2.6 SevenSegmentMulti_printReverse
 
 Declaration :
 
@@ -158,7 +158,7 @@ This function is same as **SevenSegmentMulti_print** with only difference that w
 
 Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
 
-## 7. SevenSegmentMulti_printDotReverse
+## 2.7 SevenSegmentMulti_printDotReverse
 
 Declaration :
 
@@ -170,13 +170,13 @@ This function is combination of **SevenSegmentMulti_printReverse** and **SevenSe
 
 Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
-## 8. SevenSegmentMulti_customPrint
+## 2.8 SevenSegmentMulti_customPrint
 
 Declaration : 
 
 `void SevenSegmentMulti_customPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);`
 
-This function is used to display custom data on Seven Segment array. It has two inputs, first is **SevenSegmentMulti struct pointer**, second one is the two dimensional array. This two dimensional array should be of size 8 x segment count. An example function call is : 
+This function is used to display custom data on Seven Segment array. It has two inputs, first is **SevenSegmentMulti struct pointer**, second one is the **two dimensional array**. This two dimensional array should be of size **8 x segment count**. An example function call is : 
 
 `void SevenSegmentMulti_customPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});`
 
