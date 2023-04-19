@@ -250,17 +250,23 @@ Let us now check an example code named [seven-segment-multiplexing](https://gith
 
 `}`
 
-Code Explanation : 
+## 3.1 Code Explanation : 
 
-1. morey_os.h header file is compulsory to include in all codes. Since we are using LiquidCrystal lib functionality, we have added lib/LiquidCrystal.h header too.
+1. morey_os.h header file is compulsory to include in all codes. Since we will need TimerDelay lib functionality, we have added TimerDelay.h header too. Further we have included lib/SevenSegmentMulti.h header to use Seven Segment Multi functions.
 
 `#include "morey_os.h"`
 
-`#include "lib/SevenSegment.h"`
+`#include "TimerDelay.h"`
 
-One struct of type LiquidCrystal_t is initialized by name lcd and respective digital pins of board are assigned to it. 
+`#include "lib/SevenSegmentMulti.h"`
 
-`LiquidCrystal_t lcd={pin13,pin12,pin11,pin10,pin9,pin8};`
+We need to creat three variables. Struct seg1 of type SevenSegment_t
+
+`SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
+
+`SevenSegmentMulti_t multi_seg1;`
+
+`mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
 
 2. lcd is initialized with 16 cols and 2 rows in setup function.
 
