@@ -260,7 +260,7 @@ Let us now check an example code named [seven-segment-multiplexing](https://gith
 
 `#include "lib/SevenSegmentMulti.h"`
 
-We need to creat three variables. Struct seg1 of type SevenSegment_t
+We need to creat three variables. Struct seg1 of type SevenSegment_t, struct multi_seg1 of type SevenSegmentMulti_t and an array seg_pins1 containing common pins of Seven segments.
 
 `SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
 
@@ -268,142 +268,77 @@ We need to creat three variables. Struct seg1 of type SevenSegment_t
 
 `mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
 
-2. lcd is initialized with 16 cols and 2 rows in setup function.
+2. declaring timer_callback function which should contain SevenSegmentMulti_callback function to periodically switch the display of each segment.
+
+`void timer_callback(void)`
+
+`{`
+
+`    SevenSegmentMulti_callback(&multi_seg1);`
+
+`}`
+
+3. Three functions must be called in the setup function. First one is SevenSegement_begin function to initialize the seven segment pins and type. Second one is SevenSegementMulti_begin function to initialize Seven Segment multiplexing and finally TimerDelay.begin function to initialize TimerDelay. SevenSegmentMulti function initializes four seven segments. While TimeDelay use TIMER_DELAY0 and calls timer_callback function after every one milli second.
 
 `void setup(void)`
 
 `{    `
 
-`   lcd_begin(&lcd,16,2);`
+`    SevenSegment_begin(&seg1, ANODE);`
 
-`   Digital.pinmode(pina0,OUTPUT);`
+`    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);	`
+
+`    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
 
 `}`
 
-3. We have created two tasks named lcd_test and led. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
+4. We will creat only one task named multi1. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
-`TASK_CREATE(lcd_test,"lcd_test");`
+`TASK_CREATE(multi1,"Multi Seg-1");`
 
-`TASK_CREATE(led,"led");`
+4. Next we auto-start both the only task at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
 
-4. Next we auto-start both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
+`TASK_AUTOSTART(&multi1);`
 
-`TASK_AUTOSTART(&lcd_test,&led);`
+5. Next we declare **TASK_RUN** for the task. **multi1** task implements only SevenSegmentMulti_print function. In **TASK_RUN(multi1)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
 
-5. Next we declare **TASK_RUN** for both the tasks. **lcd_test** task implements all five functions namely **LiquidCrystal_begin, LiquidCrystal_clear, LiquidCrystal_write,  LiquidCrystal_print** and **LiquidCrystal_setcursor** for lcd. 
+After **BEGIN();** Macro code implements a while(1) loop. Inside a while loop we are running a for loop from 0 to 9999. And we are printing the value of i on seven segment displays. The i value is updated after every 10 milli-seconds.
 
-In **TASK_RUN(lcd_test)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
+To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is done in [DELAY_SEC Macros](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified). Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
 
-After **BEGIN();** Macro code implements a while(1) loop. Inside this loop, we have four different for loops. Each for loop implements moving message display. First for loop implements moving message starting from position (0,0) to position (15,0). You will notice that overflown text is going to next line. In each loop run, first **LiquidCrsytal_clear** function clears the LCD, then cursor position is selected using **LiquidCrystal_setCursor**, text is printed using **LiquidCrystal_print** function and finally we give delay of 1 second using **DELAY_SEC_PRECISE(1)** macro. 
-
-Similarly in second for loop moving message is displayed in second row, in third for loop moving message of single character 'A' is displayed in first row and finally in last for loop moving message of single character 'A' is displayed in second row.
-
-To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
-
-`TASK_RUN(lcd_test)`
+`TASK_RUN(multi1)`
 
 `{`
-`    static int i = 0;`
+
+`    static int i=0;`
 
 `    BEGIN();`
-
+  
 `    while(1)`
 
 `    {`
 
-`        for(i=0;i<16;i++)`
+`        for(i=0; i<10000; i++)`
 
 `        {`
 
-`            lcd_clear(&lcd);`
+`            SevenSegmentMulti_print(&multi_seg1, i);`
 
-`            lcd_setCursor(&lcd,i,0);`
+`            DELAY_SEC_PRECISE(0.01);`
 
-`            lcd_print(&lcd,"Morey_os");`
+`        }	 	`
 
-`            DELAY_SEC_PRECISE(1); `
-
-`        }`
-	
-`        for(i=0;i<16;i++)`
-
-`        {`
-
-`            lcd_clear(&lcd);`
-
-`            lcd_setCursor(&lcd,i,1);`
-
-`            lcd_print(&lcd,"Morey_os");`
-
-`            DELAY_SEC_PRECISE(1); `
-
-`        }`
-	  
-`        for(i=0;i<16;i++)`
-
-`        {`
-
-`            lcd_clear(&lcd);`
-
-`            lcd_setCursor(&lcd,i,0);`
-
-`            lcd_write(&lcd,'A');`
-
-`            DELAY_SEC_PRECISE(1); `
-
-`        }`
-	
-`        for(i=0;i<16;i++)`
-
-`        {`
-
-`            lcd_clear(&lcd);`
-
-`            lcd_setCursor(&lcd,i,1);`
-
-`            lcd_write(&lcd,'A');`
-
-`            DELAY_SEC_PRECISE(1); `
-
-`        }`
-	
 `    }`
-  
-`    // process ends here`
 
 `    END();`
 
 `}`
 
-6. led Task simply switches pinA0 on and off after every 0.1 second.
-
-`TASK_RUN(led)`
-
-`{`
-
-`    BEGIN();`
-
-`    while(1)`
-
-`    {`
-
-`        Digital.write(pinA0,HIGH);`
-
-`        DELAY_SEC(0.1);	`
-
-`        Digital.write(pinA0,LOW);`
-
-`        DELAY_SEC(0.1);`
-
-`    }`
-  
-`    END();`
-
-`}`
 
 7. Content of Makefile is as follows :
 
-`PROJECT = lcd-demo`
+
+`PROJECT = seven-segment-multiplexing`
 
 `MOREY_OS_PATH = ../../../..`
 
@@ -411,7 +346,6 @@ To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. 
 
 `include $(MOREY_OS_PATH)/Makefile.include`
 
-<img width="296" alt="Makefile" src="https://user-images.githubusercontent.com/108395648/203947568-100fad35-09a1-4477-8e8f-d33e7b29fa1d.png">
 
 PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
@@ -423,8 +357,8 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 `#define COMPILER AVR_GCC`
 
-`#endif`
+`#define TIMER_DELAY_HELP_ENABLE`
 
-<img width="219" alt="config" src="https://user-images.githubusercontent.com/108395648/203948324-2ed01fb7-2c1c-4d4a-b055-8060ed140019.png">
+`#endif`
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_12-:-Serial-Driver)
