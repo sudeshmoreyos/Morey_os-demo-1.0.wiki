@@ -252,7 +252,7 @@ Let us now check an example code named [seven-segment-multiplexing](https://gith
 
 ## 3.1 Code Explanation : 
 
-1. morey_os.h header file is compulsory to include in all codes. Since we will need TimerDelay lib functionality, we have added TimerDelay.h header too. Further we have included lib/SevenSegmentMulti.h header to use Seven Segment Multi functions.
+1. **morey_os.h** header file is compulsory to include in all codes. Since we will need **TimerDelay** lib functionality, we have added **TimerDelay.h** header too. Further we have included **lib/SevenSegmentMulti.h** header to use Seven Segment Multi functions.
 
 `#include "morey_os.h"`
 
@@ -260,7 +260,7 @@ Let us now check an example code named [seven-segment-multiplexing](https://gith
 
 `#include "lib/SevenSegmentMulti.h"`
 
-We need to creat three variables. Struct seg1 of type SevenSegment_t, struct multi_seg1 of type SevenSegmentMulti_t and an array seg_pins1 containing common pins of Seven segments.
+We need to creat three variables. Struct **seg1** of type **SevenSegment_t**, struct **multi_seg1** of type **SevenSegmentMulti_t** and an array **seg_pins1** containing common pins of Seven segments.
 
 `SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
 
@@ -268,7 +268,7 @@ We need to creat three variables. Struct seg1 of type SevenSegment_t, struct mul
 
 `mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
 
-2. declaring timer_callback function which should contain SevenSegmentMulti_callback function to periodically switch the display of each segment.
+2. Declaring **timer_callback** function which should contain **SevenSegmentMulti_callback** function to periodically switch the display of each segment.
 
 `void timer_callback(void)`
 
@@ -278,7 +278,7 @@ We need to creat three variables. Struct seg1 of type SevenSegment_t, struct mul
 
 `}`
 
-3. Three functions must be called in the setup function. First one is SevenSegement_begin function to initialize the seven segment pins and type. Second one is SevenSegementMulti_begin function to initialize Seven Segment multiplexing and finally TimerDelay.begin function to initialize TimerDelay. SevenSegmentMulti function initializes four seven segments. While TimeDelay use TIMER_DELAY0 and calls timer_callback function after every one milli second.
+3. Three functions must be called in the **setup** function. First one is **SevenSegement_begin** function to initialize the seven segment pins and type. Second one is **SevenSegementMulti_begin** function to initialize Seven Segment multiplexing and finally **TimerDelay.begin** function to initialize TimerDelay. **SevenSegmentMulti** function initializes four seven segments. While **TimerDelay** use **TIMER_DELAY0** and calls **timer_callback** function after every one milli second.
 
 `void setup(void)`
 
@@ -292,17 +292,17 @@ We need to creat three variables. Struct seg1 of type SevenSegment_t, struct mul
 
 `}`
 
-4. We will creat only one task named multi1. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
+4. We will creat only one task named **multi1**. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
 `TASK_CREATE(multi1,"Multi Seg-1");`
 
-4. Next we auto-start both the only task at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
+4. Next we auto-start the only task i.e. multi1 at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
 
 `TASK_AUTOSTART(&multi1);`
 
-5. Next we declare **TASK_RUN** for the task. **multi1** task implements only SevenSegmentMulti_print function. In **TASK_RUN(multi1)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
+5. Next we declare **TASK_RUN** for the task. **multi1** task implements only **SevenSegmentMulti_print** function. In **TASK_RUN(multi1)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
 
-After **BEGIN();** Macro code implements a while(1) loop. Inside a while loop we are running a for loop from 0 to 9999. And we are printing the value of i on seven segment displays. The i value is updated after every 10 milli-seconds.
+After **BEGIN();** Macro code implements a **while(1)** loop. Inside a while loop we are running a **for** loop from 0 to 9999. And we are printing the value of i on seven segment displays. The i value is updated after every 10 milli-seconds.
 
 To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is done in [DELAY_SEC Macros](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified). Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
 
@@ -347,9 +347,9 @@ To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. 
 `include $(MOREY_OS_PATH)/Makefile.include`
 
 
-PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
+**PROJECT** Macro will hold name of the project file name. **MOREY_OS_PATH** holds the location of Morey_os root directory. **BOARD** Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
-8. This code is simple and requires no special configurations. Hence config.h file content will remain same as below :
+8. This code requires only one special configuration. **TimerDelay** library is based on interrupt. Since Interrupt is never called by any function, while compilation AVR_GCC always includes interrupt functions and dependencies in compiled code. So even if we are not using TimerDelay lib in our code, after compilation it will still be included. To solve this problem, Morey_os uses TIMER_DELAY_ENABLE macro. If this macro is not defined TimerDelay lib is skipped from compilation. Since we are using TimerDelay lib in our code, we must define TIMER_DELAY_ENABLE macro in config.h header file :
 
 `#ifndef CONFIG_H`
 
@@ -357,7 +357,7 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 
 `#define COMPILER AVR_GCC`
 
-`#define TIMER_DELAY_HELP_ENABLE`
+`#define TIMER_DELAY_ENABLE`
 
 `#endif`
 
