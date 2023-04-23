@@ -68,7 +68,7 @@ This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, 
 
 `{`
 
-`   SevenSegment_begin(&seg1, ANODE);`
+`   SevenSegment_begin(&seg1, CATHODE);`
 
 `   SevenSegmentMulti_begin(&multi_seg1,&seg1,seg_pins1,4);`
 	
@@ -109,7 +109,7 @@ This function must be periodically called. To do so we should use **TimerDelay**
 
 `{    `
 
-`    SevenSegment_begin(&seg1, ANODE);`
+`    SevenSegment_begin(&seg1, CATHODE);`
 
 `    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);`
 	
@@ -210,7 +210,7 @@ Let us now check an example code named [seven-segment-multiplexing](https://gith
 
 `{    `
 
-`    SevenSegment_begin(&seg1, ANODE);`
+`    SevenSegment_begin(&seg1, CATHODE);`
 
 `    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);	`
 
