@@ -10,12 +10,6 @@ Serial driver supports following functions :
 
 **1. Serial.begin(baud_rate,SERIAL_8N1)**
 
-Initializes the serial communication with the specified baud rate and configuration. SERIAL_8N1 is the standard configuration for 8 data bits, no parity bit, and 1 stop bit.
-
-```c
-1. Serial.begin(baud_rate,SERIAL_8N1)
-```
-
 **2. Serial.available()**
 
 **3. Serial.read()**
@@ -30,6 +24,12 @@ Initializes the serial communication with the specified baud rate and configurat
 
 
 # 1. Serial.begin(baud_rate,SERIAL_8N1)
+
+Initializes the serial communication with the specified baud rate and configuration. SERIAL_8N1 is the standard configuration for 8 data bits, no parity bit, and 1 stop bit.
+
+```c
+1. Serial.begin(baud_rate,SERIAL_8N1)
+```
 
 # 2. Serial.available()
 
