@@ -30,7 +30,7 @@ Please note that the alphabet 'S' must should be in uppercase, while all other l
 
 **8. Serial.constPrintln("Output String with new line");**
 
-**9. Serial.printBytes(data, length);**
+**9. Serial.end();**
 
 # 1. Serial.begin(baud_rate,SERIAL_8N1)
 
@@ -73,7 +73,7 @@ if (Serial.available() > 0) {
 
 # 4. Serial.write(mos_uint8_t data)
 
-The `Serial.write(mos_uint8_t data)` function in Morey_os is designed to send a single byte of data over the serial port. The function takes one parameter that is data, which is of type mos_uint8_t type representing the byte to be transmitted. 
+The `Serial.write(mos_uint8_t data)` function in Morey_os is designed to send a single byte of data over the serial port. The function takes one parameter that is data, which is of type mos_uint8_t type representing the byte to be transmitted. This function can also be defined as the function which is used to append the data to the serial.
 
 This function directly writes the byte to the serial port, allowing you to send binary data or specific byte values.
 
@@ -130,3 +130,14 @@ This  can be initialize by:
 Serial.println("This is Serial.constPrintln function")
 ```
 Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
+
+# 9. Serial.end()
+
+The `Serial.end()` function in Morey_os is used to terminate the serial communication that was previously established using Serial.begin(). When  Serial.end() was called, it disables the serial port, freeing the associated hardware resources and stopping any ongoing communication. 
+
+This function is essential when the serial communication is no longer needed or when the serial port is needed to reconfigure with different settings without restarting the system.
+
+This  can be declare by:
+```
+Serial.end();
+```
