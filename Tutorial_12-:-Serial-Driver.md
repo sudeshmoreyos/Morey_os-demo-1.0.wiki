@@ -32,6 +32,8 @@ Please note that the alphabet 'S' must should be in uppercase, while all other l
 
 **9. Serial.end();**
 
+**10. Serial.flush();**
+
 # 1. Serial.begin(baud_rate,SERIAL_8N1)
 
 The `Serial.begin()` function initializes the serial communication by setting up the baud rate and configuration. The baud rate defines the speed of communication, typically in bits per second (bps), while SERIAL_8N1 specifies the format of the data being transmitted.
@@ -140,4 +142,13 @@ This function is essential when the serial communication is no longer needed or 
 This  can be declare by:
 ```
 Serial.end();
+```
+
+# 10. Serial.flush()
+The `Serial.flush()` function in Morey_os is used to clear the serial buffer by waiting for all outgoing data to be transmitted completely. When `Serial.flush()` is called then the function ensures that all the bytes in the transmit buffer are sent out through the serial port before allowing the program to proceed. 
+
+This is particularly useful in scenarios where it is needed to ensure that all pending serial data has been transmitted before performing actions.
+
+```
+Serial.flush();
 ```
