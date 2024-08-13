@@ -20,7 +20,7 @@ Please note that the alphabet 'S' must should be in uppercase, while all other l
 
 **3. Serial.read();**
 
-**4. Serial.write();**
+**4. Serial.write(mos_uint8_t data);**
 
 **5. Serial.print("Output String");**
 
@@ -33,6 +33,8 @@ Please note that the alphabet 'S' must should be in uppercase, while all other l
 **9. Serial.end();**
 
 **10. Serial.flush();**
+
+**11. Serial.printBytes(mos_uint8_t * data, mos_uint16_t len)**
 
 # 1. Serial.begin(baud_rate,SERIAL_8N1)
 
@@ -151,4 +153,146 @@ This is particularly useful in scenarios where it is needed to ensure that all p
 
 ```
 Serial.flush();
+```
+
+# 11. Serial.printBytes(mos_uint8_t * data, mos_uint16_t len)
+
+The `Serial.printBytes(mos_uint8_t * data, mos_uint16_t len)` function in Morey_os is used to send an array of bytes over the serial port. This function takes two arguments. Pointer to the data array and the length of the data to be sent. It allows for the efficient transmission of multiple bytes at once, which is useful for sending blocks of binary data.
+
+Example:
+
+```
+mos_uint8_t dataArray[] = {0x01, 0x02, 0x03, 0x04};
+mos_uint16_t length = sizeof(dataArray) / sizeof(dataArray[0]);
+Serial.printBytes(dataArray, length);
+```
+
+# Example of Serial Communication using Serial driver in Morey_os
+
+This code demonstrates the initialization and execution of multiple tasks in the Morey_os, including serial communication and digital pin control. It includes setting up the serial port, configuring digital pins, and creating tasks that interact with the user via serial communication and control LEDs.
+
+To write a program it is necessory to create three files as it is demonstrated in [Tutorial 12](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program) :
+
+1. Makefile
+2. config.h
+3. user_code.c
+
+## 1. Makefile
+
+```
+PROJECT = hello-world
+MOREY_OS_PATH = ../../..
+
+ARCH = AVR_MEGA
+CONTROLLER = MEGA2560
+#FREQ = 1000000
+
+#BOARD = ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include
+```
+
+## 2. config.h 
+
+```
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+#define SERIAL_ENABLE
+
+#endif
+```
+
+## 3. user_code.c
+
+```
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "Digital.h"
+#include "Serial.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	Serial.begin(4800,SERIAL_8N1);
+	Digital.pinmode(B5,OUTPUT);
+	Digital.pinmode(B7,OUTPUT);
+}
+
+// Delcare all processes here
+TASK_CREATE(hello,"hello");
+TASK_CREATE(reply,"reply");
+TASK_CREATE(led,"LED");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+AUTOSTART_PROCESSES(&hello, &reply, &led);
+
+TASK_RUN(hello)
+{
+  // Declare all variables here, please read documentation to understand 
+  // which variables should be declared as static variables            
+
+  // Process starts here  
+  BEGIN();    
+
+  while(1)
+  {
+	Digital.write(B5,HIGH);
+	Serial.constPrintln("Hello World I am Sudesh Morey and who are you?");
+	DELAY_SEC(2);           
+	Digital.write(B5,LOW);
+	DELAY_SEC(2);           
+  }
+  
+  // process ends here
+  END();
+}
+
+TASK_RUN(reply)
+{
+  // Declare all variables here, please read documentation to understand 
+  // which variables should be declared as static variables            
+	static char x;
+  // Process starts here  
+  BEGIN();    
+
+  while(1)
+  {
+    if(Serial.available())
+	{
+		x = Serial.read();
+		if(x=='a')
+			Serial.constPrintln("Hey how are you I mean");
+		if(x=='b')
+			Serial.constPrintln("No thank you Bye");
+	}
+	DELAY_SEC(0.01); 
+  }
+  
+  // process ends here
+  END();
+}
+
+TASK_RUN(led)
+{
+  // Declare all variables here, please read documentation to understand 
+  // which variables should be declared as static variables            
+
+  // Process starts here  
+  BEGIN();    
+
+  while(1)
+  {
+	Digital.write(B7,HIGH);
+    DELAY_SEC_PRECISE(0.1);
+	
+	Digital.write(B7,LOW);
+    DELAY_SEC_PRECISE(0.1);            
+  }
+  
+  // process ends here
+  END();
+}
+
 ```
