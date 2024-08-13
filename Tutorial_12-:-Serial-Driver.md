@@ -10,7 +10,7 @@ In order to use this driver we need to include header file :
 #include "Serial.h"
 ```
 
-Please note that the alphabet 'S' must should be in uppercase, while all other letters are in lowercase.
+Note: Alphabet 'S' must should be in uppercase, while all other letters are in lowercase.
 
 # Serial driver supports following functions :
 
