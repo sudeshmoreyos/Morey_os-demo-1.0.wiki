@@ -48,11 +48,20 @@ Example:
 
 # 2. Serial.available()
 
-This function checks that the serial data on serial port is available or not
+This function checks that the serial data on serial port is available or not by checking that how many bytes of data are available to be read from the serial buffer. It returns the number of bytes waiting in the buffer, allowing you to determine if there is data ready to be processed. This function is particularly useful for non-blocking serial communication. 
+
+Usage Example:
+```
+if (Serial.available() > 0) {
+    // If Data is available then this session will execute
+}
+```
 
 # 3. Serial.read()
 
 This `Serial.read()` function is used to read the character from the front of the serial. This function can read only one byte of data. This function should be called only when data is available and this function returns the a character. If no data is available then this return -1.
+
+The return type of this function is mos_uint8_t, which means it returns a byte of data as output. This byte can be processed and stored as a character or used in further operations.
 
 Example:
 ```
@@ -62,13 +71,62 @@ if (Serial.available() > 0) {
 }
 ```
 
-# 4. Serial.print("Output String")
+# 4. Serial.write(mos_uint8_t data)
 
-The `Serial.print()` function sends data over the serial port. The data can be a string, character, or number. The function does not append a newline character at the end. this function use Random Access Memory(RAM) for the operation. 
+The `Serial.write(mos_uint8_t data)` function in Morey_os is designed to send a single byte of data over the serial port. The function takes one parameter that is data, which is of type mos_uint8_t type representing the byte to be transmitted. 
+
+This function directly writes the byte to the serial port, allowing you to send binary data or specific byte values.
+
+Example:
+```
+mos_uint8_t byteToSend = 0x5A; // Example byte in hexadecimal
+Serial.write(byteToSend);
+```
+
+# 5. Serial.print("Output String")
+
+The `Serial.print()` function sends data over the serial port without appending a newline character at the end. The output can be a string, character, or number. The function allows you to print data to the serial monitor or another serial device in a continuous format, making it ideal for logging or outputting data where each piece should appear on the same line.
+
+The return type of this function is void, meaning it does not return any value. The output string is sent byte by byte over the serial port and can be processed by the receiving device as a continuous stream.
+
+Usage Example:
+```
+Serial.println("Hello, This is Morey_os Serial.print function");
+```
+This code sends the string "Hello, This is Morey_os Serial Driver" over the serial port and keep's the cursor to the same line.
+
+# 6. Serial.println("Output String")
+
+The `Serial.println()` function is similar to 'Serial.print()` but with an important difference: it appends a newline (\n) character at the end of the output, moving the cursor to the next line on the receiving device. This function is useful for printing data in a line-by-line format, such as when displaying a list of values or logging messages where each entry should start on a new line.
+
+The return type of this function is void, indicating that it does not return any value. The output string, followed by a newline, is transmitted byte by byte over the serial port.
+
+This  can be initialize by:
+```
+Serial.println("This is Serial.println function of Morey_os")
+```
+
+# 7. Serial.constPrint("Output String")
+
+The `Serial.constPrint()` function is designed to send constant strings stored in flash memory over the serial port without appending a newline character at the end. This function is optimized for microcontrollers with limited RAM, as it prevents the constant string from being copied into RAM before transmission, thereby conserving memory resources. 
+
+The return type of this function is void, meaning it does not return any value. The constant string is transmitted byte by byte directly from flash memory, making this function ideal for sending fixed messages or prompts efficiently.
+
+This  can be initialize by:
+```
+Serial.println("This is Serial.constPrint function")
+```
+Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
+
+# 8. Serial.constPrintln("This is Serial.constPrintln function")
+
+The `Serial.constPrintln()` function works similarly to `Serial.constPrint()` but with the addition of appending a newline (\n) character at the end of the transmitted string. This moves the cursor to the next line on the receiving device, making it useful for sending multiple lines of constant strings where each string should start on a new line. Similar to `Serial.constPrint()`, it is optimized for sending constant strings stored in flash memory, which helps in saving RAM on microcontrollers. 
+
+The return type of this function is void, indicating it does not return any value. The constant string, followed by a newline, is sent directly from flash memory byte by byte, ensuring efficient memory usage while maintaining organized output on the receiving end.
 
 
-# 5. Serial.println("Output String")
-
-# 6. Serial.constPrint("Output String")
-
-# 7. Serial.constPrintln("Output String")
+This  can be initialize by:
+```
+Serial.println("This is Serial.constPrintln function")
+```
+Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
