@@ -95,11 +95,11 @@ The return type of this function is void, meaning it does not return any value. 
 
 Usage Example:
 ```
-Serial.println("Hello, This is Morey_os Serial.print function");
+Serial.println("This is Serial.print function");
 ```
 This code sends the string "Hello, This is Morey_os Serial Driver" over the serial port and keep's the cursor to the same line.
 
-# 6. Serial.println("Output String")
+# 6. Serial.println("Output String with new line")
 
 The `Serial.println()` function is similar to 'Serial.print()` but with an important difference: it appends a newline (\n) character at the end of the output, moving the cursor to the next line on the receiving device. This function is useful for printing data in a line-by-line format, such as when displaying a list of values or logging messages where each entry should start on a new line.
 
@@ -107,7 +107,7 @@ The return type of this function is void, indicating that it does not return any
 
 This  can be initialize by:
 ```
-Serial.println("This is Serial.println function of Morey_os")
+Serial.println("This is Serial.println")
 ```
 
 # 7. Serial.constPrint("Output String")
@@ -122,7 +122,7 @@ Serial.println("This is Serial.constPrint function")
 ```
 Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
 
-# 8. Serial.constPrintln("This is Serial.constPrintln function")
+# 8. Serial.constPrintln("Output String with new line")
 
 The `Serial.constPrintln()` function works similarly to `Serial.constPrint()` but with the addition of appending a newline (\n) character at the end of the transmitted string. This moves the cursor to the next line on the receiving device, making it useful for sending multiple lines of constant strings where each string should start on a new line. Similar to `Serial.constPrint()`, it is optimized for sending constant strings stored in flash memory, which helps in saving RAM on microcontrollers. 
 
