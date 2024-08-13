@@ -12,7 +12,7 @@ In order to use this driver we need to include header file :
 
 Please note that the alphabet 'S' must should be in uppercase, while all other letters are in lowercase.
 
-## Serial driver supports following functions :
+# Serial driver supports following functions :
 
 **1. Serial.begin(baud_rate,SERIAL_8N1);**
 
@@ -177,7 +177,7 @@ To write a program it is necessory to create three files as it is demonstrated i
 2. config.h
 3. user_code.c
 
-## 1. Makefile
+### 1. Makefile
 
 ```
 PROJECT = hello-world
@@ -192,7 +192,7 @@ CONTROLLER = MEGA2560
 include $(MOREY_OS_PATH)/Makefile.include
 ```
 
-## 2. config.h 
+### 2. config.h 
 
 ```
 #ifndef CONFIG_H
@@ -204,7 +204,7 @@ include $(MOREY_OS_PATH)/Makefile.include
 #endif
 ```
 
-## 3. user_code.c
+### 3. user_code.c
 
 ```
 // Declare here all header files used in the code.h , OS related files are included by default
