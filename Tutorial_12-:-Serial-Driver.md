@@ -63,7 +63,7 @@ if (Serial.available() > 0) {
 
 # 3. Serial.read()
 
-This `Serial.read()` function is used to read the character from the front of the serial. This function can read only one byte of data. This function should be called only when data is available and this function returns the a character. If no data is available then this return -1.
+This `Serial.read()` function is used to read the character from the front of the serial. This function can read only one byte of data. This function should be called only when data is available and this function returns a character. If no data is available then this return -1.
 
 The return type of this function is mos_uint8_t, which means it returns a byte of data as output. This byte can be processed and stored as a character or used in further operations.
 
