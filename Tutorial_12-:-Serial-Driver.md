@@ -169,7 +169,7 @@ Serial.printBytes(dataArray, length);
 
 # Example of Serial Communication using Serial driver in Morey_os
 
-This code demonstrates the initialization and execution of multiple tasks in the Morey_os, including serial communication and digital pin control. It includes setting up the serial port, configuring digital pins, and creating tasks that interact with the user via serial communication and control LEDs.
+This code demonstrates the initialization and execution of multiple tasks in the Morey_os, including serial communication and digital pin control. It includes setting up the serial port, configuring digital pins, and creating tasks that interact with the user via serial communication and control LEDs. Main focus of this example is on the functions of Serial driver to demonstrate serial communication.
 
 To write a program it is necessory to create three files as it is demonstrated in [Tutorial 12](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program) :
 
