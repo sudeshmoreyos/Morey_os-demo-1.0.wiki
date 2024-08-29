@@ -64,17 +64,19 @@ Declaration :
 
 This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, second is **SevenSegment_t struct pointer**, third is **array** which contains pins to connect to the common pins of seven segments and last is **total segment count**. Function is usually declared in setup function as 
 
-`void setup(void)`
+```
+void setup(void)
 
-`{`
+{
 
-`   SevenSegment_begin(&seg1, CATHODE);`
+   SevenSegment_begin(&seg1, CATHODE);
 
-`   SevenSegmentMulti_begin(&multi_seg1,&seg1,seg_pins1,4);`
+   SevenSegmentMulti_begin(&multi_seg1,&seg1,seg_pins1,4);
 	
-`   TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
+   TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
 
-`}`
+}
+```
 
 As shown above, it is important to note that before calling **SevenSegmentMulti_begin** function, **SevenSegment_begin** function must be called to initialize **seven_segment_obj**. Also we will need **TimerDelay** driver to run multiplexing code, so we need to include **TimerDelay.begin** function in setup as well.
 
@@ -97,26 +99,27 @@ This function switches the display of digit after every call. For example, numbe
 
 This function must be periodically called. To do so we should use **TimerDelay** driver. As discussed in the introduction section, in seven segment multiplexing we switch on/off each seven segment one by one. This is implemented by periodically running **SevenSegmentMulti_callback** function using **TimerDelay** driver. In the below example, we are using **TimerDelay.begin** function to periodically run **timer_callback** function after every 1 milli-second. Which means we are switching seven segments on/off after every 1 milli second. **TimerDelay** driver is using **TIMER_DELAY0** i.e. **TIMER0** of atmega328P IC used in Arduino Uno. For more details about **TimerDelay** driver, please refer [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). So code including **timer_callback** should look like this : 
 
-`void timer_callback(void)`
+```
+void timer_callback(void)
 
-`{`
+{
 	
-`    SevenSegmentMulti_callback(&multi_seg1);`
+    SevenSegmentMulti_callback(&multi_seg1);
 
-`}`
+}
 
-`void setup(void)`
+void setup(void)
 
-`{    `
+{    
 
-`    SevenSegment_begin(&seg1, CATHODE);`
+    SevenSegment_begin(&seg1, CATHODE);
 
-`    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);`
+    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);
 	
-`    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
+    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
 
-`}`
-
+}
+```
 Please note to periodically call **SevenSegmentMulti_callback** function, we should not use an independently running task for following reasons : 
 
 1. In **Morey_os** multi tasking is implemented using **co-operative threads**. Further, **Morey_os** is not a real time operating system. Hence Macros like **DELAY_SEC** or **DELAY_SEC_PRECISE**, do not guarantee to give exact specified delay at every run. While **TimerDelay** driver uses **TIMER** functionality of selected controller, hence specified delay is guaranteed.
@@ -186,69 +189,55 @@ which will display 1-0- on the display.
 
 Let us now check an example code named [seven-segment-multiplexing](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/examples/board-examples/arduino-uno/seven-segment-multiplexing/seven-segment-multiplexing.c) that can be found in example folder [(examples/board-examples/arduino-uno/seven-segment-multilpexing)](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/seven-segment-multiplexing). The code is as follows :
 
-`#include "morey_os.h"`
+```
+#include "morey_os.h"
+#include "TimerDelay.h"
+#include "lib/SevenSegmentMulti.h"
 
-`#include "TimerDelay.h"`
+SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};
+SevenSegmentMulti_t multi_seg1;
+mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};
 
-`#include "lib/SevenSegmentMulti.h"`
+void timer_callback(void)
+{
+	SevenSegmentMulti_callback(&multi_seg1);
+}
 
-`SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	SevenSegment_begin(&seg1, CATHODE);
+	SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);
+	
+	TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
+}
 
-`SevenSegmentMulti_t multi_seg1;`
+// Delcare all processes here
+TASK_CREATE(multi1,"Multi Seg-1");
 
-`mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+TASK_AUTOSTART(&multi1);
 
-`void timer_callback(void)`
-
-`{`
-
-`    SevenSegmentMulti_callback(&multi_seg1);`
-
-`}`
-
-`void setup(void)`
-
-`{    `
-
-`    SevenSegment_begin(&seg1, CATHODE);`
-
-`    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);	`
-
-`    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
-
-`}`
-
-`TASK_CREATE(multi1,"Multi Seg-1");`
-
-`TASK_AUTOSTART(&multi1);`
-
-`TASK_RUN(multi1)`
-
-`{`
-
-`    static int i=0;`
-
-`    BEGIN();`
+TASK_RUN(multi1)
+{
+  // Declare all variables here, please read documentation to understand 
+  // which variables should be declared as static variables            
+   static int i=0;
+  // Process starts here  
+  BEGIN();
   
-`    while(1)`
-
-`    {`
-
-`        for(i=0; i<10000; i++)`
-
-`        {`
-
-`            SevenSegmentMulti_print(&multi_seg1, i);`
-
-`            DELAY_SEC_PRECISE(0.01);`
-
-`        }	 	`
-
-`    }`
-
-`    END();`
-
-`}`
+  while(1)
+  {
+	for(i=0; i<10000; i++)
+	{
+		SevenSegmentMulti_print(&multi_seg1, i);
+		DELAY_SEC_PRECISE(0.01);
+	}	 	
+  }
+  // process ends here
+  END();
+}
+```
 
 ## 3.1 Code Explanation : 
 
@@ -270,27 +259,25 @@ We need to creat three variables. Struct **seg1** of type **SevenSegment_t**, st
 
 2. Declaring **timer_callback** function which should contain **SevenSegmentMulti_callback** function to periodically switch the display of each segment.
 
-`void timer_callback(void)`
+void timer_callback(void)
 
-`{`
+{
 
-`    SevenSegmentMulti_callback(&multi_seg1);`
+    SevenSegmentMulti_callback(&multi_seg1);
 
-`}`
+}
 
 3. Three functions must be called in the **setup** function. First one is **SevenSegement_begin** function to initialize the seven segment pins and type. Second one is **SevenSegementMulti_begin** function to initialize Seven Segment multiplexing and finally **TimerDelay.begin** function to initialize TimerDelay. **SevenSegmentMulti** function initializes four seven segments. While **TimerDelay** use **TIMER_DELAY0** and calls **timer_callback** function after every one milli second.
 
-`void setup(void)`
-
-`{    `
-
-`    SevenSegment_begin(&seg1, ANODE);`
-
-`    SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);	`
-
-`    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);`
-
-`}`
+```
+void setup(void)
+{    
+	SevenSegment_begin(&seg1, CATHODE);
+	SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);
+	
+	TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
+}
+```
 
 4. We will creat only one task named **multi1**. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
@@ -306,59 +293,50 @@ After **BEGIN();** Macro code implements a **while(1)** loop. Inside a while loo
 
 To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is done in [DELAY_SEC Macros](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified). Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
 
-`TASK_RUN(multi1)`
+```
 
-`{`
-
-`    static int i=0;`
-
-`    BEGIN();`
+TASK_RUN(multi1)
+{
+  static int i=0;
+  BEGIN();
   
-`    while(1)`
+  while(1)
+  {
+	for(i=0; i<10000; i++)
+	{
+		SevenSegmentMulti_print(&multi_seg1, i);
+		DELAY_SEC_PRECISE(0.01);
+	}	 	
+  }
+  END();
+}
 
-`    {`
-
-`        for(i=0; i<10000; i++)`
-
-`        {`
-
-`            SevenSegmentMulti_print(&multi_seg1, i);`
-
-`            DELAY_SEC_PRECISE(0.01);`
-
-`        }	 	`
-
-`    }`
-
-`    END();`
-
-`}`
-
+```
 
 7. Content of Makefile is as follows :
 
+```
+PROJECT = seven-segment-multiplexing
+MOREY_OS_PATH = ../../../..
 
-`PROJECT = seven-segment-multiplexing`
+BOARD = ARDUINO_UNO
 
-`MOREY_OS_PATH = ../../../..`
+include $(MOREY_OS_PATH)/Makefile.include
 
-`BOARD = ARDUINO_UNO`
-
-`include $(MOREY_OS_PATH)/Makefile.include`
-
+```
 
 **PROJECT** Macro will hold name of the project file name. **MOREY_OS_PATH** holds the location of Morey_os root directory. **BOARD** Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
 8. This code requires only one special configuration. **TimerDelay** library is based on interrupt. Since Interrupt is never called by any function, while compilation AVR_GCC always includes interrupt functions and dependencies in compiled code. So even if we are not using TimerDelay lib in our code, after compilation it will still be included. To solve this problem, Morey_os uses TIMER_DELAY_ENABLE macro. If this macro is not defined TimerDelay lib is skipped from compilation. Since we are using TimerDelay lib in our code, we must define TIMER_DELAY_ENABLE macro in config.h header file :
 
-`#ifndef CONFIG_H`
+```
+#ifndef CONFIG_H
+#define CONFIG_H
 
-`#define CONFIG_H`
+#define COMPILER AVR_GCC
+#define TIMER_DELAY_ENABLE
 
-`#define COMPILER AVR_GCC`
+#endif
 
-`#define TIMER_DELAY_ENABLE`
-
-`#endif`
-
+```
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver) 11 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_12-:-Serial-Driver)
