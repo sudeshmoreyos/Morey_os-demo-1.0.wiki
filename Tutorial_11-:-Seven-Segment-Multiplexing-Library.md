@@ -33,7 +33,6 @@ To include seven segment multiplexing header file in your code, you need to add 
 
 ```
 #include "lib/SevenSegmentMulti.h"
-
 #include "TimerDelay.h"
 ```
 
@@ -62,7 +61,9 @@ In above declaration, first we have created a struct of type **SevenSegment_t**.
 
 Declaration :
 
-`void SevenSegmentMulti_begin (SevenSegmentMulti_t * seven_segment_multi_obj, SevenSegment_t * seven_segment_obj, mos_uint8_t * segment_common_pins, mos_uint8_t segment_count);`
+```
+void SevenSegmentMulti_begin (SevenSegmentMulti_t * seven_segment_multi_obj, SevenSegment_t * seven_segment_obj, mos_uint8_t * segment_common_pins, mos_uint8_t segment_count);
+```
 
 This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, second is **SevenSegment_t struct pointer**, third is **array** which contains pins to connect to the common pins of seven segments and last is **total segment count**. Function is usually declared in setup function as 
 
