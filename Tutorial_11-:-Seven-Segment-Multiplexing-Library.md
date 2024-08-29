@@ -51,11 +51,9 @@ First step is to initialize three variables
 These variables holds the essential data required by **SevenSegmentMulti** lib functions. Initialization is done as follows :
 
 ```
-
 SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};
 SevenSegmentMulti_t multi_seg1;
 mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};
-
 ```
 
 In above declaration, first we have created a struct of type **SevenSegment_t**. We have assigned digital pins to struct which should be connected to Seven segment display in segment order A, B, C, D, E, F, G and H. Then we created a struct of type **SevenSegmentMulti_t**. This struct will hold all data needed by **SevenSegmentMulti** functions. And lastly we created an array **seg_pins**, which holds the digital pins connected to common pins of Seven Segments. All these variables should be defined above setup function.
