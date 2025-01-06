@@ -95,7 +95,7 @@ The return type of this function is void, meaning it does not return any value. 
 
 Usage Example:
 ```
-Serial.println("This is Serial.print function");
+Serial.print("This is Serial.print function");
 ```
 This code sends the string "Hello, This is Morey_os Serial Driver" over the serial port and keep's the cursor to the same line.
 
@@ -118,7 +118,7 @@ The return type of this function is void, meaning it does not return any value. 
 
 This  can be initialize by:
 ```
-Serial.println("This is Serial.constPrint function")
+Serial.constPrint("This is Serial.constPrint function")
 ```
 Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
 
@@ -131,7 +131,7 @@ The return type of this function is void, indicating it does not return any valu
 
 This  can be initialize by:
 ```
-Serial.println("This is Serial.constPrintln function")
+Serial.constPrintln("This is Serial.constPrintln function")
 ```
 Note: alphabet 's' and alphabet 'p' should be in uppercase and rest of all are in lowercase.
 
