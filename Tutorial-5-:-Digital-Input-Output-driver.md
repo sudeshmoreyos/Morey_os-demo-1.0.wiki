@@ -2,7 +2,11 @@
 
 In Morey_os **Digital.h** is the first driver that we are going to learn about. In order to use this driver we need to include header file : 
 
-**```#include "Digital.h"```**
+**
+```
+#include "Digital.h"
+```
+**
 
 Please note D is capital, while all other letters are in small letters.
 
