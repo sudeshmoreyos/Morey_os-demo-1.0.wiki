@@ -1,9 +1,9 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
 
 In Morey_os **Digital.h** is the first driver that we are going to learn about. In order to use this driver we need to include header file : 
-```
-**#include "Digital.h"**
-```
+
+**```#include "Digital.h"```**
+
 Please note D is capital, while all other letters are in small letters.
 
 Digital driver supports following functions : 
