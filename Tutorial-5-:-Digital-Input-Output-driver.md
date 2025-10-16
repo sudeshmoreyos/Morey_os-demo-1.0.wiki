@@ -1,9 +1,9 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
 
 In Morey_os **Digital.h** is the first driver that we are going to learn about. In order to use this driver we need to include header file : 
-
+```
 **#include "Digital.h"**
-
+```
 Please note D is capital, while all other letters are in small letters.
 
 Digital driver supports following functions : 
@@ -41,7 +41,6 @@ This function is used to read the input status of an input pin. Before using thi
 # 4. Example Code
 
 Let us now check an example code named [digital-input-output.c](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output) that can be found in example folder ([examples/board-examples/arduino-uno/digital-input-output](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/digital-input-output)). It implements both digital input and output. The code is as follows : 
-
 
 ***
 ```
@@ -104,13 +103,11 @@ TASK_RUN(input_test)
 Code Explanation : 
 
 1. **morey_os.h** header file is compulsory to include in all codes. Since we are using digital driver functionality, we have added **Digital.h** header too.
-
+```
 #include "morey_os.h"
-
 #include "Digital.h"
-
+```
 2. In setup function we have declared pin13 and pin12 of Arduino Uno as output while pin2 is set as input.
-
 
 ***
 ```
@@ -129,9 +126,9 @@ TASK_CREATE(led_blink,"led blink");
 TASK_CREATE(input_test,"input test");
 ```
 4. Next we autostart both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discuss in subsequent tutorials. For now we will autostart all tasks at controller/board boot time.
-
+```
 TASK_AUTOSTART(&led_blink, &input_test);
-
+```
 5. Next we declare **TASK_RUN** for both the tasks. **led_blink** task blinks LED connected at pin13 after every 0.5 seconds. To give delay in morey_os we can use **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that to blink LED continuously we have used **while(1)** in our code which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro. To give delay between LED blinks we have used **DELAY_SEC(0.5);** hence this condition is satisfied.
 
 ***
@@ -154,7 +151,6 @@ TASK_RUN(led_blink)
 
 6. **input_check** task continuously reads input from pin2 and accordingly gives high low output to pin12. Again here we are using an infinite loop using **while(1)**. In a typical code we will not use any delay in this infinite loop. But since it is a requirement for morey_os to add at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop, we have added **DELAY_SEC(0.1);** Ideally this delay should be as low as possible for fast response. **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros supports minimum of 1 milli-second or 0.001 second delay. However, it is recommended not to give delay less than 50 milli-second or 0.05 Seconds.
 
-
 ***
 ```
 TASK_RUN(input_test)
@@ -175,11 +171,9 @@ TASK_RUN(input_test)
 ```
 ***
 
-
 7. What happens if we forget to use at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop? Detailed discussions of cooperative thread implementation is done is subsequent tutorials. Let me share basic information here. In Morey_os, tasks must return their control to Morey_os kernel. Being cooperative thread implementation, OS cannot take back control on its own. Control to OS is returned back to OS by **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. If we forgot to add it, respective task will stuck in infinite loop without returning control to OS. In that case after 2 seconds, watchdog timer is triggered and OS will restart itself. So in any code implementation, if you notice that code is automatically restarting again and again, then you might have missed adding DELAY_SEC() macros inside an infinite loop.
 
 8. Content of Makefile is as follows :
-
 ***
 ```
 PROJECT = digital-input-output
