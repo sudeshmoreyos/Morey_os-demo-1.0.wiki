@@ -46,83 +46,49 @@ Let us now check an example code named [digital-input-output.c](https://github.c
 ***
 ```
 #include "morey_os.h"
-
 #include "Digital.h"
-
 void setup(void)
-
 {    
-
 	Digital.pinmode(pin13,OUTPUT);
-
 	Digital.pinmode(pin12,OUTPUT);
-
 	Digital.pinmode(pin2,INPUT);
-
 }
 
 TASK_CREATE(led_blink,"led blink");
-
 TASK_CREATE(input_test,"input test");
-
 TASK_AUTOSTART(&led_blink, &input_test);
 
 TASK_RUN(led_blink)
-
 {         
-
   // Process starts here  
-
   BEGIN();    
-
   while(1)
-
   {
-
 	Digital.write(pin13,HIGH);
-
         DELAY_SEC(0.5);
-
 	Digital.write(pin13,LOW);
-
         DELAY_SEC(0.5);           
-
   }
   
   // process ends here
-
   END();
-
 }
 
 TASK_RUN(input_test)
-
 {         
-
   // Process starts here  
-
   BEGIN();    
-
   while(1)
-
   {
-
 	if(Digital.read(pin2)==1)
-
 		Digital.write(pin12,HIGH);
-
 	else
-
 		Digital.write(pin12,LOW);
 
 	DELAY_SEC(0.1);            
-
   }
-  
   // process ends here
-  
-END();
-
+  END();
 }
 ```
 ***
@@ -147,102 +113,66 @@ Code Explanation :
 
 
 ***
-
-
+```
 void setup(void)
-
 {    
-
 	Digital.pinmode(pin13,OUTPUT);
-
 	Digital.pinmode(pin12,OUTPUT);
-
 	Digital.pinmode(pin2,INPUT);
-
 }
-
-
+```
 ***
 
-
 3. We have created two tasks named **led_blink** and **input_test**. Please note **TASK_CREATE** Macro has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
-
+```
 TASK_CREATE(led_blink,"led blink");
-
 TASK_CREATE(input_test,"input test");
-
+```
 4. Next we autostart both the tasks at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discuss in subsequent tutorials. For now we will autostart all tasks at controller/board boot time.
 
 TASK_AUTOSTART(&led_blink, &input_test);
 
 5. Next we declare **TASK_RUN** for both the tasks. **led_blink** task blinks LED connected at pin13 after every 0.5 seconds. To give delay in morey_os we can use **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros. Detailed discussion of these two macros is to be done in subsequent tutorials. Also it is very important to note that to blink LED continuously we have used **while(1)** in our code which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro. To give delay between LED blinks we have used **DELAY_SEC(0.5);** hence this condition is satisfied.
 
-
 ***
-
-
+```
 TASK_RUN(led_blink)
-
 {
-
   BEGIN();    
-
   while(1)
-
   {
-
-	Digital.write(pin13,HIGH);
-
+    Digital.write(pin13,HIGH);
     DELAY_SEC(0.5);
 
-	Digital.write(pin13,LOW);
-
-    DELAY_SEC(0.5);           
-
+    Digital.write(pin13,LOW);
+    DELAY_SEC(0.5);
   }
-  
   END();
-
 }
-
-
+```
 ***
-
 
 6. **input_check** task continuously reads input from pin2 and accordingly gives high low output to pin12. Again here we are using an infinite loop using **while(1)**. In a typical code we will not use any delay in this infinite loop. But since it is a requirement for morey_os to add at least one **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macro inside an infinite loop, we have added **DELAY_SEC(0.1);** Ideally this delay should be as low as possible for fast response. **DELAY_SEC()** or **DELAY_SEC_PRECISE()** macros supports minimum of 1 milli-second or 0.001 second delay. However, it is recommended not to give delay less than 50 milli-second or 0.05 Seconds.
 
 
 ***
-
-
+```
 TASK_RUN(input_test)
-
 { 
-  
-BEGIN();    
-
+  BEGIN();    
   while(1)
-
   {
+    if(Digital.read(pin2)==1)
+      Digital.write(pin12,HIGH);
+    else
+      Digital.write(pin12,LOW);
 
-	if(Digital.read(pin2)==1)
-
-		Digital.write(pin12,HIGH);
-
-	else
-
-		Digital.write(pin12,LOW);
-
-	
     DELAY_SEC(0.1);            
-
   }
   
   END();
-
 }
-
-
+```
 ***
 
 
@@ -251,38 +181,27 @@ BEGIN();
 8. Content of Makefile is as follows :
 
 ***
-
-
+```
 PROJECT = digital-input-output
-
 MOREY_OS_PATH = ../../../..
-
 BOARD = ARDUINO_UNO
-
 include $(MOREY_OS_PATH)/Makefile.include
-
+```
 ***
 
 <img width="300" alt="Makefile" src="https://user-images.githubusercontent.com/108395648/202923902-aa2112ac-80df-423a-b0b6-8b9aecf6df82.png">
-
 
 PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
 
 9. This code is simple and requires no special configurations. Hence **config.h** file content will remain same as below : 
 
-
 ***
-
-
+```
 #ifndef CONFIG_H
-
 #define CONFIG_H
-
 #define COMPILER AVR_GCC
-
 #endif
-
-
+```
 ***
 
 <img width="212" alt="config" src="https://user-images.githubusercontent.com/108395648/202923915-903da290-6012-432f-a22c-9d46f5408608.png">
@@ -290,4 +209,3 @@ PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the l
 Next we will learn about SevenSegment library in [Tutorial-6](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library).
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
-
