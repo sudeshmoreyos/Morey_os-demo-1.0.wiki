@@ -21,3 +21,5 @@ Welcome to the Morey_os-demo-1.0 wiki! To explore more about morey_os kindly ref
 10. [Tutorial_10 : TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver)
 
 11. [Tutorial_11 : Seven Segment Multiplexing Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library)
+
+12.[Tutorial_12 : Serial Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_12-:-Serial-Driver)
