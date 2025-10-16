@@ -44,7 +44,7 @@ Let us now check an example code named [digital-input-output.c](https://github.c
 
 
 ***
-
+```
 #include "morey_os.h"
 
 #include "Digital.h"
@@ -124,7 +124,7 @@ TASK_RUN(input_test)
 END();
 
 }
-
+```
 ***
 
 <img width="958" alt="code-1" src="https://user-images.githubusercontent.com/108395648/202443156-8c388c2b-c1a7-4cc8-ae45-1c25acf31c04.png">
