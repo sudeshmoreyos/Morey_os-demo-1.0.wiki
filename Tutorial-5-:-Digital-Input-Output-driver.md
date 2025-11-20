@@ -1,6 +1,14 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os) 5 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library)
 
-In Morey_os **Digital.h** is the first driver that we are going to learn about. In order to use this driver we need to include header file : 
+# Introduction to Digital Input/Output
+
+The most fundamental peripheral of any microcontroller is its digital input and output capability. As the name suggests, a microcontroller uses its pins either to send a digital output (0 or 1) to an external device or to read a digital input from one. Although this concept is simple, it is extremely powerful and forms the basis of many important applications. Examples of digital output applications include LED blinking, seven-segment displays, LCD control, buzzer on/off operation, etc. Examples of digital input applications include switch state detection, reading the output of digital sensors, etc.
+
+In the next section, we will explore how to use the **Digital Driver** in **Morey_OS** to implement digital input/output functionality.
+
+# Introduction to Digital Driver
+
+In **Morey_os**, **Digital.h** is the first driver we will learn about. To use this driver, you must include the following header file:
 
 ```
 #include "Digital.h"
@@ -18,19 +26,51 @@ Digital driver supports following functions :
 
 # 1. Digital.pinmode(pin,direction);
 
-This function is used to set the direction of a digital pin of a controller or a Board. It has two inputs i.e. pin number and pin direction.
-pin direction can be : **OUTPUT** and **INPUT**. Some boards or platforms may support more possibilities like AVR controllers supports **INPUT_PULLUP**. Please note **OUTPUT**, **INPUT** and **INPUT_PULLUP** are all in capital letters. By giving direction as **OUTPUT**, chosen pin act as output and similarly for **INPUT**. **INPUT** direction takes floating input as Tri-state while **INPUT_PULLUP** take floating input as **HIGH**. This function has no output.
+This function is used to set the direction of a digital pin on a controller or development board. It takes two inputs: the pin number and the desired pin direction. The valid pin directions are **OUTPUT** and **INPUT**. Some controllers or boards may support additional options—such as **INPUT_PULLUP** on AVR microcontrollers. Note that **OUTPUT**, **INPUT**, and **INPUT_PULLUP** must always be written in capital letters.
 
-Digital driver functions accept pin number by three methods/ways : 
+When a pin is configured as OUTPUT, it behaves as a digital output pin.
+When configured as INPUT, the pin becomes a high-impedance (tri-state) input.
+When configured as INPUT_PULLUP, the pin is treated as an input with an internal pull-up resistor enabled, causing a floating input to read as HIGH.
 
-a) Universal Morey_os pin numbers which are portable across all controllers or platforms or boards, only limited by selected controller's capability.
-Universal Morey_os pin numbers are denoted as : P0 , P1 , P2 , P3, etc. For Arduino Uno P0 is same as pin0, P1 is same as pin1, etc.
+This function does not return any value.
 
-b) Architecture specific pin numbers which are portable across all controllers supported by a selected controller architecture or controller family. Like for AVR_MEGA series, pins are named as A0-A7, B0-B7, C0-C7 and so on. For Arduino Uno D0 is same as pin0, D1 is same as pin1, up to D7 is same as pin7. Then B0 is same as pin8, up to B5 is same as Pin13. And finally C0 is same as pinA0 or pin14, up to C5 is same as pinA5 or pin19. 
+### **Pin Numbering Methods in the Digital Driver**
 
-c) Lastly Board specific pin numbers like pin0, pin1, pin2, etc
+The Digital Driver supports three methods of specifying pin numbers:
 
-Please note a Board supports all three methods of pin numbering while controller supports only a) and b) pin numbering methods.
+a) Universal Morey_OS Pin Numbers
+These are portable across all controllers, platforms, and boards—subject only to the capabilities of the selected controller.
+They are denoted as **OS_pin0**, **OS_pin1**, **OS_pin2**, **OS_pin3**, and so on.
+For example, on the Arduino Uno, **OS_pin0** corresponds to **pin0**, **OS_pin1** to **pin1**, and so forth.
+
+b) Architecture-Specific Pin Numbers
+These are portable across all controllers belonging to the same architecture or family.
+For example, AVR Mega-series controllers use pin names such as **A0–A7, B0–B7, C0–C7**, etc.
+
+On the **Arduino Uno Board**:
+
+**D0–D7** correspond to **pin0–pin7**,
+
+**B0–B5** correspond to pins **pin8–pin13**,
+
+**C0–C5** correspond to analog pins **pinA0–pinA5** (or digital pins 14–19).
+
+### **Use of Macro DEFINE_CUSTOM_OS_PINS**
+
+We can also define OS pins to custom pins than stardard defined by OS. To do so we have to declare:
+
+```
+#define DEFINE_CUSTOM_OS_PINS
+#define OS_pin5 D0
+```
+
+By defining the **DEFINE_CUSTOM_OS_PINS** macro, we instruct the OS not to use its default pin definitions. After that, we manually map **OS_pin5 to pin D0**, whereas originally the OS had mapped **OS_pin5 to D5**.
+
+### **Important Note**
+
+a) A board supports all three pin-numbering methods.
+
+b) A microcontroller (without a board abstraction) supports only methods (a) and (b).
 
 # 2. Digital.write(pin,value);
 
