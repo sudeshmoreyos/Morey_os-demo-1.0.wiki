@@ -51,6 +51,11 @@ We will download AVR-DUDE in this step. You can find the latest AVR-DUDE version
 
 Copy this “avrdude” folder to the location “C:\Program Files”.
 
+Post Script (20-11-2025) : To program atmega4809 controller directly from morey_os, we will need avrdude7 which is not officially launched as on today. Unofficial link for windows build is as follows:
+
+https://www.avrfreaks.net/sfc/servlet.shepherd/document/download/0693l00000VJNlkAAH
+
+
 ## 5. Update Environment Variables: 
 
 Now we need to update the environment variables in windows so that we can run make utility, AVR-toolchain utilities and avr-dude from GIT Bash. Follow the steps :
