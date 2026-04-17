@@ -1,28 +1,30 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program) 3 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-4-:-Arduino-Uno-as-a-Board-in-Morey_os)
 
-In this tutorial we will learn how to write a program from scratch using Morey_os Embedded Operating System. To write a program we need to compulsorily create three files :
-1. Makefile
-2. config.h
-3. user_code.c
+In this tutorial we will learn how to write a program from scratch using **Morey_os** Embedded Operating System. To write a program we need to compulsorily create three files :
+1. **Makefile**
+2. **config.h**
+3. **user_code.c**
 
 <img width="944" alt="folder" src="https://user-images.githubusercontent.com/108395648/197817568-7c415fa5-3f32-4f53-8b60-4f5fd1e12ec9.png">
 
-
-In order to create, write, edit and save above mentioned files, we will need a file editor software. We recommend to use Notepad++ text editor software because of its many useful features. Latest version of Notepad++ may be downloaded from here : [Notepad++](https://notepad-plus-plus.org/downloads/). However any other text editor software like notepad, wordpad, etc can also be used.
+To create, write, edit, and save the files mentioned above, a text editor is required. We recommend using **Notepad++** due to its many useful features. The latest version can be downloaded from here: [Notepad++](https://notepad-plus-plus.org/downloads/). However, you may also use any other text editor such as Notepad, WordPad, or similar tools.
 
 Let us understand the process to write all these files :
 
 ### 1. How to write a **Makefile** :
 
-1. In order to compile the program Morey_os make use of **make** utility. **make** utility combines all required toolchains and create an executable file from Morey_os compatible source codes. **Makefile** is an essential file for **make** utility to find all dependencies and rules to compile a code. Writing a complete **Makefile** is a complex task in itself. Thankfully most of these complexity is already managed by Morey_os. Only bare minimum basic configurations/commands has to be written by the coder. So to create a **Makefile**, we need to create a file and name it as **"Makefile"**. Please note this file should not have any extension. The content of a typical **Makefile** is under:
+1. To compile a program, **Morey_os** uses the **make** utility. The **make** utility coordinates the required toolchains and generates an executable file from **Morey_os-compatible** source code.
 
-**PROJECT = led-blink**
+A **Makefile** is an essential component used by **make** to identify dependencies and define the rules required for compilation. Writing a complete **Makefile** from scratch can be complex. Thankfully, most of this complexity is already handled by **Morey_os**, and only minimal configuration is required from the user. To create a Makefile, simply create a file named **"Makefile"** (without any file extension).
 
-**MOREY_OS_PATH = ../../../..**
+The content of a typical Makefile is shown below:
 
-**BOARD = ARDUINO_UNO**
-
-**include $(MOREY_OS_PATH)/Makefile.include**
+```
+PROJECT = led-blink
+MOREY_OS_PATH = ../../../..
+BOARD = ARDUINO_UNO
+include $(MOREY_OS_PATH)/Makefile.include
+```
 
 <img width="571" alt="makefile" src="https://user-images.githubusercontent.com/108395648/197802060-44c85ea9-f834-4b3c-a68b-0247b37c01dd.png">
 
