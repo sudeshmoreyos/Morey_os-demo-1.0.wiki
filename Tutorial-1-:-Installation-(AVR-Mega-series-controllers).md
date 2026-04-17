@@ -6,7 +6,7 @@ Developing application code in morey_os involves three fundamental steps:
 2.	Compile the code
 3.	Program the controllers/boards
 
-Step 1 will be explained in detail in [Tutorial-3](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style). In this tutorial, we will focus on the setup and installation required for Step 2 and Step 3. This tutorial specifically covers the installation process for AVR Mega series microcontrollers. Since the Arduino Uno is based on the ATmega328P, the same setup can be used for it as well.
+Step 1 will be explained in detail in [Tutorial-3](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style). In this tutorial, we will focus on the setup and installation required for Step 2 and Step 3. This tutorial specifically covers the installation process for **AVR Mega** series microcontrollers. Since the **Arduino Uno** is based on the **ATmega328P**, the same setup can be used for it as well.
 
 The installation process involves setting up the following utilities:
 
@@ -17,11 +17,9 @@ The installation process involves setting up the following utilities:
 5.	Updating the environment variables
 6.	Cloning the Morey_os embedded operating system repository to your system
 
-Let us do it all step by step:
-
 ## 1. Git Bash Installation: 
 
-Download latest **git bash** for windows from here [Git Bash](https://git-scm.com/downloads). Follow the standard steps and complete the installation. Run it by searching in the windows search option. You should see such window when you run git bash:
+Download latest **git bash** for windows from here [Git Bash](https://git-scm.com/downloads). Follow the standard steps and complete the installation. Run it by searching in the windows search option. You should see such window when you run **git bash**:
 
 <img width="457" alt="git_bash" src="https://user-images.githubusercontent.com/108395648/194612807-99e2a0e2-3295-4603-b848-0e69e2fd8d9c.png">
 
@@ -38,7 +36,7 @@ Follow the standard installation steps.
 
 ## 3. AVR toolchain Installation: 
 
-The next step is to install the **AVR toolchain**. You can download the latest toolchain for AVR 8-bit controllers from here: [AVR toolchains](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio/gcc-compilers). After downloading, extract the archive. To keep the directory structure simple and avoid long folder names, rename the extracted folder to **"avr8-gnu-toolchain"**.
+The next step is to install the **AVR toolchain**. You can download the latest toolchain for **AVR 8-bit** controllers from here: [AVR toolchains](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio/gcc-compilers). After downloading, extract the archive. To keep the directory structure simple and avoid long folder names, rename the extracted folder to **"avr8-gnu-toolchain"**.
 
 In some cases, extracting the archive may create additional nested folders, with the actual toolchain files located inside the innermost directory. If this happens, ensure that you rename and use only the innermost folder that directly contains the toolchain files, as illustrated below:
 
@@ -50,7 +48,7 @@ Copy this **“avr8-gnu-toolchain”** folder to the location **“C:\Program Fi
 
 In this step, we will download **AVRDUDE**. You can find the latest version for Windows here: [AVRDUDE](http://download.savannah.gnu.org/releases/avrdude/). Typically, the downloaded file will have a name similar to **avrdude-X.x-mingw32.zip**, where X.x represents the latest version. Download this file and extract it.
 
-To keep the directory structure simple and avoid long folder names, rename the extracted folder to **"avrdude"**. In some cases, extracting the archive may create additional nested folders, with the actual contents located inside the innermost directory. If this happens, ensure that you rename and use only the innermost folder that directly contains the AVRDUDE files, as shown below:
+To keep the directory structure simple and avoid long folder names, rename the extracted folder to **"avrdude"**. In some cases, extracting the archive may create additional nested folders, with the actual contents located inside the innermost directory. If this happens, ensure that you rename and use only the innermost folder that directly contains the **AVRDUDE** files, as shown below:
 
 <img width="727" alt="avrdude" src="https://user-images.githubusercontent.com/108395648/194635191-904a02ed-1f8f-45c0-8055-2796a2caf0a5.png">
 
@@ -103,7 +101,7 @@ Press Ok and save the settings.
 
 ## 6. Check for successful Installation: 
 
-To check if you have done the installation of **make** utility, **AVR toolchain** and **AVRDude** correctly you may check in git bash by typing:
+To check if you have done the installation of **make** utility, **AVR toolchain** and **AVRDude** correctly you may check in **git bash** by typing:
 
 a. **Make utility : make -v**
 
@@ -124,7 +122,7 @@ c.	**Avrdude : avrdude**
 
 Finally you need to clone the **Morey_os** repository on your system. This can be done by 
 
-a.	Downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) 
+a.	Downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) or
 
 b.	Running commands in git bash
 
