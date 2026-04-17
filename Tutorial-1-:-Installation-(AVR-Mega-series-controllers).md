@@ -1,6 +1,6 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) **1** [Next >>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program)          
 
-Developing application code in morey_os involves three fundamental steps:
+Developing application code in **morey_os** involves three fundamental steps:
 
 1.	Write the code in accordance with the **morey_os** coding style
 2.	Compile the code
