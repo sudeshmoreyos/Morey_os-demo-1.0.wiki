@@ -130,7 +130,10 @@ avrdude
 
 Finally you need to clone the **Morey_os** repository on your system. This can be done by 
 
-a.	Downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) or
+a.	Downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) 
+
+or
+
 b.	Running commands in **git bash**
 
 *	Select C drive as current directory:
