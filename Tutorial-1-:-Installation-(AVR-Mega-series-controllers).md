@@ -128,7 +128,7 @@ b.	Running commands in git bash
 
 *	Select C drive as current directory: **cd /c**
 
-*	Clone morey_os : **git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0**
+*	Clone **Morey_os** : **git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0**
 
 <img width="445" alt="morey_os" src="https://user-images.githubusercontent.com/108395648/194637001-8c9d3982-b897-4650-9e74-226a5b0bca2d.png">
 
