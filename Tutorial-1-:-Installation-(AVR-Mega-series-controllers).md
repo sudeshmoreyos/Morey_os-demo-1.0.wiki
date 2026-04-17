@@ -103,32 +103,44 @@ Press Ok and save the settings.
 
 To check if you have done the installation of **make** utility, **AVR toolchain** and **AVRDude** correctly you may check in **git bash** by typing:
 
-a. **Make utility : make -v**
-
+a. **Make utility** 
+```
+make -v
+```
 <img width="453" alt="gnu_make-2" src="https://user-images.githubusercontent.com/108395648/194613544-c5a84233-e579-476d-afea-9a84ee6cd611.png">
 
 
-b.	**Avr toolchain: avr-gcc --version**
+b.	**Avr toolchain** 
+```
+avr-gcc --version
+```
 
 <img width="447" alt="avr-gcc-test" src="https://user-images.githubusercontent.com/108395648/194636562-b742da15-e87e-4f0f-971c-f6c7f1328b4c.png">
 
 
-c.	**Avrdude : avrdude**
+c.	**Avrdude** 
+```
+avrdude
+```
 
 <img width="474" alt="avrdude-test" src="https://user-images.githubusercontent.com/108395648/194636615-24c436c5-1ce4-4d4c-918a-60843a03b702.png">
 
 
-## 7. Clone Morey_os: 
+## 7. Clone **Morey_os**: 
 
 Finally you need to clone the **Morey_os** repository on your system. This can be done by 
 
 a.	Downloading the zip files from here [Morey_os Demo](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) or
+b.	Running commands in **git bash**
 
-b.	Running commands in git bash
-
-*	Select C drive as current directory: **cd /c**
-
-*	Clone **Morey_os** : **git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0**
+*	Select C drive as current directory:
+```
+cd /c
+```
+*	Clone **Morey_os** : 
+```
+git clone --recursive https://github.com/sudeshmoreyos/Morey_os-demo-1.0
+```
 
 <img width="445" alt="morey_os" src="https://user-images.githubusercontent.com/108395648/194637001-8c9d3982-b897-4650-9e74-226a5b0bca2d.png">
 
