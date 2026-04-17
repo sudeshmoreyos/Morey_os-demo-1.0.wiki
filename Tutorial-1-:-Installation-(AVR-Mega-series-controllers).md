@@ -1,8 +1,8 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) **1** [Next >>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program)          
 
-Developing application code in **morey_os** involves three fundamental steps:
+Developing application code in **Morey_os** involves three fundamental steps:
 
-1.	Write the code in accordance with the **morey_os** coding style
+1.	Write the code in accordance with the **Morey_os** coding style
 2.	Compile the code
 3.	Program the controllers/boards
 
@@ -54,7 +54,7 @@ To keep the directory structure simple and avoid long folder names, rename the e
 
 Copy this **“avrdude”** folder to the location **“C:\Program Files”**.
 
-**AVRDUDE for Atmega4809 series (17-04-2026)** : To program **atmega4809** controller directly from morey_os, we will need avrdude7 which is not officially launched as on today. Unofficial link for windows build is as follows:
+**AVRDUDE for Atmega4809 series (17-04-2026)** : To program **atmega4809** controller directly from Morey_os, we will need avrdude7 which is not officially launched as on today. Unofficial link for windows build is as follows:
 
 https://www.avrfreaks.net/sfc/servlet.shepherd/document/download/0693l00000VJNlkAAH
 
@@ -132,6 +132,6 @@ b.	Running commands in git bash
 
 <img width="445" alt="morey_os" src="https://user-images.githubusercontent.com/108395648/194637001-8c9d3982-b897-4650-9e74-226a5b0bca2d.png">
 
-**Great!** You are done with morey_os installation process. Now its time to try out your first example in **morey_os**. So lets proceed to [Tutorial-2](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program).
+**Great!** You are done with **Morey_os** installation process. Now its time to try out your first example in **Morey_os**. So lets proceed to [Tutorial-2](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program).
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) **1** [Next >>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-2-:-Running-simple-LED-Blink-Program)     
