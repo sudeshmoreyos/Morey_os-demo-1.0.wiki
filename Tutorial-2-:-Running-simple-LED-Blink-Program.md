@@ -46,6 +46,7 @@ You should write the same **COM port** where your **Arduino uno** is connected o
 
 <img width="547" alt="git bash-3" src="https://user-images.githubusercontent.com/108395648/197753988-a278d308-214c-49f9-a364-3edee6ff45e8.png">
 
+
 6. Now **Led-13** of your **Arduino Uno** should be blinking. You can also connect an **LED** to **pin A0** of Arduino. Both LEDs will blink together. Congratulations you have implemented your first **Morey_os** code!
 
 Let us now understand the led-blink example in detail by referring to [Tutorial-3](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)
