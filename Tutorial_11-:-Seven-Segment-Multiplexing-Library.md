@@ -69,15 +69,10 @@ This function has four inputs, first is **SevenSegmentMulti_t struct pointer**, 
 
 ```
 void setup(void)
-
 {
-
    SevenSegment_begin(&seg1, CATHODE);
-
    SevenSegmentMulti_begin(&multi_seg1,&seg1,seg_pins1,4);
-	
    TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
-
 }
 ```
 
@@ -89,8 +84,9 @@ As shown above, it is important to note that before calling **SevenSegmentMulti_
 
 Declaration :
 
-`void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);`
-
+```
+void SevenSegmentMulti_callback(SevenSegmentMulti_t * seven_segment_multi_obj);
+```
 This function switches the display of digit after every call. For example, number to be displayed on seven segment array us 1234. The displayed numbers after every call of SevenSegmentMulti_callback functions are as follows :
 
 1. First call : 1xxx, where x indicates segment is off
@@ -104,23 +100,15 @@ This function must be periodically called. To do so we should use **TimerDelay**
 
 ```
 void timer_callback(void)
-
 {
-	
     SevenSegmentMulti_callback(&multi_seg1);
-
 }
 
 void setup(void)
-
 {    
-
     SevenSegment_begin(&seg1, CATHODE);
-
     SevenSegmentMulti_begin(&multi_seg1,&seg1,4,seg_pins1);
-	
     TimerDelay.begin(TIMER_DELAY0,1,&timer_callback);
-
 }
 ```
 Please note to periodically call **SevenSegmentMulti_callback** function, we should not use an independently running task for following reasons : 
@@ -133,22 +121,30 @@ Please note to periodically call **SevenSegmentMulti_callback** function, we sho
 
 Declaration :
 
-`void SevenSegmentMulti_print (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number);`
+```
+void SevenSegmentMulti_print (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number);
+```
 
 This function is used to print a number on a Seven segment array. It has two inputs, first is **SevenSegmentMulti struct pointer** and other is the **number** to be displayed. An example function call is : 
 
-`SevenSegmentMulti_print(&multi_seg1,2345);`
+```
+SevenSegmentMulti_print(&multi_seg1,2345);
+```
 
 
 ## 2.5 SevenSegmentMulti_printDot
 
 Declaration :
 
-`void SevenSegmentMulti_printDot(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position);`
+```
+void SevenSegmentMulti_printDot(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position);
+```
 
 This function is same as **SevenSegmentMulti_print** with only difference that we can display one or more digits with dot. It has three inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the last one is **positions of digits with dots**. An example function call is : 
 
-`SevenSegmentMulti_printDot(&multi_seg1,2345,{0,0,1,0});`
+```
+SevenSegmentMulti_printDot(&multi_seg1,2345,{0,0,1,0});
+```
 
 234.5 number will be displayed, which means third digit i.e. 4 will be displayed along with a dot.
 
@@ -156,11 +152,15 @@ This function is same as **SevenSegmentMulti_print** with only difference that w
 
 Declaration :
 
-`void SevenSegmentMulti_printReverse (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * reverse_position);`
+```
+void SevenSegmentMulti_printReverse (SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * reverse_position);
+```
 
 This function is same as **SevenSegmentMulti_print** with only difference that we can display one or more digits in reversed manner. It has three inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the last one is **positions of digits to be displayed in reversed manner**. An example function call is : 
 
-`SevenSegmentMulti_printReverse(&multi_seg1,2345,{0,0,1,1});`
+```
+SevenSegmentMulti_printReverse(&multi_seg1,2345,{0,0,1,1});
+```
 
 Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
 
@@ -168,11 +168,15 @@ Which means third and fourth digit, i.e. 4 and 5 will be displayed reversed.
 
 Declaration :
 
-`void SevenSegmentMulti_printDotReverse(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position, mos_uint8_t * reverse_position);`
+```
+void SevenSegmentMulti_printDotReverse(SevenSegmentMulti_t * seven_segment_multi_obj, mos_uint16_t number, mos_uint8_t * dot_position, mos_uint8_t * reverse_position);
+```
 
 This function is combination of **SevenSegmentMulti_printReverse** and **SevenSegmentMulti_printDot**. It has four inputs, first is **SevenSegmentMulti struct pointer**, second one is the **number** to be displayed and the third one is the **positions of digits with dot** and last one is the **positions of digits to be displayed reverse**. An example function call is : 
 
-`SevenSegmentMulti_printDotReverse(&multi_seg1,2345,{0,1,1,0}, {0,0,1,1});`
+```
+SevenSegmentMulti_printDotReverse(&multi_seg1,2345,{0,1,1,0}, {0,0,1,1});
+```
 
 Which means Second and third digit will be displayed with dot and third and fourth digits will be displayed in reverse fashion.
 
@@ -180,11 +184,15 @@ Which means Second and third digit will be displayed with dot and third and four
 
 Declaration : 
 
-`void SevenSegmentMulti_customPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);`
+```
+void SevenSegmentMulti_customPrint (struct seven_segment_struct * seven_segment_obj, mos_uint8_t * * custom_data);
+```
 
 This function is used to display custom data on Seven Segment array. It has two inputs, first is **SevenSegmentMulti struct pointer**, second one is the **two dimensional array**. This two dimensional array should be of size **8 x segment count**. An example function call is : 
 
-`void SevenSegmentMulti_customPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});`
+```
+void SevenSegmentMulti_customPrint (&multi_seg1,{{0,1,1,0,0,0,0,0},{0,0,0,0,0,0,1,0},{1,1,1,1,1,1,0,0},{0,0,0,0,0,0,1,0}});
+```
 
 which will display 1-0- on the display.
 
@@ -246,29 +254,27 @@ TASK_RUN(multi1)
 
 1. **morey_os.h** header file is compulsory to include in all codes. Since we will need **TimerDelay** lib functionality, we have added **TimerDelay.h** header too. Further we have included **lib/SevenSegmentMulti.h** header to use Seven Segment Multi functions.
 
-`#include "morey_os.h"`
-
-`#include "TimerDelay.h"`
-
-`#include "lib/SevenSegmentMulti.h"`
-
+```
+#include "morey_os.h"
+#include "TimerDelay.h"
+#include "lib/SevenSegmentMulti.h"
+```
 We need to creat three variables. Struct **seg1** of type **SevenSegment_t**, struct **multi_seg1** of type **SevenSegmentMulti_t** and an array **seg_pins1** containing common pins of Seven segments.
 
-`SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};`
-
-`SevenSegmentMulti_t multi_seg1;`
-
-`mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};`
+```
+SevenSegment_t seg1 = {pin2,pin3,pin4,pin5,pin6,pin7,pin8,pin9};
+SevenSegmentMulti_t multi_seg1;
+mos_uint8_t seg_pins1[4] = {pinA0, pinA1, pinA2, pinA3};
+```
 
 2. Declaring **timer_callback** function which should contain **SevenSegmentMulti_callback** function to periodically switch the display of each segment.
 
+```
 void timer_callback(void)
-
 {
-
     SevenSegmentMulti_callback(&multi_seg1);
-
 }
+```
 
 3. Three functions must be called in the **setup** function. First one is **SevenSegement_begin** function to initialize the seven segment pins and type. Second one is **SevenSegementMulti_begin** function to initialize Seven Segment multiplexing and finally **TimerDelay.begin** function to initialize TimerDelay. **SevenSegmentMulti** function initializes four seven segments. While **TimerDelay** use **TIMER_DELAY0** and calls **timer_callback** function after every one milli second.
 
@@ -284,11 +290,15 @@ void setup(void)
 
 4. We will creat only one task named **multi1**. Please note **TASK_CREATE Macro** has two inputs. First input is name of the task to be created, other input is string name of the task which is used during code debugging process. We will discuss more about code debugging in subsequent tutorials.
 
-`TASK_CREATE(multi1,"Multi Seg-1");`
+```
+TASK_CREATE(multi1,"Multi Seg-1");
+```
 
 4. Next we auto-start the only task i.e. multi1 at startup or powerup of the board. We can optionally start these tasks manually inside some other tasks. Starting or ending tasks inside a task will be discussed in subsequent tutorials. For now we will auto-start all tasks at controller/board boot time.
 
-`TASK_AUTOSTART(&multi1);`
+```
+TASK_AUTOSTART(&multi1);
+```
 
 5. Next we declare **TASK_RUN** for the task. **multi1** task implements only **SevenSegmentMulti_print** function. In **TASK_RUN(multi1)** a static integer variable 'i' is declared. Please note all variables in **Morey_os** must be declared as static. Reason for this is declared in subsequent tutorials. 
 
@@ -297,7 +307,6 @@ After **BEGIN();** Macro code implements a **while(1)** loop. Inside a while loo
 To give delay in morey_os we can use DELAY_SEC() or DELAY_SEC_PRECISE() macros. Detailed discussion of these two macros is done in [DELAY_SEC Macros](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-8-:-DELAY_SEC-Macros-Demystified). Also it is very important to note that both tasks uses while(1) which is an infinite loop. Morey_os is based on cooperative threads, thats why this infinite loop must have at least one DELAY_SEC() or DELAY_SEC_PRECISE() macro. And we have used DELAY_SEC_PRECISE(1) inside for loops, hence this condition is satisfied.
 
 ```
-
 TASK_RUN(multi1)
 {
   static int i=0;
@@ -313,7 +322,6 @@ TASK_RUN(multi1)
   }
   END();
 }
-
 ```
 
 7. Content of Makefile is as follows :
@@ -325,7 +333,6 @@ MOREY_OS_PATH = ../../../..
 BOARD = ARDUINO_UNO
 
 include $(MOREY_OS_PATH)/Makefile.include
-
 ```
 
 **PROJECT** Macro will hold name of the project file name. **MOREY_OS_PATH** holds the location of Morey_os root directory. **BOARD** Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
