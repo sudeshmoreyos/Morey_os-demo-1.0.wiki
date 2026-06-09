@@ -70,7 +70,7 @@ Line-1 : **#ifndef CONFIG_H** , Line-2 : **#define CONFIG_H** and last line : **
 
 Line-3 : **#define COMPILER AVR_GCC** , in this line **COMPILER** Macro is declared as **AVR_GCC**. This Macro must be defined in **config.h** file if compiling for **AVR micro-controllers**. A controller/board may support multiple compilers. 
 
-It is important to note here that, though both **Makefile** and config.h files declares Macros, but procedure is very different. In **makefile** we declare marco using **equal =** operator as follows : 
+It is important to note here that, though both **Makefile** and **config.h** files declares Macros, but procedure is very different. In **makefile** we declare marco using **equal =** operator as follows : 
 ```
 PROJECT = led-blink
 ```
@@ -111,7 +111,6 @@ TASK_RUN(LED1)
   BEGIN();    
   while(1)
   {
-
     Digital.write(pin13,HIGH);
     DELAY_SEC_PRECISE(0.1);
 
@@ -162,7 +161,7 @@ A. **Header files** : user code must include **morey_os.h** header file. Also we
 
 B. **setup function** : It is similar to setup function of Arduino programming , which runs once when board or controller is powered up. setup function usually includes peripheral initialization functions, like function **Digital.pinmode(pin13,OUTPUT);** which set pin13 of Arduino Uno in output mode. It is important to note that setup function runs before initialization of OS functionality. Also setup function should not include interrupt dependent functions because global interrupt is enabled only after setup function run.
 
-C. **Task creation** : Tasks implement parallel processing using **Morey_os** kernel functionality. Tasks are similar to loop function in arduino programming. Arduino allows only one loop in a code, while **Morey_os** allows multiple Tasks independently running in parallel. Maximum of 32 tasks are allowed in one project. Tasks can be created using Macro **TASK_CREATE(task1,"task1 name")**. 
+C. **Task creation** : Tasks implement parallel processing using **Morey_os** kernel functionality. Tasks are similar to loop function in arduino programming. **Arduino** allows only one loop in a code, while **Morey_os** allows multiple Tasks independently running in parallel. Maximum of 32 tasks are allowed in one project. Tasks can be created using Macro **TASK_CREATE(task1,"task1 name")**. 
 
 TASK_CREATE Macro has two inputs, first one is the task name while second one is task string name which is used during code debugging. The first input i.e. task name cannot include spaces or special characters other than underscore '_' or dash '-', However there is no such restriction for second input i.e. task string name. task string must be written in **double quotes " "**. User can create up to 32 independent tasks. In the example **'led-blink.c'** code two tasks LED1 and LED2 are created as : 
 ```
@@ -185,8 +184,7 @@ TASK_RUN(LED1)
   BEGIN();    
 
   while(1)
-  {
-	
+  {	
     Digital.write(pin13,HIGH);
     DELAY_SEC_PRECISE(0.1);
 
