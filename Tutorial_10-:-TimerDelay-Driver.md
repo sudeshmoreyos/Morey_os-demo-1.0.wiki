@@ -2,49 +2,77 @@
 
 # 1. Introduction to Timer Delay
 
-At times, application may require some repetitive actions to be implemented at very short precise intervals. **DELAY_SEC Macros** do not guarantee specified delay at every call, while blocking delays cannot be used because it will block other tasks. 
+At times, an application may require certain actions to be performed repeatedly at very short and precise intervals. The **DELAY_SEC()** macros do not guarantee the exact specified delay on every call, while blocking delays cannot be used because they prevent other tasks from running.
 
-For example, in Seven Segment multiplexing implementation with four seven segments, if you glow all four seven segments individually, it will require 32 pins of controller. But if we use multiplexing, we require only 8 + 4 pins. More about Seven Segment multiplexing is discussed in [Tutorial-11](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library). The trick here is that, instead of glowing four seven segments individually, we glow each Seven-Segment one by one. But Switching is done so fast that we get illusion that all four seven segments are glowing simultaneously. 
+For example, consider a four-digit **seven-segment display**. If all four displays are driven individually, a total of **32 controller pins** would be required. However, by using a technique called **multiplexing**, the same functionality can be implemented using only **8 + 4 pins**. More about seven-segment multiplexing is discussed in [Tutorial-11](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library).
+ The idea behind multiplexing is simple. Instead of glowing all four **seven-segment displays** simultaneously, we glow each display one by one. The switching is performed so quickly that it creates the illusion that all four displays are glowing at the same time.
 
-Another example is 4x4 keypad implementation. If we read each button individually we will need 16 pins, but by multiplexing method it can be implemented in 8 pins only. More about keypad is discussed in Tutorial-12. Seven Segment multiplexing and keypad like functionality can be implemented using **TimerDelay driver**.
+Another example is a **4x4 keypad**. If each key is connected and read individually, **16 controller pins** would be required. By using multiplexing techniques, the same keypad can be implemented using only **8 pins**. More about keypad implementation is discussed in **Tutorial-12**.
+ Applications such as **seven-segment multiplexing**, **keypad scanning**, and other time-critical repetitive operations can be efficiently implemented using the **TimerDelay Driver**.
 
-# 2. Timer Delay Driver
+# 2. TimerDelay Driver
 
-**TimerDelay driver** is used to activate a callback function which is being called after fixed precise intervals as specified in **TimerDelay.begin** function. This delay can be as low as 100 us with resolution of 100 us. In order to use this driver we need to include header file : 
+The **TimerDelay Driver** is used to periodically call a callback function at precise intervals specified using the **TimerDelay.begin()** function. The delay can be as low as **100 microseconds**, with a resolution of **100 microseconds**.
 
-`#include "TimerDelay.h"`
+To use this driver, include the following header file in your code:
 
-TimerDelay driver supports following functions :
+```c
+#include "TimerDelay.h"
+```
+
+The **TimerDelay Driver** supports the following functions:
 
 ## 2.1 TimerDelay.begin
 
-Declaration : 
+**Declaration:**
 
-`TimerDelay.begin(mos_uint8_t timer_no , float timer_delay_ms, void (*timer_delay_callback)(void));`
+```c
+TimerDelay.begin(mos_uint8_t timer_no,
+                 float timer_delay_ms,
+                 void (*timer_delay_callback)(void));
+```
 
-TimerDelay.begin function activates a callback function, which is called after every specified delay. This callback function can be used to implement some periodic action. This function has three inputs : 
+The **TimerDelay.begin()** function activates a callback function that is called periodically after the specified delay interval. This callback function can be used to implement repetitive actions that require precise timing. This function takes three input parameters:
 
-a) **Timer no** : input values could be TIMER_DELAY0, TIMER_DELAY1, etc. These values are platform dependent. Like Atmega328p or arduino uno has three timers, namely TIMER_DELAY0, TIMER_DELAY1 and TIMER_DELAY2. However, TIMER1 is used by OS scheduler. Hence TIMER_DELAY1 is not available unless user changes TIMER of OS scheduler. To check available values you can enable TIMER_DELAY_HELP_ENABLE macro by adding following lines in config.h file : 
+**a) Timer Number**
 
-**#define TIMER_DELAY_HELP_ENABLE**
+Possible values include **TIMER_DELAY0**, **TIMER_DELAY1**, etc. The available timer numbers are platform-dependent. For example, the **ATmega328P** (Arduino Uno) provides three timers: **TIMER_DELAY0**, **TIMER_DELAY1**, and **TIMER_DELAY2**. However, **TIMER1** is used internally by the OS scheduler. Therefore, **TIMER_DELAY1** is not available unless the scheduler is configured to use a different timer. To view the available TimerDelay timers for your platform, enable the following macro in **config.h**:
 
-b) **Callback interval in milli-seconds** : This input is float type. Minimum delay is 0.1 milli-second. If value less than this is passed, it will take it as 0.1 milli-second delay only.
+```c
+#define TIMER_DELAY_HELP_ENABLE
+```
 
-c) **Pointer to callback function** : Pointer to callback function should be passed here. Function type should have void input and void output.
+**b) Callback Interval in Milliseconds**
 
-An example function call is :
+This input is of type **float** and specifies the callback interval in milliseconds. The minimum supported delay is **0.1 millisecond (100 microseconds)**. If a value smaller than **0.1 millisecond** is passed, it will automatically be treated as **0.1 millisecond**.
 
-**TimerDelay.begin(TIMER_DELAY0,1.5,&callback_function);**
+**c) Pointer to Callback Function**
 
-Above function uses TIMER0, callback interval is 1.5 milli-second and callback_function is the function to be called after every 1.5 milli-second. Callback_function will be periodically called till Timer Delay ends using TimerDelay.end function.
+A pointer to the callback function must be provided here. The callback function must have **void input** and **void output**. 
+
+**A typical example is shown below:**
+
+```c
+TimerDelay.begin(TIMER_DELAY0,1.5,&callback_function);
+```
+
+In the above example:
+
+* **TIMER_DELAY0** is used.
+* The callback interval is **1.5 milliseconds**.
+* **callback_function()** is called every **1.5 milliseconds**.
+
+The callback function will continue to execute periodically until the timer is stopped using **TimerDelay.end()**.
 
 ## 2.2 TimerDelay.end
 
-Declaration : 
+**Declaration:**
 
-`TimerDelay.end (mos_uint8_t timer_no);`
+```c
+TimerDelay.end(mos_uint8_t timer_no);
+```
 
-This function is used to deactivate specified timer delay. It has only one input which is Timer no.
+This function is used to deactivate a previously configured TimerDelay timer. It takes a single input parameter, which is the timer number to be stopped.
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-9-:-delay_blocking-library) 10 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_11-:-Seven-Segment-Multiplexing-Library)
 
