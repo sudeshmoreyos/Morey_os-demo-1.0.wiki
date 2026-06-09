@@ -4,24 +4,21 @@ This library is used to implement Seven-Segment multiplexing. This library curre
 
 # 1. Introduction to Seven Segment Multiplexing
 
-As we learned in [SevenSegment Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library), we need 8 digital outputs to control a single seven segment. There are many applications where we will need more than one seven segments. For example a digital clock, in which we will need at least four seven segments to display hour and minute digits. Which means we will require 8 x 4 = 32 digital outputs. While our Arduino Uno has only 20 pins. So it wont be possible to implement digital clock using Arduino Uno. So how to solve this problem? Seven Segment multiplexing is our answer to this problem.
+As we learned in the [SevenSegment Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) tutorial, we need **8 digital outputs** to control a single **seven-segment display**. There are many applications where more than one **seven-segment display** is required. For example, in a digital clock, we need at least **four seven-segment displays** to show the hour and minute digits. This means we would require **8 × 4 = 32 digital outputs**. However, an **Arduino Uno** provides only **20 I/O pins**. Therefore, it is not possible to directly implement a four-digit digital clock using the standard approach. So how do we solve this problem?
 
-By multiplexing seven-segment displays the number of pins required to drive the displays can be reduced. In this scheme we connect seven segments as shown below :
+The answer is **seven-segment multiplexing**. By multiplexing seven-segment displays the number of pins required to drive the displays can be reduced. In this scheme we connect seven segments as shown below :
 
 ![image](https://user-images.githubusercontent.com/108395648/222496697-c6680530-e587-4447-be8e-06101ac35a27.png)
 
-As shown above **a** pins of all seven segments are connected together. Similary **b**, **c**, **d**, **e**, **f** , **g** and **h**  pins are connected together. While the common pins of each seven segments are kept independent. Eight pins i.e. **a**, **b**, **c**, **d**, **e**, **f** , **g** and **h** pins are connected to eight digital outputs while rest four common pins are connected to other four independent digital pins. So instead of 32 pins we required only 8 + 4 = 12 digital pins. Effectively we saved 20 pins.
+As shown above, the **a** pins of all **seven-segment displays** are connected together. Similarly, the **b**, **c**, **d**, **e**, **f**, **g**, and **h** pins are also connected together. However, the common pins of each **seven-segment display** are kept independent. The eight segment pins (**a** through **h**) are connected to eight digital output pins of the controller, while the four common pins are connected to four additional independent digital pins. As a result, instead of requiring **32 pins**, we need only **8 + 4 = 12 digital pins**. Effectively, we save **20 pins**. The basic principle of operation is that only one **seven-segment display** is turned ON at a time. For example, if we wish to display **1234**, the sequence would be:
 
-The basic principal of operation is that we glow one seven segment at a time. So if we have to display 1234 on the seven segments, 
+* First display **1xxx**, where **x** indicates the display is OFF.
+* Then display **x2xx**.
+* Then display **xx3x**.
+* Finally display **xxx4**.
+* Then repeat from **1xxx** again.
 
-1. we first display 1xxx, where x indicates segment is off
-2. Then we display x2xx
-3. then xx3x
-4. finally we display xxx4
-5. then again we display 1xxx
-6. And process continues.
-
-But this on/off switching of each segment is so fast that our eyes gets the illusion that all four seven segments are on simultaneously. However to implement the coding of seven segment multiplexing is bit complex. Further multi-tasking becomes even difficult when we write code for multiplexing. SevenSegmentMulti library effectively solves this problem. Typical connections with Arduino Uno is as follows : 
+This process continues continuously. The ON/OFF switching is performed so quickly that our eyes perceive all four **seven-segment displays** as being ON simultaneously. However, implementing **seven-segment multiplexing** in software can be somewhat complex. Managing multiplexing along with other application tasks can make the code even more difficult to maintain. The **SevenSegmentMulti Library** simplifies this process and handles the multiplexing operation for us. A typical connection with an **Arduino Uno** is shown below:
 
 ![image](https://user-images.githubusercontent.com/108395648/222496403-ce504768-8f8d-4de8-be15-7fcb57bc4154.png)
 
@@ -29,16 +26,16 @@ But this on/off switching of each segment is so fast that our eyes gets the illu
 
 **SevenSegmentMulti** Library uses [SevenSegment Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-6-:-SevenSegment-Library) and [TimerDelay Driver](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial_10-:-TimerDelay-Driver). Kindly refer these before proceeding further in this tutorial.
 
-To include seven segment multiplexing header file in your code, you need to add following lines in your code :
+To use **Seven Segment Multiplexing library**, you need to include following header file :
 
 ```
 #include "lib/SevenSegmentMulti.h"
 #include "TimerDelay.h"
 ```
 
-Since **SevenSegmentMulti** needs **TimerDelay** lib, hence its header must also be included. However, **SevenSegment** lib is included by default. You can also find sources for **SevenSegmentMulti** library here [SevenSegmentMulti Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
+Since **SevenSegmentMulti** needs **TimerDelay** library, hence its header must also be included. However, **SevenSegment** lib is included by default. You can also find sources for **SevenSegmentMulti** library here [SevenSegmentMulti Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/os/lib)
 
-This Lib supports following initialization and functions :
+This Library supports following initialization and functions :
 
 ## 2.1 Seven Segment Multiplexing Initialization
 
