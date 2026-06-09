@@ -4,14 +4,14 @@ In this tutorial, we will take an overview of the **Arduino Uno** board before e
 
 In order to write a code for **Arduino Uno** board in **Morey_os**, we only need to consider followings points
 
-1. adding a line in Makefile : 
+1. adding a line in **Makefile** : 
 ```
 BOARD = ARDUINO_UNO
 ```
 
 <img width="177" alt="makefile" src="https://user-images.githubusercontent.com/108395648/201204835-e2a94660-fea5-4d31-bd28-6c85c73fb1fb.png">
 
-2. Choose pins of Arduino Uno as under : 
+2. Choose pins of **Arduino Uno** as under : 
 
 pin0  
 pin1  
@@ -36,7 +36,7 @@ pinA5 or pina5 or pin19
 
 <img width="237" alt="arduino" src="https://user-images.githubusercontent.com/108395648/201206832-d104c4d5-bcab-4498-8134-2272139afce7.png">
 
-Thats it! And we are good to start programing for **Arduino Uno** board!
+**Thats it! And we are good to start programing for Arduino Uno board!**
 
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style) 4 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-5-:-Digital-Input-Output-driver)
 
