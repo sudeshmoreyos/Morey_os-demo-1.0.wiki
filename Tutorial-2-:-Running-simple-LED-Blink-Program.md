@@ -1,11 +1,11 @@
 [Home](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki) [<<Prev](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-1-:-Installation-(AVR-Mega-series-controllers)) 2 [Next>>](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-3-:-Understanding-Morey_os-coding-style)
 
-In this tutorial, we will learn how to run an example program called **led-blink** on an **Arduino Uno** board. We have not yet covered how to write code in the **Morey_os** operating system, that will be addressed in later tutorials. The objective of this tutorial is to compile and run an existing example program on **Arduino Uno** hardware.
+In this tutorial, we will learn how to run an example program called [led-blink](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/tree/main/examples/board-examples/arduino-uno/led-blink) on an **Arduino Uno** board. We have not yet covered how to write code in the **Morey_os** operating system, that will be addressed in later tutorials. The objective of this tutorial is to compile and run an existing example program on **Arduino Uno** hardware.
 
 ## Pre-Requisites:
 
-1. Ensure that all essential tools and utilities required for **Morey_os** are installed. Refer to [Tutorial-1](https://github.com/sudeshmoreyos/Morey_os-demo-1.0) for the same.
-2. You should have an Arduino Uno Board with you.
+1. Ensure that all essential tools and utilities required for **Morey_os** are installed. Refer to [Tutorial-1](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/wiki/Tutorial-1-:-Installation-(AVR-Mega-series-controllers)) for the same.
+2. You should have an **Arduino Uno** Board with you.
 3. Install the **Arduino IDE** on your PC to set up the necessary drivers for the Arduino Uno board. However, we will not be using **Arduino IDE** anywhere in **Morey_os**.
 
 ## The steps to run our first program is as follows : 
